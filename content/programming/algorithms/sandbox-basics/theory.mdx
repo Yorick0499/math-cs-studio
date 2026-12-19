@@ -1,0 +1,45 @@
+<Motivation title="Dlaczego matematyk i informatyk potrzebują wielojęzycznej piaskownicy?">
+W codziennej pracy naukowej i inżynierskiej rzadko używamy jednego narzędzia: **Python** (z `NumPy`, `Matplotlib` i `Pandas`) idealnie nadaje się do prototypowania i wizualizacji, **C++20** zapewnia deterministyczną wydajność w algorytmice, a **SQL** pozwala deklaratywnie agregować dane tabelaryczne. Lokalna piaskownica (Code Playground) pozwala bezpiecznie uruchamiać wszystkie trzy środowiska z kontrolą czasu i pamięci RAM.
+</Motivation>
+
+<Intuition title="Izolacja wykonania: strumienie wejścia, wyjścia i artefakty">
+Każde uruchomienie programu działa jak czyste doświadczenie laboratoryjne:
+
+- Program otrzymuje dane przez **wejście standardowe (`stdin`)** i wypisuje wynik na **wyjście standardowe (`stdout`)**.
+- Błędy kompilacji (`g++`) oraz wyjątki uruchomieniowe trafiają na `stderr` i są mapowane bezpośrednio na linie w edytorze Monaco.
+- Wykresy `Matplotlib` (SVG/PNG) oraz tabele `Pandas` i `SQLite` są przechwytywane automatycznie jako ustrukturyzowane artefakty.
+</Intuition>
+
+<FormalDef title="Złożoność obliczeniowa i model zasobowy piaskownicy">
+Niech $T(n)$ oznacza czas działania algorytmu dla danych wejściowych rozmiaru $n$, a $S(n)$ jego zużycie pamięci. Aby chronić stację roboczą przed nieskończonymi pętlami i wyciekami pamięci, środowisko wykonawcze nakłada twarde ograniczenia:
+
+$$T_{\text{run}} \le 10\,\text{s}, \qquad S_{\text{RAM}} \le 512\,\text{MB}\;(\text{do } 1\,\text{GB dla Data Science}), \qquad |\text{stdout}| \le 64\,\text{KB}.$$
+</FormalDef>
+
+<Theorem title="Sumowanie prefiksowe i suma ciągu arytmetycznego">
+Dla dowolnej liczby całkowitej $n \ge 1$ suma kolejnych liczb naturalnych spełnia wzór Gaussa w czasie $O(1)$:
+
+$$\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}.$$
+</Theorem>
+
+<Proof collapsible title="Dowód przez parowanie wyrazów">
+Zapiszmy sumę $S = 1 + 2 + \dots + n$ oraz w odwrotnej kolejności $S = n + (n - 1) + \dots + 1$. Dodając obie równości stronami, otrzymujemy $n$ par równych $(n + 1)$, czyli $2S = n(n + 1)$, skąd $S = \frac{n(n+1)}{2}$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Przepełnienie typu 32-bitowego `int` w C++">
+W języku C++ typ `int` mieści zazwyczaj wartości do $2^{31} - 1 \approx 2{,}14 \cdot 10^9$. Dla $n = 10^5$ iloczyn $n(n+1) \approx 10^{10}$ powoduje **przepełnienie ze znakiem (Signed Integer Overflow — Undefined Behavior)**. Zawsze używaj `long long` (64-bit) przy sumowaniu większych ciągów!
+</Pitfall>
+
+<WorkedExample title="Deklaratywna agregacja danych w SQL (SQLite)">
+Mając tabelę `pomiary(seria TEXT, wartosc REAL)`, wyznacz średnią wartość dla każdej serii o średniej powyżej `10.0`:
+
+```sql
+SELECT seria, ROUND(AVG(wartosc), 2) AS srednia
+FROM pomiary
+GROUP BY seria
+HAVING AVG(wartosc) > 10.0
+ORDER BY srednia DESC;
+```
+
+Zauważ różnicę między `WHERE` (filtruje pojedyncze wiersze przed grupowaniem) a `HAVING` (filtruje zagregowane grupy po wykonaniu `GROUP BY`).
+</WorkedExample>
