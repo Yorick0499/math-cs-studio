@@ -1,0 +1,127 @@
+exercises:
+  - id: disc-comb-01
+    title: Współczynnik w rozwinięciu dwumianu Newtona
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [dwumian-newtona, wspolczynnik-dwumianowy]
+    prompt_mdx: "Wyznacz współczynnik liczbowy przy wyrazie $x^3$ w rozwinięciu wyrażenia $(2x - 1)^5$."
+    hints:
+      - "Z twierdzenia dwumianowego wyraz z $x^3$ ma postać $\\binom{5}{3} (2x)^3 (-1)^{5-3}$."
+      - "Oblicz $\\binom{5}{3} = 10$, $2^3 = 8$ oraz $(-1)^2 = 1$."
+    solution_mdx: "W rozwinięciu $(2x - 1)^5 = \\sum_{k=0}^5 \\binom{5}{k}(2x)^k(-1)^{5-k}$ wyraz dla $k = 3$ wynosi:\n\n$$\\binom{5}{3}(2x)^3(-1)^2 = 10 \\cdot 8x^3 \\cdot 1 = 80x^3.$$\n\nSzukany współczynnik to $80$."
+    expected:
+      expression: "80"
+    regression:
+      pass_cases: ["80", "10 * 8"]
+      fail_cases: ["-80", "40", "10"]
+
+  - id: disc-comb-02
+    title: Rozwiązania całkowite nieujemne (metoda kul i przegródek)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [kombinacje-z-powtorzeniami, stars-and-bars]
+    prompt_mdx: "Ile rozwiązań w liczbach całkowitych nieujemnych $(x_1, x_2, x_3, x_4) \\in \\mathbb{N}^4$ ma równanie $x_1 + x_2 + x_3 + x_4 = 7$?"
+    hints:
+      - "Zastosuj metodę kul i przegródek (Stars and Bars): $k = 7$ nierozróżnialnych jedynek rozdzielamy $n - 1 = 3$ przegródkami."
+      - "Liczba rozwiązań to $\\binom{7 + 4 - 1}{4 - 1} = \\binom{10}{3}$."
+    solution_mdx: "Dla $n = 4$ zmiennych i sumy $k = 7$ metoda kul i przegródek daje:\n\n$$\\binom{7 + 4 - 1}{3} = \\binom{10}{3} = \\frac{10 \\cdot 9 \\cdot 8}{3 \\cdot 2 \\cdot 1} = 120.$$"
+    expected:
+      expression: "120"
+    regression:
+      pass_cases: ["120", "10*9*8/6"]
+      fail_cases: ["84", "210", "35"]
+
+  - id: disc-comb-03
+    title: Zasada włączania–wyłączania dla podzielności
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [wlaczanie-wylaczanie, podzielnosc]
+    prompt_mdx: "Ile liczb całkowitych ze zbioru $\\{1, 2, \\dots, 120\\}$ jest podzielnych przez **co najmniej jedną** z liczb $2$, $3$ lub $5$?"
+    hints:
+      - "Oznacz przez $A_d$ zbiór wielokrotności liczby $d$ w $\\{1, \\dots, 120\\}$. Mamy $|A_d| = \\lfloor 120/d \\rfloor$, więc $|A_2| = 60$, $|A_3| = 40$, $|A_5| = 24$."
+      - "Zastosuj włączanie–wyłączanie dla 3 zbiorów: $|A_2| + |A_3| + |A_5| - |A_6| - |A_{10}| - |A_{15}| + |A_{30}|$."
+    solution_mdx: "Ponieważ $120$ dzieli się przez $2, 3, 5, 6, 10, 15$ i $30$, mamy dokładnie:\n\n$$|A_2 \\cup A_3 \\cup A_5| = (60 + 40 + 24) - (20 + 12 + 8) + 4 = 124 - 40 + 4 = 88.$$\n\n(Sprawdzenie przez funkcję Eulera: w każdym bloku $30$ liczb jest $\\varphi(30) = 8$ liczb względnie pierwszych z $30$, więc $120 - 4\\cdot 8 = 88$.)"
+    expected:
+      expression: "88"
+    regression:
+      pass_cases: ["88", "124 - 40 + 4"]
+      fail_cases: ["84", "124", "32"]
+
+  - id: disc-comb-04
+    title: Liczba nieporządków pięciu elementów (D₅)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [nieporzadki, wlaczanie-wylaczanie, permutacje]
+    prompt_mdx: "Pięć zaadresowanych listów wkładamy losowo do pięciu kopert (po jednym do każdej). Na ile sposobów można to zrobić tak, aby **żaden** list nie trafił do swojej właściwej koperty (wyznacz liczbę nieporządków $D_5$)?"
+    hints:
+      - "Użyj wzoru na liczbę nieporządków z zasady włączania–wyłączania: $D_n = n!\\sum_{k=0}^{n}\\frac{(-1)^k}{k!}$."
+      - "Dla $n = 5$ rozpisz $5!\\left(\\frac{1}{2!} - \\frac{1}{3!} + \\frac{1}{4!} - \\frac{1}{5!}\\right) = 60 - 20 + 5 - 1$."
+    solution_mdx: "Ze wzoru włączania–wyłączania dla nieporządków ($1 - 1 = 0$ dla $k = 0, 1$):\n\n$$D_5 = 120\\left(\\frac{1}{2} - \\frac{1}{6} + \\frac{1}{24} - \\frac{1}{120}\\right) = 60 - 20 + 5 - 1 = 44.$$\n\n(Alternatywnie z rekurencji $D_n = (n-1)(D_{n-1} + D_{n-2})$: $D_1=0, D_2=1, D_3=2, D_4=9 \\implies D_5 = 4(9+2) = 44$.)"
+    expected:
+      expression: "44"
+    regression:
+      pass_cases: ["44", "60 - 20 + 5 - 1"]
+      fail_cases: ["45", "120", "9"]
+
+  - id: disc-comb-05
+    title: Wzór jawny równania rekurencyjnego (dwa różne pierwiastki)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [rownanie-rekurencyjne, rownanie-charakterystyczne]
+    prompt_mdx: "Rozwiąż równanie rekurencyjne $a_n = 4a_{n-1} - 3a_{n-2}$ ($n \\ge 2$) z warunkami początkowymi $a_0 = 1$, $a_1 = 5$. Podaj wzór jawny na $a_n$ jako wyrażenie zmiennej $n$."
+    hints:
+      - "Zapisz równanie charakterystyczne $r^2 - 4r + 3 = 0$ i znajdź jego pierwiastki $r_1 = 1$, $r_2 = 3$."
+      - "Podstaw $a_n = \\alpha \\cdot 1^n + \\beta \\cdot 3^n$ do warunków początkowych $a_0 = 1$ oraz $a_1 = 5$."
+      - "Rozwiąż układ $\\alpha + \\beta = 1$, $\\alpha + 3\\beta = 5$ i sprawdź wynik dla $n = 2$ ($a_2 = 17$)."
+    solution_mdx: "Równanie charakterystyczne $r^2 - 4r + 3 = (r - 1)(r - 3) = 0$ daje postać ogólną $a_n = \\alpha + \\beta \\cdot 3^n$. Z warunków początkowych:\n\n$$\\begin{cases} \\alpha + \\beta = 1 \\\\ \\alpha + 3\\beta = 5 \\end{cases} \\implies 2\\beta = 4 \\implies \\beta = 2,\\; \\alpha = -1.$$\n\nStąd $a_n = 2 \\cdot 3^n - 1$ (dla $n=2$: $2\\cdot 9 - 1 = 17 = 4\\cdot 5 - 3\\cdot 1$)."
+    expected:
+      expression: "2*3**n - 1"
+    regression:
+      pass_cases: ["2*3^n - 1", "-1 + 2*3**n"]
+      fail_cases: ["3^n + 1", "2*3^n + 1", "3^n - 2"]
+
+  - id: disc-comb-06
+    title: Równanie rekurencyjne z pierwiastkiem podwójnym
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [rownanie-rekurencyjne, pierwiastek-podwojny]
+    prompt_mdx: "Wyznacz wzór jawny na $b_n$ (jako wyrażenie zmiennej $n$) dla równania rekurencyjnego $b_n = 4b_{n-1} - 4b_{n-2}$ ($n \\ge 2$) z warunkami początkowymi $b_0 = 1$, $b_1 = 6$."
+    hints:
+      - "Równanie charakterystyczne $r^2 - 4r + 4 = (r - 2)^2 = 0$ ma **pierwiastek podwójny** $r_0 = 2$."
+      - "Dla pierwiastka podwójnego postać ogólna to $b_n = (\\alpha + \\beta n)\\cdot 2^n$."
+      - "Z $b_0 = 1$ dostajesz $\\alpha = 1$, a z $b_1 = (1 + \\beta)\\cdot 2 = 6$ wyznaczasz $\\beta = 2$. Sprawdź dla $b_2 = 20$."
+    solution_mdx: "Ponieważ $r^2 - 4r + 4 = (r - 2)^2 = 0$, rozwiązanie ogólne ma postać $b_n = (\\alpha + \\beta n)2^n$. Warunki początkowe dają:\n\n$$b_0 = \\alpha = 1, \\qquad b_1 = (1 + \\beta)\\cdot 2 = 6 \\implies \\beta = 2.$$\n\nOstatecznie $b_n = (2n + 1) \\cdot 2^n$ (sprawdzenie: $b_2 = 5\\cdot 4 = 20 = 4\\cdot 6 - 4\\cdot 1$)."
+    expected:
+      expression: "(2*n + 1) * 2**n"
+    regression:
+      pass_cases: ["(1 + 2*n) * 2^n", "2^n + 2*n*2^n"]
+      fail_cases: ["3 * 2^n", "(n + 1) * 2^n", "(2*n - 1) * 2^n"]
+
+  - id: disc-comb-07
+    title: Formalny dowód indukcyjny wzoru Wież Hanoi (Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [indukcja-matematyczna, wieze-hanoi, rekurencja, dowod-formalny, lean4]
+    prompt_mdx: "Minimalna liczba ruchów w zagadce **Wież Hanoi (Towers of Hanoi)** spełnia rekurencję $H(0) = 0$ oraz $H(n+1) = 2H(n) + 1$. Udowodnij indukcyjnie w **Core Lean 4** (bez `sorry`), że $H(n) + 1 = 2^n$ dla każdego $n \\in \\mathbb{N}$."
+    hints:
+      - "Rozpocznij indukcję po `n` za pomocą `induction n with | zero => ... | succ k ih => ...`."
+      - "W bazie indukcji (`zero`) wystarczy `rfl`."
+      - "W kroku indukcyjnym rozwiń definicje przez `simp [hanoi, Nat.pow_succ]` i zamknij cel z użyciem założenia `ih` taktyką `omega`."
+    solution_mdx: "W Core Lean 4 indukcja po `n` wraz z rozwinięciem definicji `hanoi` i potęgi `Nat.pow_succ` natychmiast redukuje krok do liniowej arytmetyki z `ih`:\n\n```lean\ndef hanoi : Nat → Nat\n  | 0 => 0\n  | n + 1 => 2 * hanoi n + 1\n\ntheorem hanoi_closed_form (n : Nat) : hanoi n + 1 = 2 ^ n := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp [hanoi, Nat.pow_succ]\n    omega\n```"
+    workspace:
+      template_file: proofs/hanoi_recurrence.lean
+    expected:
+      theorem_name: hanoi_closed_form
+      theorem_signature: "theorem hanoi_closed_form (n : Nat) : hanoi n + 1 = 2 ^ n"
+    regression:
+      pass_cases:
+        - "def hanoi : Nat → Nat\n  | 0 => 0\n  | n + 1 => 2 * hanoi n + 1\n\ntheorem hanoi_closed_form (n : Nat) : hanoi n + 1 = 2 ^ n := by\n  induction n with\n  | zero => rfl\n  | succ k ih =>\n    simp [hanoi, Nat.pow_succ]\n    omega\n"
+      fail_cases:
+        - "def hanoi : Nat → Nat\n  | 0 => 0\n  | n + 1 => 2 * hanoi n + 1\n\ntheorem hanoi_closed_form (n : Nat) : hanoi n + 1 = 2 ^ n := by\n  sorry\n"

@@ -90,13 +90,13 @@
       "slug": "discrete",
       "title": "Matematyka dyskretna (Discrete Math)",
       "order": 7,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 2,
+      "exercise_count": 14,
       "tiers": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 2
       }
     },
     {
@@ -453,6 +453,65 @@
       "has_lean_proofs": true
     },
     {
+      "id": "math/discrete/combinatorics-recurrence",
+      "title": "Kombinatoryka, zasada włączania–wyłączania i rekurencja (Combinatorics & Recurrence Relations)",
+      "domain": "math",
+      "section": "discrete",
+      "order": 1,
+      "summary": "Reguła mnożenia i dodawania, współczynniki dwumianowe, metoda kul i przegródek, zasada szufladkowa Dirichleta, zasada włączania–wyłączania, nieporządki oraz liniowe równania rekurencyjne.",
+      "prerequisites": [
+        "math/foundations/logic-lean4"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "matematyka-dyskretna",
+        "kombinatoryka",
+        "dwumian-newtona",
+        "rekurencja",
+        "dirichlet",
+        "lean4"
+      ],
+      "path": "math/discrete/combinatorics-recurrence",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
+      "id": "math/discrete/graph-theory-trees",
+      "title": "Teoria grafów, drzewa i kolorowanie (Graph Theory & Trees)",
+      "domain": "math",
+      "section": "discrete",
+      "order": 2,
+      "summary": "Grafy proste, lemat o uściskach dłoni, spójność, cykle Eulera i Hamiltona, charakteryzacja drzew, grafy dwudzielne, wzór Eulera dla grafów planarnych oraz liczba chromatyczna.",
+      "prerequisites": [
+        "math/discrete/combinatorics-recurrence"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "matematyka-dyskretna",
+        "grafy",
+        "drzewa",
+        "grafy-planarne",
+        "kolorowanie",
+        "euler",
+        "lean4"
+      ],
+      "path": "math/discrete/graph-theory-trees",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
       "id": "programming/python/numpy-vector-analysis",
       "title": "NumPy i analiza wektorowa w praktyce (NumPy & Vector Analysis)",
       "domain": "programming",
@@ -509,13 +568,13 @@
     }
   ],
   "stats": {
-    "total_topics": 13,
-    "total_exercises": 61,
+    "total_topics": 15,
+    "total_exercises": 75,
     "tier_totals": {
-      "1": 17,
-      "2": 18,
-      "3": 15,
-      "4": 11
+      "1": 21,
+      "2": 22,
+      "3": 19,
+      "4": 13
     }
   }
 }

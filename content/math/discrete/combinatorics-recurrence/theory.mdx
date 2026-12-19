@@ -1,0 +1,77 @@
+<Motivation title="Ile kluczy ma kryptosystem i jak szybko rośnie rekurencyjny algorytm?">
+W kryptografii, teorii kodowania i analizie algorytmów nieustannie zadajemy pytanie: *ile istnieje struktur spełniających zadane ograniczenia?* **Kombinatoryka (Combinatorics)** pozwala dokładnie wyznaczyć rozmiar przestrzeni kluczy, próg kolizji funkcji skrótu (zasada szufladkowa Dirichleta) oraz liczbę stanów w programowaniu dynamicznym.
+
+Z kolei **równania rekurencyjne (Recurrence Relations)** opisują złożoność algorytmów rekurencyjnych (np. Wieże Hanoi, ciąg Fibonacciego, sortowanie przez scalanie). Rozwiązanie rekurencji do postaci jawnej zamienia opis „krok po kroku” w bezpośrednią prognozę tempa wzrostu dla dowolnego $n$.
+</Motivation>
+
+<Intuition title="Wielomian charakterystyczny i dominujący pierwiastek wzrostu">
+Liniowe jednorodne równanie rekurencyjne drugiego rzędu $a_n = c\, a_{n-1} + d\, a_{n-2}$ jest dyskretnym odpowiednikiem równania różniczkowego o stałych współczynnikach. Podstawienie postaci wykładniczej $a_n = r^n$ ($r \neq 0$) sprowadza rekurencję do **równania charakterystycznego (Characteristic Equation)**:
+
+$$q(r) = r^2 - c\,r - d = 0.$$
+
+Dla ciągu Fibonacciego ($c = 1, d = 1$) większy pierwiastek to złota liczba $\varphi = \frac{1 + \sqrt{5}}{2} \approx 1.618$, a drugi pierwiastek spełnia $|\psi| < 1$, więc dla dużych $n$ ciąg rośnie niemal dokładnie jak wykładnicza funkcja $\frac{1}{\sqrt{5}}\varphi^n$.
+
+<MafsPlot
+  title="Wielomian charakterystyczny q(r) = r² - c·r - d rekurencji aₙ = c·aₙ₋₁ + d·aₙ₋₂"
+  fn="x^2 - c * x - d"
+  xDomain={[-4, 5]}
+  yDomain={[-5, 6]}
+  interactivePoint={true}
+  sliders={[
+    { name: "c", label: "c", min: -3, max: 4, step: 0.5, initial: 1 },
+    { name: "d", label: "d", min: -3, max: 4, step: 0.5, initial: 1 }
+  ]}
+  caption="Miejsca zerowe paraboli to pierwiastki charakterystyczne r₁, r₂ (dla c = 1, d = 1 są to φ ≈ 1.618 oraz ψ ≈ -0.618). Ustaw c = 4, d = -4, aby zobaczyć pierwiastek podwójny r₀ = 2 (styczna pozioma w miejscu zerowym)."
+/>
+</Intuition>
+
+<FormalDef title="Współczynniki dwumianowe, metoda kul i przegródek, Dirichlet i włączanie–wyłączanie">
+1. **Współczynnik dwumianowy (Binomial Coefficient):** Dla $n, k \in \mathbb{N}$ z $0 \le k \le n$ liczba $k$-elementowych podzbiorów zbioru $n$-elementowego wynosi:
+   $$\binom{n}{k} = \frac{n!}{k!(n - k)!}, \qquad \binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k} \quad (\text{tożsamość Pascala}).$$
+2. **Kombinacje z powtórzeniami (Stars and Bars):** Liczba rozwiązań równania $x_1 + x_2 + \dots + x_n = k$ w liczbach całkowitych nieujemnych $x_i \in \mathbb{N}$ wynosi $\binom{n + k - 1}{k} = \binom{n + k - 1}{n - 1}$.
+3. **Zasada szufladkowa Dirichleta (Pigeonhole Principle):** Dla dowolnej funkcji $f \colon A \to B$ między zbiorami skończonymi, jeśli $|A| > m \cdot |B|$ ($m \in \mathbb{N}_+$), to istnieje $b \in B$ taki, że $|f^{-1}(\{b\})| \ge m + 1$.
+4. **Zasada włączania–wyłączania (Inclusion–Exclusion Principle):** Dla skończonych zbiorów $A_1, \dots, A_m$:
+   $$\left|\bigcup_{i=1}^{m} A_i\right| = \sum_{\emptyset \neq I \subseteq \{1,\dots,m\}} (-1)^{|I|-1} \left|\bigcap_{i \in I} A_i\right|.$$
+   W szczególności liczba **nieporządków (Derangements)** — permutacji zbioru $n$-elementowego bez punktów stałych — wynosi $D_n = n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$.
+</FormalDef>
+
+<Theorem title="Dwumian Newtona oraz rozwiązanie jednorodnej rekurencji liniowej 2. rzędu">
+1. **Twierdzenie dwumianowe Newtona (Binomial Theorem):** Dla każdego $n \in \mathbb{N}$ oraz $x, y \in \mathbb{R}$:
+   $$(x + y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k.$$
+2. **Liniowe równanie rekurencyjne jednorodne:** Rozważmy $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ ($c_2 \neq 0$) z równaniem charakterystycznym $r^2 - c_1 r - c_2 = 0$:
+   - Jeśli pierwiastki $r_1, r_2$ są różne ($r_1 \neq r_2$), to istnieje jednoznaczna para stałych $\alpha, \beta$ taka, że $a_n = \alpha r_1^n + \beta r_2^n$ dla wszystkich $n \ge 0$.
+   - Jeśli $r_1 = r_2 = r_0$ jest pierwiastkiem podwójnym, to rozwiązanie ma postać $a_n = (\alpha + \beta n)\, r_0^n$.
+</Theorem>
+
+<Proof collapsible title="Dowód kombinatoryczny tożsamości Pascala i sumy współczynników">
+Niech $S = \{1, 2, \dots, n\}$ oraz $1 \le k \le n - 1$. Podzielmy rodzinę wszystkich $k$-elementowych podzbiorów zbioru $S$ (których jest $\binom{n}{k}$) na dwie rozłączne klasy względem ustalonego elementu $n$:
+
+1. Podzbiory **zawierające** element $n$: po usunięciu $n$ pozostaje dowolny $(k-1)$-elementowy podzbiór zbioru $\{1, \dots, n-1\}$ — jest ich $\binom{n-1}{k-1}$.
+2. Podzbiory **niezawierające** elementu $n$: są to dokładnie $k$-elementowe podzbiory zbioru $\{1, \dots, n-1\}$ — jest ich $\binom{n-1}{k}$.
+
+Z reguły dodawania otrzymujemy $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$. Podstawiając w twierdzeniu Newtona $x = y = 1$, dostajemy natychmiast łączną liczbę wszystkich podzbiorów: $\sum_{k=0}^n \binom{n}{k} = 2^n$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Podwójne zliczanie, mylenie rozróżnialności i brak czynnika n przy pierwiastku podwójnym">
+W kombinatoryce i rekurencji trzy błędy powtarzają się najczęściej:
+
+1. **Podwójne zliczanie (Overcounting):** Chcąc policzyć układy $5$ kart z „co najmniej jednym asem”, iloczyn $4 \cdot \binom{51}{4}$ jest błędny — ręce z dwoma asami zostały policzone dwukrotnie, z trzema trzykrotnie itd. Poprawna metoda to dopełnienie $\binom{52}{5} - \binom{48}{5}$ albo włączanie–wyłączanie.
+2. **Rozróżnialne vs nierozróżnialne obiekty:** Rozmieszczenie $k$ **rozróżnialnych** kul w $n$ rozróżnialnych pudełkach daje $n^k$ możliwości, natomiast dla **nierozróżnialnych** kul jest to $\binom{n + k - 1}{k}$.
+3. **Pierwiastek podwójny w równaniu charakterystycznym:** Dla $b_n = 4b_{n-1} - 4b_{n-2}$ pierwiastek $r_0 = 2$ jest podwójny. Zapis $\alpha \cdot 2^n + \beta \cdot 2^n = (\alpha + \beta)2^n$ ma tylko jeden stopień swobody i nie spełni dowolnych warunków początkowych — trzeba użyć bazy $(\alpha + \beta n)2^n$.
+</Pitfall>
+
+<WorkedExample title="Rozwiązanie równania rekurencyjnego aₙ = 5aₙ₋₁ - 6aₙ₋₂">
+Wyznacz wzór jawny na wyraz $a_n$ ciągu zadanego rekurencją $a_n = 5 a_{n-1} - 6 a_{n-2}$ dla $n \ge 2$ z warunkami początkowymi $a_0 = 2$, $a_1 = 5$.
+
+**Krok 1 (Równanie charakterystyczne):** Podstawiając $a_n = r^n$ i dzieląc przez $r^{n-2}$, otrzymujemy:
+
+$$r^2 - 5r + 6 = (r - 2)(r - 3) = 0 \implies r_1 = 2,\; r_2 = 3.$$
+
+**Krok 2 (Postać ogólna):** Ponieważ pierwiastki są różne, mamy $a_n = \alpha \cdot 2^n + \beta \cdot 3^n$.
+
+**Krok 3 (Dopasowanie warunków początkowych):**
+
+$$\begin{cases} a_0 = \alpha + \beta = 2 \\ a_1 = 2\alpha + 3\beta = 5 \end{cases} \implies \beta = 5 - 2\cdot 2 = 1,\quad \alpha = 1.$$
+
+**Krok 4 (Wzór jawny i weryfikacja na kolejnych wyrazach):** Otrzymujemy $a_n = 2^n + 3^n$. Sprawdzenie: z rekurencji $a_2 = 5\cdot 5 - 6\cdot 2 = 13$ (ze wzoru $2^2 + 3^2 = 13$), a $a_3 = 5\cdot 13 - 6\cdot 5 = 35$ (ze wzoru $2^3 + 3^3 = 35$).
+</WorkedExample>
