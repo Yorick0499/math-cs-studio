@@ -50,7 +50,8 @@ Persisted in SQLite `scratchpads` scoped by `scope_type` (`exercise | topic | gl
 - `GET /api/health` — Service status and SQLite connectivity.
 - `GET /api/manifest` — Returns compiled `content/manifest.json`.
 - `GET /api/topics/{topic_id:path}` — Read-only topic payload (parsed `meta.yaml`, raw `theory.mdx`, `exercises.yaml` summary) with strict path-traversal protection.
-- `POST /api/verify/math` | `/api/verify/geometry` | `/api/verify/lean` — Returns `VerificationResult` (`status`, `passed`, `feedback`, `diagnostics`, `details`).
+- `GET /api/exercises` & `/api/exercises/{topic_id:path}` — Exercise banks for Topic Workbenches and Section Problem Sets.
+- `POST /api/verify/math` (+ `/api/verify/math/action`) | `/api/verify/geometry` | `/api/verify/lean` — Returns `VerificationResult` (`status`, `passed`, `feedback`, `diagnostics`, `details`).
 - `GET /api/runtimes` & `POST /api/code/run` — Returns `ExecutionResult` (`status`, `stdout`, `stderr`, `exit_code`, `artifacts`, `duration_ms`).
 - `GET/PUT /api/progress` — Per-topic progress & Tier 1–4 mastery breakdown.
 - `GET/PUT /api/scratchpads/{scope_type}/{scope_id}` — Read/write scoped scratchpad state (`content_json`).

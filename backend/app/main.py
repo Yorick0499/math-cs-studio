@@ -12,7 +12,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import DB_PATH, MANIFEST_PATH
 from app.db.database import init_db
+from app.routes.exercises import router as exercises_router
+from app.routes.progress import router as progress_router
+from app.routes.scratchpads import router as scratchpads_router
 from app.routes.topics import router as topics_router
+from app.routes.verify import router as verify_router
 
 
 @asynccontextmanager
@@ -40,6 +44,10 @@ app.add_middleware(
 )
 
 app.include_router(topics_router)
+app.include_router(exercises_router)
+app.include_router(verify_router)
+app.include_router(progress_router)
+app.include_router(scratchpads_router)
 
 
 @app.get("/api/health")

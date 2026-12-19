@@ -1,7 +1,38 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "mafs/core.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme-aware Mafs coordinate system palette */
+.MafsView {
+  --mafs-bg: #ffffff;
+  --mafs-fg: #0f172a;
+  --mafs-origin-color: #64748b;
+  --mafs-line-color: #e2e8f0;
+  --mafs-axis-stroke-width: 1.5;
+  border-radius: 0.75rem;
+}
+
+.dark .MafsView {
+  --mafs-bg: #0b1220;
+  --mafs-fg: #e2e8f0;
+  --mafs-origin-color: #94a3b8;
+  --mafs-line-color: #1e293b;
+}
+
+/* Clean MathLive input framing */
+math-field {
+  font-size: 1.05rem;
+  color: inherit;
+  background: transparent;
+  --caret-color: #6366f1;
+  --selection-background-color: rgba(99, 102, 241, 0.22);
+}
+
+math-field::part(virtual-keyboard-toggle) {
+  opacity: 0.75;
+}
 
 @layer base {
   :root {

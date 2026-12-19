@@ -78,3 +78,101 @@ export interface TopicContentPayload {
   theory_mdx: string;
   exercises_summary: ExercisesSummary;
 }
+
+export interface WorkbenchExercise {
+  id: string;
+  topic_id: string;
+  topic_title: string;
+  domain: DomainKey;
+  section: string;
+  title: string;
+  difficulty: 1 | 2 | 3 | 4;
+  mode: string;
+  estimated_minutes: number;
+  concepts: string[];
+  prompt_mdx: string;
+  hints: string[];
+  solution_mdx: string;
+}
+
+export interface DiagnosticItem {
+  severity: "info" | "warning" | "error";
+  message: string;
+  line?: number | null;
+  column?: number | null;
+}
+
+export interface VerificationResult {
+  engine: "sympy" | "lean" | "geometry";
+  mode: string;
+  status: "ok" | "failed" | "error" | "timeout" | "unavailable";
+  passed: boolean;
+  feedback: string;
+  diagnostics: DiagnosticItem[];
+  details: Record<string, unknown>;
+}
+
+export type MathActionType = "simplify" | "diff" | "integrate" | "solve" | "approx";
+
+export interface MathActionResponse {
+  status: "ok" | "error";
+  action: MathActionType;
+  result_latex: string;
+  result_text: string;
+  feedback: string;
+}
+
+export interface TierMastery {
+  solved: number;
+  total: number;
+}
+
+export type TopicStatus = "not_started" | "in_progress" | "completed";
+
+export interface TopicMastery {
+  topic_id: string;
+  status: TopicStatus;
+  solved: number;
+  total: number;
+  solved_exercise_ids: string[];
+  tiers: Record<"1" | "2" | "3" | "4", TierMastery>;
+}
+
+export interface AggregateMastery {
+  solved: number;
+  total: number;
+  tiers: Record<"1" | "2" | "3" | "4", TierMastery>;
+}
+
+export interface ProgressOverview {
+  topics: Record<string, TopicMastery>;
+  sections: Record<string, AggregateMastery>;
+  overall: AggregateMastery;
+}
+
+export type ScratchpadScopeType = "exercise" | "topic" | "global";
+
+export interface ScratchpadCell {
+  id: string;
+  latex: string;
+  note?: string;
+  actionOutputLatex?: string;
+  actionFeedback?: string;
+  stepStatus?: "idle" | "passed" | "failed";
+  stepFeedback?: string;
+}
+
+export interface MathScratchpadContent {
+  cells?: ScratchpadCell[];
+  plotExpr?: string;
+  params?: { a: number; b: number; c: number };
+}
+
+export interface ScratchpadPayload {
+  scope_type: ScratchpadScopeType;
+  scope_id: string;
+  domain: "math" | "code" | "lean";
+  language: string;
+  content: MathScratchpadContent;
+  updated_at: string | null;
+}

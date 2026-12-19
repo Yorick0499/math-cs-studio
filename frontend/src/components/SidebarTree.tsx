@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   BookOpen,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   Code2,
@@ -8,10 +9,16 @@ import {
   Search,
   Sigma,
 } from "lucide-react";
-import type { CurriculumManifest, DomainKey, ManifestTopic } from "../types/curriculum";
+import type {
+  CurriculumManifest,
+  DomainKey,
+  ManifestTopic,
+  ProgressOverview,
+} from "../types/curriculum";
 
 interface SidebarTreeProps {
   manifest: CurriculumManifest;
+  progress: ProgressOverview | null;
   selectedTopicId: string | null;
   onSelectTopic: (topicId: string) => void;
   onOpenDag: () => void;
@@ -24,6 +31,7 @@ const DOMAIN_LABELS: Record<DomainKey, { label: string; icon: typeof Sigma }> = 
 
 export function SidebarTree({
   manifest,
+  progress,
   selectedTopicId,
   onSelectTopic,
   onOpenDag,
@@ -133,6 +141,9 @@ export function SidebarTree({
                           {hasTopics ? (
                             topics.map((topic) => {
                               const active = topic.id === selectedTopicId;
+                              const mastery = progress?.topics[topic.id];
+                              const solved = mastery?.solved ?? 0;
+                              const completed = mastery?.status === "completed";
                               return (
                                 <li key={topic.id} className="my-0.5">
                                   <button
@@ -144,12 +155,18 @@ export function SidebarTree({
                                         : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100"
                                     }`}
                                   >
-                                    <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-75" />
+                                    {completed ? (
+                                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                                    ) : (
+                                      <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-75" />
+                                    )}
                                     <span className="min-w-0 flex-1">
                                       <span className="block leading-snug">{topic.title}</span>
                                       <span className="mt-0.5 flex items-center gap-2 font-mono text-[10px] text-slate-400 dark:text-slate-500">
                                         <span>{topic.estimated_minutes} min</span>
-                                        <span>· {topic.exercise_count} zad.</span>
+                                        <span>
+                                          · {solved}/{topic.exercise_count} zad.
+                                        </span>
                                       </span>
                                     </span>
                                   </button>
@@ -183,7 +200,9 @@ export function SidebarTree({
           <span>Mapa zależności (Graf DAG)</span>
         </button>
         <p className="mt-2 text-center font-mono text-[10px] text-slate-400 dark:text-slate-500">
-          {manifest.stats.total_topics} tematów · {manifest.stats.total_exercises} zadań
+          {progress
+            ? `Ukończono: ${progress.overall.solved}/${progress.overall.total} zad.`
+            : `${manifest.stats.total_topics} tematów · ${manifest.stats.total_exercises} zadań`}
         </p>
       </div>
     </aside>
