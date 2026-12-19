@@ -1,0 +1,72 @@
+<Motivation title="Od kompresji sygnałów i regresji liniowej po rozkład QR">
+**Przestrzenie wektorowe (Vector Spaces)** abstrahują pojęcie „strzałki” do dowolnych obiektów, które można dodawać i skalować: wektorów w $\mathbb{R}^n$, wielomianów, sygnałów audio, stanów kwantowych czy macierzy. Wybór odpowiedniej **bazy ortonormalnej (Orthonormal Basis)** zamienia skomplikowane obliczenia w proste iloczyny skalarne.
+
+**Ortogonalizacja Grama–Schmidta (Gram–Schmidt Process)** buduje rozkład macierzy $A = QR$, który stanowi fundament stabilnej numerycznie **metody najmniejszych kwadratów (Least Squares)** w statystyce i uczeniu maszynowym, a także algorytmu QR do wyznaczania wartości własnych.
+</Motivation>
+
+<Intuition title="Rzut ortogonalny jako najlepsze przybliżenie w podprzestrzeni">
+Gdy układ $A\mathbf{x} = \mathbf{b}$ jest sprzeczny (np. dopasowujemy prostą do $100$ zaszumionych pomiarów), wektor $\mathbf{b}$ leży poza przestrzenią kolumnową $\operatorname{Col}(A)$. Najlepsze przybliżenie $\hat{\mathbf{b}} = P\mathbf{b} \in \operatorname{Col}(A)$ to **rzut ortogonalny (Orthogonal Projection)**, dla którego wektor błędu $\mathbf{e} = \mathbf{b} - \hat{\mathbf{b}}$ jest prostopadły do całej podprzestrzeni $\operatorname{Col}(A)$.
+
+Z twierdzenia Pitagorasa dla wektorów ortogonalnych $\|\mathbf{b} - \mathbf{w}\|^2 = \|\mathbf{b} - \hat{\mathbf{b}}\|^2 + \|\hat{\mathbf{b}} - \mathbf{w}\|^2$ dla każdego $\mathbf{w} \in \operatorname{Col}(A)$, więc rzut ortogonalny jest jedynym globalnym minimizerem błędu kwadratowego! Poniższy wykres pokazuje błąd kwadratowy $E(c) = \|c\mathbf{a} - \mathbf{b}\|^2$ przy rzutowaniu na kierunek 1D.
+
+<MafsPlot
+  title="Funkcja błędu najmniejszych kwadratów E(c) = (c - 2)² + (c - 4)² + (c - 6)²"
+  fn="(x - 2)^2 + (x - 4)^2 + (x - 6)^2 + k"
+  xDomain={[0, 8]}
+  yDomain={[0, 30]}
+  interactivePoint={true}
+  sliders={[
+    { name: "k", label: "szum bazowy k", min: 0, max: 10, step: 1, initial: 0 }
+  ]}
+  caption="Minimum paraboli wypada dokładnie w punkcie c = (2 + 4 + 6)/3 = 4 — czyli w rzucie ortogonalnym wektora (2, 4, 6) na wektor jedynek (1, 1, 1)."
+/>
+</Intuition>
+
+<FormalDef title="Liniowa niezależność, baza, wymiar, baza ortonormalna i macierz rzutu">
+Niech $V$ będzie przestrzenią wektorową nad $\mathbb{R}$ z iloczynem skalarnym $\langle \cdot, \cdot \rangle$:
+1. **Liniowa niezależność (Linear Independence):** układ wektorów $(\mathbf{v}_1, \dots, \mathbf{v}_k)$ jest liniowo niezależny, jeśli:
+   $$c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0} \implies c_1 = \dots = c_k = 0.$$
+2. **Baza i wymiar (Basis & Dimension):** liniowo niezależny układ rozpinający $V$ ($\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_n\} = V$) nazywamy **bazą**, a liczbę jej elementów — **wymiarem** $\dim V = n$.
+3. **Baza ortonormalna (Orthonormal Basis):** baza $(\mathbf{q}_1, \dots, \mathbf{q}_n)$ spełniająca $\langle \mathbf{q}_i, \mathbf{q}_j \rangle = \delta_{ij}$ (czyli $1$ dla $i = j$ oraz $0$ dla $i \neq j$). Macierz $Q = [\mathbf{q}_1 \cdots \mathbf{q}_n]$ spełnia $Q^T Q = I$.
+4. **Rzut ortogonalny (Orthogonal Projection)** na prostą rozpiętą przez niezerowy wektor $\mathbf{u} \in \mathbb{R}^n$:
+   $$\operatorname{proj}_{\mathbf{u}}(\mathbf{v}) = \frac{\mathbf{v} \cdot \mathbf{u}}{\mathbf{u} \cdot \mathbf{u}} \mathbf{u} = P\mathbf{v}, \qquad P = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}.$$
+</FormalDef>
+
+<Theorem title="Twierdzenie o rzędzie (Rank–Nullity), algorytm Grama–Schmidta i równania normalne">
+1. **Twierdzenie o rzędzie i wymiarze jądra (Rank–Nullity Theorem):** dla każdego przekształcenia liniowego $T \colon V \to W$ (lub macierzy $A \in \mathbb{R}^{m \times n}$):
+   $$\operatorname{rank}(A) + \dim \ker(A) = n.$$
+2. **Ortogonalizacja Grama–Schmidta (Gram–Schmidt Orthogonalization):** dla liniowo niezależnych wektorów $\mathbf{v}_1, \dots, \mathbf{v}_k$ rekurencja:
+   $$\mathbf{u}_1 = \mathbf{v}_1, \qquad \mathbf{u}_j = \mathbf{v}_j - \sum_{i=1}^{j-1} \frac{\mathbf{v}_j \cdot \mathbf{u}_i}{\mathbf{u}_i \cdot \mathbf{u}_i} \mathbf{u}_i, \qquad \mathbf{q}_j = \frac{\mathbf{u}_j}{\|\mathbf{u}_j\|}$$
+   wytwarza bazę ortonormalną $(\mathbf{q}_1, \dots, \mathbf{q}_k)$ tej samej podprzestrzeni $\operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$.
+3. **Równania normalne metody najmniejszych kwadratów (Normal Equations):** wektor $\hat{\mathbf{x}}$ minimalizujący $\|A\mathbf{x} - \mathbf{b}\|_2$ spełnia układ:
+   $$A^T A \hat{\mathbf{x}} = A^T \mathbf{b}.$$
+</Theorem>
+
+<Proof collapsible title="Dowód idempotentności i symetrii macierzy rzutu ortogonalnego P = u u^T / (u^T u)">
+Niech $\mathbf{u} \in \mathbb{R}^n \setminus \{\mathbf{0}\}$ oraz $P = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}}$. Sprawdzamy dwie charakterystyczne własności rzutu ortogonalnego:
+
+1. **Symetria ($P^T = P$):** korzystając z $(XY)^T = Y^T X^T$ oraz faktu, że $\mathbf{u}^T \mathbf{u} \in \mathbb{R}$ jest skalarem:
+   $$P^T = \frac{(\mathbf{u}\mathbf{u}^T)^T}{\mathbf{u}^T \mathbf{u}} = \frac{(\mathbf{u}^T)^T \mathbf{u}^T}{\mathbf{u}^T \mathbf{u}} = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}} = P.$$
+2. **Idempotentność ($P^2 = P$):** z łączności mnożenia macierzy:
+   $$P^2 = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}} \cdot \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}} = \frac{\mathbf{u}(\mathbf{u}^T \mathbf{u})\mathbf{u}^T}{(\mathbf{u}^T \mathbf{u})^2} = \frac{\mathbf{u}\mathbf{u}^T}{\mathbf{u}^T \mathbf{u}} = P.$$
+
+Geometrycznie $P^2 = P$ oznacza, że ponowne zrzutowanie już zrzutowanego wektora nic nie zmienia. $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki: podprzestrzeń bez wektora zerowego, brak normalizacji w rzucie i klasyczny vs zmodyfikowany Gram–Schmidt">
+1. **Podzbiór bez wektora $\mathbf{0}$ NIE jest podprzestrzenią liniową:** prosta $x + y = 1$ w $\mathbb{R}^2$ jest podprzestrzenią *afiniczną*, lecz **nie** liniową, bo $(0, 0)$ nie spełnia równania. Pierwszy test podprzestrzeni to zawsze sprawdzenie, czy $\mathbf{0} \in W$.
+2. **Wzór na rzut $\operatorname{proj}_{\mathbf{u}}(\mathbf{v}) = (\mathbf{v} \cdot \mathbf{u})\mathbf{u}$ działa TYLKO dla wektora jednostkowego $\|\mathbf{u}\| = 1$:** jeśli $\|\mathbf{u}\| \neq 1$, bezwzględnie trzeba podzielić przez $\mathbf{u} \cdot \mathbf{u} = \|\mathbf{u}\|^2$!
+3. **Niestabilność numeryczna klasycznego Grama–Schmidta:** w arytmetyce zmiennoprzecinkowej (float64) klasyczny Gram–Schmidt może tracić ortogonalność dla źle uwarunkowanych macierzy. W praktyce (NumPy/LAPACK) stosuje się **zmodyfikowany Gram–Schmidt (MGS)** lub odbicia Householdera.
+</Pitfall>
+
+<WorkedExample title="Ortogonalizacja Grama–Schmidta dwóch wektorów w R³">
+Zortogonalizuj bazę $\mathbf{v}_1 = (1, 1, 0)^T$, $\mathbf{v}_2 = (2, 0, 1)^T$ podprzestrzeni $W \subset \mathbb{R}^3$.
+
+**Krok 1:** Przyjmujemy pierwszy wektor bez zmian: $\mathbf{u}_1 = \mathbf{v}_1 = (1, 1, 0)^T$, gdzie $\mathbf{u}_1 \cdot \mathbf{u}_1 = 1^2 + 1^2 + 0^2 = 2$.
+
+**Krok 2 (Odjęcie rzutu na $\mathbf{u}_1$):** Obliczamy $\mathbf{v}_2 \cdot \mathbf{u}_1 = 2 \cdot 1 + 0 \cdot 1 + 1 \cdot 0 = 2$, więc współczynnik rzutu wynosi $\frac{2}{2} = 1$:
+$$\mathbf{u}_2 = \mathbf{v}_2 - 1 \cdot \mathbf{u}_1 = (2, 0, 1)^T - (1, 1, 0)^T = (1, -1, 1)^T.$$
+
+**Krok 3 (Weryfikacja i normalizacja):** Sprawdzamy $\mathbf{u}_1 \cdot \mathbf{u}_2 = 1(1) + 1(-1) + 0(1) = 0$. Po podzieleniu przez normy $\|\mathbf{u}_1\| = \sqrt{2}$ i $\|\mathbf{u}_2\| = \sqrt{3}$ otrzymujemy bazę ortonormalną:
+$$\mathbf{q}_1 = \frac{1}{\sqrt{2}}(1, 1, 0)^T, \qquad \mathbf{q}_2 = \frac{1}{\sqrt{3}}(1, -1, 1)^T.$$
+</WorkedExample>

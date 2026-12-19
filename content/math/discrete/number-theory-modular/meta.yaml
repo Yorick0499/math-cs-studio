@@ -1,0 +1,11 @@
+id: math/discrete/number-theory-modular
+title: Teoria liczb, algorytm Euklidesa, arytmetyka modularna i małe twierdzenie Fermata (Number Theory & Modular Arithmetic)
+domain: math
+section: discrete
+order: 3
+summary: Podzielność, zasadnicze twierdzenie arytmetyki, algorytm Euklidesa i tożsamość Bézouta, kongruencje modulo m, odwrotność modularna, funkcja Eulera φ(n), małe twierdzenie Fermata, Chińskie Twierdzenie o Resztach oraz dowody w Core Lean 4.
+prerequisites:
+  - math/discrete/combinatorics-recurrence
+  - math/foundations/sets-relations-induction
+estimated_minutes: 65
+tags: [matematyka-dyskretna, teoria-liczb, euklides, arytmetyka-modularna, fermat, crt, lean4]

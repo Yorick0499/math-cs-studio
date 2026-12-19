@@ -34,13 +34,13 @@
       "slug": "linear-algebra",
       "title": "Algebra liniowa (Linear Algebra)",
       "order": 3,
-      "topic_count": 2,
-      "exercise_count": 14,
+      "topic_count": 3,
+      "exercise_count": 22,
       "tiers": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 2
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 4
       }
     },
     {
@@ -76,13 +76,13 @@
       "slug": "probability",
       "title": "Rachunek prawdopodobieństwa (Probability)",
       "order": 6,
-      "topic_count": 2,
-      "exercise_count": 14,
+      "topic_count": 3,
+      "exercise_count": 21,
       "tiers": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 2
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 3
       }
     },
     {
@@ -90,13 +90,13 @@
       "slug": "discrete",
       "title": "Matematyka dyskretna (Discrete Math)",
       "order": 7,
-      "topic_count": 2,
-      "exercise_count": 14,
+      "topic_count": 3,
+      "exercise_count": 22,
       "tiers": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 2
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 4
       }
     },
     {
@@ -394,6 +394,36 @@
         "2": 2,
         "3": 2,
         "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
+      "id": "math/linear-algebra/vector-spaces-orthogonality",
+      "title": "Przestrzenie wektorowe, bazy, twierdzenie o rzędzie i ortogonalizacja Grama–Schmidta (Vector Spaces & Orthogonality)",
+      "domain": "math",
+      "section": "linear-algebra",
+      "order": 3,
+      "summary": "Aksjomaty przestrzeni wektorowej, podprzestrzenie, liniowa niezależność, baza i wymiar, twierdzenie o rzędzie i wymiarze jądra (Rank-Nullity), iloczyn skalarny, bazy ortonormalne, algorytm Grama-Schmidta, rzuty ortogonalne oraz metoda najmniejszych kwadratów.",
+      "prerequisites": [
+        "math/linear-algebra/eigenvalues-diagonalization"
+      ],
+      "estimated_minutes": 65,
+      "tags": [
+        "algebra-liniowa",
+        "przestrzenie-wektorowe",
+        "baza",
+        "rank-nullity",
+        "gram-schmidt",
+        "ortogonalnosc",
+        "lean4"
+      ],
+      "path": "math/linear-algebra/vector-spaces-orthogonality",
+      "exercise_count": 8,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
       },
       "has_lean_proofs": true
     },
@@ -725,6 +755,37 @@
       "has_lean_proofs": true
     },
     {
+      "id": "math/probability/joint-distributions-clt",
+      "title": "Rozkłady łączne, kowariancja, korelacja, prawo wielkich liczb i Centralne Twierdzenie Graniczne (Joint Distributions & CLT)",
+      "domain": "math",
+      "section": "probability",
+      "order": 3,
+      "summary": "Rozkłady łączne i brzegowe wektorów losowych, niezależność zmiennych losowych, kowariancja i współczynnik korelacji Pearsona, wariancja sumy zmiennych, Słabe Prawo Wielkich Liczb (LLN) oraz Centralne Twierdzenie Graniczne (CLT).",
+      "prerequisites": [
+        "math/probability/random-variables-distributions",
+        "math/calculus/sequences-series"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "prawdopodobienstwo",
+        "rozklady-laczne",
+        "kowariancja",
+        "korelacja",
+        "prawo-wielkich-liczb",
+        "ctg",
+        "clt"
+      ],
+      "path": "math/probability/joint-distributions-clt",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
       "id": "math/discrete/combinatorics-recurrence",
       "title": "Kombinatoryka, zasada włączania–wyłączania i rekurencja (Combinatorics & Recurrence Relations)",
       "domain": "math",
@@ -780,6 +841,37 @@
         "2": 2,
         "3": 2,
         "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
+      "id": "math/discrete/number-theory-modular",
+      "title": "Teoria liczb, algorytm Euklidesa, arytmetyka modularna i małe twierdzenie Fermata (Number Theory & Modular Arithmetic)",
+      "domain": "math",
+      "section": "discrete",
+      "order": 3,
+      "summary": "Podzielność, zasadnicze twierdzenie arytmetyki, algorytm Euklidesa i tożsamość Bézouta, kongruencje modulo m, odwrotność modularna, funkcja Eulera φ(n), małe twierdzenie Fermata, Chińskie Twierdzenie o Resztach oraz dowody w Core Lean 4.",
+      "prerequisites": [
+        "math/discrete/combinatorics-recurrence",
+        "math/foundations/sets-relations-induction"
+      ],
+      "estimated_minutes": 65,
+      "tags": [
+        "matematyka-dyskretna",
+        "teoria-liczb",
+        "euklides",
+        "arytmetyka-modularna",
+        "fermat",
+        "crt",
+        "lean4"
+      ],
+      "path": "math/discrete/number-theory-modular",
+      "exercise_count": 8,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2
       },
       "has_lean_proofs": true
     },
@@ -840,13 +932,13 @@
     }
   ],
   "stats": {
-    "total_topics": 24,
-    "total_exercises": 140,
+    "total_topics": 27,
+    "total_exercises": 163,
     "tier_totals": {
-      "1": 39,
-      "2": 40,
-      "3": 37,
-      "4": 24
+      "1": 45,
+      "2": 46,
+      "3": 43,
+      "4": 29
     }
   }
 }

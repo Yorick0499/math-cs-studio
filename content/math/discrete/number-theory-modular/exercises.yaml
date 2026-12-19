@@ -1,0 +1,146 @@
+exercises:
+  - id: nt-01
+    title: Największy wspólny dzielnik algorytmem Euklidesa
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [algorytm-euklidesa, nwd, podzielnosc]
+    prompt_mdx: "Oblicz największy wspólny dzielnik $\\gcd(252, 105)$ za pomocą algorytmu Euklidesa."
+    hints:
+      - "Wykonaj dzielenie z resztą: $252 = 2 \\cdot 105 + 42$, więc $\\gcd(252, 105) = \\gcd(105, 42)$."
+      - "Kolejny krok: $105 = 2 \\cdot 42 + 21$, a następnie $42 = 2 \\cdot 21 + 0$."
+    solution_mdx: "Kolejne kroki algorytmu Euklidesa:\n\n$$\\gcd(252, 105) = \\gcd(105, 42) = \\gcd(42, 21) = \\gcd(21, 0) = 21.$$"
+    expected:
+      expression: "21"
+    regression:
+      pass_cases: ["21"]
+      fail_cases: ["42", "7", "3"]
+
+  - id: nt-02
+    title: Podstawowa arytmetyka modularna modulo 7
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [arytmetyka-modularna, kongruencja]
+    prompt_mdx: "Wyznacz jedyną resztę $r \\in \\{0, 1, 2, 3, 4, 5, 6\\}$ spełniającą kongruencję $5 \\cdot 4 + 3 \\equiv r \\pmod 7$."
+    hints:
+      - "Oblicz wartość wyrażenia $5 \\cdot 4 + 3 = 23$."
+      - "Wyznacz resztę z dzielenia $23$ przez $7$: $23 = 3 \\cdot 7 + 2$."
+    solution_mdx: "Mamy $5 \\cdot 4 + 3 = 23 = 3 \\cdot 7 + 2$, więc $r = 2$."
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["23", "3", "5"]
+
+  - id: nt-03
+    title: Odwrotność modularna modulo 11
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [odwrotnosc-modularna, kongruencja]
+    prompt_mdx: "Wyznacz jedyną liczbę $x \\in \\{1, 2, \\dots, 10\\}$ będącą odwrotnością liczby $3$ modulo $11$, czyli spełniającą $3x \\equiv 1 \\pmod{11}$."
+    hints:
+      - "Szukaj wielokrotności liczby $3$, która daje resztę $1$ przy dzieleniu przez $11$ (np. $12 = 11 + 1$)."
+      - "Sprawdź $3 \\cdot 4 = 12$."
+    solution_mdx: "Ponieważ $3 \\cdot 4 = 12 = 1 \\cdot 11 + 1 \\equiv 1 \\pmod{11}$, odwrotnością liczby $3$ modulo $11$ jest $x = 4$."
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4"]
+      fail_cases: ["3", "7", "8"]
+
+  - id: nt-04
+    title: Potęgowanie modularne z małego twierdzenia Fermata
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [male-twierdzenie-fermata, potegowanie-modularne]
+    prompt_mdx: "Wykorzystując małe twierdzenie Fermata, wyznacz resztę z dzielenia liczby $2^{100}$ przez liczbę pierwszą $11$."
+    hints:
+      - "Ponieważ $11$ jest liczbą pierwszą i $11 \\nmid 2$, z małego twierdzenia Fermata zachodzi $2^{10} \\equiv 1 \\pmod{11}$."
+      - "Zapisz $2^{100} = (2^{10})^{10}$."
+    solution_mdx: "Z małego twierdzenia Fermata $2^{10} \\equiv 1 \\pmod{11}$, więc:\n\n$$2^{100} = (2^{10})^{10} \\equiv 1^{10} = 1 \\pmod{11}.$$"
+    expected:
+      expression: "1"
+    regression:
+      pass_cases: ["1"]
+      fail_cases: ["2", "0", "10"]
+
+  - id: nt-05
+    title: Wartość funkcji Eulera φ(36)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [funkcja-eulera, rozklad-na-czynniki]
+    prompt_mdx: "Oblicz wartość funkcji Eulera $\\varphi(36)$, czyli liczbę liczb całkowitych w zbiorze $\\{1, 2, \\dots, 36\\}$ względnie pierwszych z $36$."
+    hints:
+      - "Rozłóż $36$ na czynniki pierwsze: $36 = 2^2 \\cdot 3^2$."
+      - "Zastosuj wzór $\\varphi(n) = n\\left(1 - \\frac{1}{p_1}\\right)\\left(1 - \\frac{1}{p_2}\\right)$."
+    solution_mdx: "Dla $36 = 2^2 \\cdot 3^2$ jedynymi dzielnikami pierwszymi są $2$ i $3$, skąd:\n\n$$\\varphi(36) = 36\\left(1 - \\frac{1}{2}\\right)\\left(1 - \\frac{1}{3}\\right) = 36 \\cdot \\frac{1}{2} \\cdot \\frac{2}{3} = 12.$$"
+    expected:
+      expression: "12"
+    regression:
+      pass_cases: ["12"]
+      fail_cases: ["18", "6", "24"]
+
+  - id: nt-06
+    title: Układ kongruencji (Chińskie Twierdzenie o Resztach)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [chinskie-twierdzenie-o-resztach, kongruencje]
+    prompt_mdx: "Wyznacz najmniejszą nieujemną liczbę całkowitą $x \\in \\{0, 1, \\dots, 14\\}$ spełniającą układ kongruencji: $\\begin{cases} x \\equiv 2 \\pmod 3 \\\\ x \\equiv 3 \\pmod 5 \\end{cases}$."
+    hints:
+      - "Ponieważ $\\gcd(3, 5) = 1$, CRT gwarantuje jednoznaczne rozwiązanie modulo $15$."
+      - "Z drugiego warunku $x \\in \\{3, 8, 13\\}$ — sprawdź, która z tych liczb daje resztę $2$ z dzielenia przez $3$."
+    solution_mdx: "Z kongruencji $x \\equiv 3 \\pmod 5$ w przedziale $[0, 14]$ kandydatami są $3, 8, 13$. Sprawdzając modulo $3$: $3 \\equiv 0$, $8 \\equiv 2$, $13 \\equiv 1$. Zatem jedynym rozwiązaniem modulo $15$ jest $x = 8$."
+    expected:
+      expression: "8"
+    regression:
+      pass_cases: ["8"]
+      fail_cases: ["3", "13", "23"]
+
+  - id: nt-07
+    title: Formalny dowód addytywności podzielności w Z (Core Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 8
+    concepts: [podzielnosc, dowod-formalny, lean4]
+    prompt_mdx: "Udowodnij formalnie w **Core Lean 4** (bez `sorry`), że jeśli $d \\mid a$ oraz $d \\mid b$ (zapisane jako istnienie świadków $k, m \\in \\mathbb{Z}$), to $d \\mid (a + b)$."
+    hints:
+      - "Rozpakuj założenia egzystencjalne: `rcases ha with ⟨k, hk⟩` oraz `rcases hb with ⟨m, hm⟩`."
+      - "Wskaż świadka `k + m` przez `refine ⟨k + m, ?_⟩` i użyj `rw [hk, hm, Int.mul_add]`."
+    solution_mdx: "Zwięzły dowód konstruktywny w Core Lean 4:\n\n```lean\ntheorem dvd_linear_comb (d a b : Int)\n    (ha : ∃ k : Int, a = d * k)\n    (hb : ∃ m : Int, b = d * m) :\n    ∃ q : Int, a + b = d * q := by\n  rcases ha with ⟨k, hk⟩\n  rcases hb with ⟨m, hm⟩\n  refine ⟨k + m, ?_⟩\n  rw [hk, hm, Int.mul_add]\n```"
+    workspace:
+      template_file: proofs/dvd_linear_comb.lean
+    expected:
+      theorem_name: dvd_linear_comb
+      theorem_signature: "theorem dvd_linear_comb (d a b : Int) (ha : ∃ k : Int, a = d * k) (hb : ∃ m : Int, b = d * m) : ∃ q : Int, a + b = d * q"
+    regression:
+      pass_cases:
+        - "theorem dvd_linear_comb (d a b : Int)\n    (ha : ∃ k : Int, a = d * k)\n    (hb : ∃ m : Int, b = d * m) :\n    ∃ q : Int, a + b = d * q := by\n  rcases ha with ⟨k, hk⟩\n  rcases hb with ⟨m, hm⟩\n  refine ⟨k + m, ?_⟩\n  rw [hk, hm, Int.mul_add]\n"
+      fail_cases:
+        - "theorem dvd_linear_comb (d a b : Int)\n    (ha : ∃ k : Int, a = d * k)\n    (hb : ∃ m : Int, b = d * m) :\n    ∃ q : Int, a + b = d * q := by\n  sorry\n"
+
+  - id: nt-08
+    title: Formalny dowód zgodności kongruencji z dodawaniem (Core Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 8
+    concepts: [kongruencja, arytmetyka-modularna, dowod-formalny, lean4]
+    prompt_mdx: "Udowodnij formalnie w **Core Lean 4** (bez `sorry`), że przystawanie modulo $m$ dla liczb naturalnych jest zgodne z dodawaniem: jeśli $a \\bmod m = b \\bmod m$ oraz $c \\bmod m = d \\bmod m$, to $(a + c) \\bmod m = (b + d) \\bmod m$."
+    hints:
+      - "W Core Lean 4 dostępny jest lemat `Nat.add_mod : (x + y) % m = (x % m + y % m) % m`."
+      - "Przepisz lewą stronę za pomocą `Nat.add_mod`, podstaw założenia `h1, h2`, a następnie zastosuj `← Nat.add_mod`."
+    solution_mdx: "Jednolinijkowy dowód w Core Lean 4 z wykorzystaniem `Nat.add_mod`:\n\n```lean\ntheorem mod_add_congr (a b c d m : Nat)\n    (h1 : a % m = b % m)\n    (h2 : c % m = d % m) :\n    (a + c) % m = (b + d) % m := by\n  rw [Nat.add_mod, h1, h2, ← Nat.add_mod]\n```"
+    workspace:
+      template_file: proofs/mod_add_congr.lean
+    expected:
+      theorem_name: mod_add_congr
+      theorem_signature: "theorem mod_add_congr (a b c d m : Nat) (h1 : a % m = b % m) (h2 : c % m = d % m) : (a + c) % m = (b + d) % m"
+    regression:
+      pass_cases:
+        - "theorem mod_add_congr (a b c d m : Nat)\n    (h1 : a % m = b % m)\n    (h2 : c % m = d % m) :\n    (a + c) % m = (b + d) % m := by\n  rw [Nat.add_mod, h1, h2, ← Nat.add_mod]\n"
+      fail_cases:
+        - "theorem mod_add_congr (a b c d m : Nat)\n    (h1 : a % m = b % m)\n    (h2 : c % m = d % m) :\n    (a + c) % m = (b + d) % m := by\n  sorry\n"

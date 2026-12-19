@@ -1,0 +1,81 @@
+<Motivation title="Dlaczego krzywa dzwonowa Gaussa pojawia się wszędzie — od fizyki po testy A/B?">
+Gdy mierzymy wzrost populacji, szum termiczny w elektronice, błędy pomiarowe teleskopu czy konwersję w testach A/B, niemal zawsze wyłania się ten sam kształt — **rozkład normalny (Normal Distribution)**. To nie przypadek: **Centralne Twierdzenie Graniczne (Central Limit Theorem, CLT)** gwarantuje, że suma dużej liczby niezależnych drobnych czynników losowych — niezależnie od ich pierwotnego rozkładu! — po standaryzacji zbiega do rozkładu $\mathcal{N}(0, 1)$.
+
+Aby jednak rozumieć złożone układy losowe (portfele inwestycyjne, cechy w analizie danych), musimy najpierw opisać wspólne zachowanie wielu zmiennych losowych za pomocą **rozkładów łącznych (Joint Distributions)**, **kowariancji (Covariance)** i **korelacji (Correlation)**.
+</Motivation>
+
+<Intuition title="Koncentracja średniej z próby wraz ze wzrostem n">
+Dla ciągu niezależnych zmiennych losowych $X_1, \dots, X_n$ o jednakowym rozkładzie (**i.i.d.**) ze średnią $\mu$ i wariancją $\sigma^2$, średnia z próby $\bar{X}_n = \frac{1}{n}\sum_{i=1}^{n} X_i$ ma tę samą wartość oczekiwaną $\mu$, ale jej wariancja maleje jak $\frac{\sigma^2}{n}$, a odchylenie standardowe (błąd standardowy) jak $\frac{\sigma}{\sqrt{n}}$.
+
+Oznacza to dwa fundamentalne zjawiska:
+- **Prawo Wielkich Liczb (LLN):** gęstość $\bar{X}_n$ skupia się coraz ciaśniej wokół prawdziwej średniej $\mu$.
+- **Centralne Twierdzenie Graniczne (CLT):** po przeskalowaniu przez $\sqrt{n}$ kształt rozkładu $\bar{X}_n$ przybliża gęstość gaussowską.
+
+Poniższy wykres ilustruje zawężanie się gęstości średniej z próby $\bar{X}_n$ wokół $\mu = 0$ wraz ze wzrostem liczebności próby $n$.
+
+<MafsPlot
+  title="Koncentracja gęstości średniej z próby X̄ₙ ~ N(0, 1/n) wraz ze wzrostem n"
+  fn="sqrt(n / (2 * 3.14159)) * exp(-0.5 * n * x^2)"
+  xDomain={[-3, 3]}
+  yDomain={[0, 2.2]}
+  interactivePoint={true}
+  sliders={[
+    { name: "n", label: "rozmiar próby n", min: 1, max: 25, step: 1, initial: 4 }
+  ]}
+  caption="Zwiększaj n: krzywa gęstości staje się coraz węższa (błąd standardowy σ/√n maleje) i wyższa wokół średniej μ = 0. Aby zmniejszyć błąd dwukrotnie, potrzeba czterokrotnie większej próby!"
+/>
+</Intuition>
+
+<FormalDef title="Rozkład łączny, brzegowy, kowariancja i współczynnik korelacji Pearsona">
+1. **Rozkład łączny i brzegowy (Joint & Marginal Distribution):** dla dyskretnego wektora losowego $(X, Y)$ funkcja prawdopodobieństwa łącznego to $p_{X,Y}(x, y) = \mathbb{P}(X = x, Y = y)$, a rozkład brzegowy otrzymujemy przez sumowanie po drugiej zmiennej:
+   $$p_X(x) = \sum_y p_{X,Y}(x, y), \qquad p_Y(y) = \sum_x p_{X,Y}(x, y).$$
+2. **Niezależność (Independence):** zmienne $X, Y$ są niezależne wtedy i tylko wtedy, gdy $p_{X,Y}(x, y) = p_X(x) p_Y(y)$ dla wszystkich $(x, y)$ (w przypadku ciągłym: $f_{X,Y}(x, y) = f_X(x) f_Y(y)$).
+3. **Kowariancja (Covariance):**
+   $$\operatorname{Cov}(X, Y) = \mathbb{E}\bigl[(X - \mathbb{E}[X])(Y - \mathbb{E}[Y])\bigr] = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y].$$
+4. **Współczynnik korelacji Pearsona (Pearson Correlation Coefficient)** dla $\sigma_X, \sigma_Y > 0$:
+   $$\rho(X, Y) = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \sigma_Y} \in [-1, 1].$$
+</FormalDef>
+
+<Theorem title="Wariancja sumy, Słabe Prawo Wielkich Liczb (WLLN) i Centralne Twierdzenie Graniczne (CLT)">
+1. **Wariancja kombinacji liniowej:** dla dowolnych $a, b \in \mathbb{R}$ oraz zmiennych $X, Y$ o skończonych wariancjach:
+   $$\operatorname{Var}(aX + bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y) + 2ab\operatorname{Cov}(X, Y).$$
+   Gdy $X, Y$ są niezależne, $\operatorname{Cov}(X, Y) = 0$ i $\operatorname{Var}(aX + bY) = a^2\operatorname{Var}(X) + b^2\operatorname{Var}(Y)$.
+2. **Słabe Prawo Wielkich Liczb (Weak Law of Large Numbers, Chinczyna):** niech $X_1, X_2, \dots$ będą i.i.d. z $\mathbb{E}[X_i] = \mu$ i $\operatorname{Var}(X_i) = \sigma^2 < \infty$. Wówczas dla każdego $\varepsilon > 0$:
+   $$\lim_{n \to \infty} \mathbb{P}\bigl(|\bar{X}_n - \mu| \ge \varepsilon\bigr) = 0.$$
+3. **Centralne Twierdzenie Graniczne (Central Limit Theorem, Lindeberga–Lévy'ego):** przy tych samych założeniach (z $\sigma > 0$) standaryzowana średnia zbiega według rozkładu do standardowego rozkładu normalnego:
+   $$Z_n = \frac{\bar{X}_n - \mu}{\sigma / \sqrt{n}} = \frac{\sum_{i=1}^n X_i - n\mu}{\sigma\sqrt{n}} \xrightarrow{d} \mathcal{N}(0, 1).$$
+</Theorem>
+
+<Proof collapsible title="Dowód Słabego Prawa Wielkich Liczb z nierówności Czebyszewa">
+Niech $X_1, \dots, X_n$ będą i.i.d. ze średnią $\mu$ i skończoną wariancją $\sigma^2$. Z liniowości wartości oczekiwanej oraz niezależności zmiennych:
+
+$$\mathbb{E}[\bar{X}_n] = \frac{1}{n}\sum_{i=1}^{n} \mathbb{E}[X_i] = \mu, \qquad \operatorname{Var}(\bar{X}_n) = \frac{1}{n^2}\sum_{i=1}^{n} \operatorname{Var}(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}.$$
+
+Stosując **nierówność Czebyszewa (Chebyshev's Inequality)** do zmiennej $\bar{X}_n$ dla dowolnego $\varepsilon > 0$:
+
+$$0 \le \mathbb{P}\bigl(|\bar{X}_n - \mu| \ge \varepsilon\bigr) \le \frac{\operatorname{Var}(\bar{X}_n)}{\varepsilon^2} = \frac{\sigma^2}{n\varepsilon^2}.$$
+
+Ponieważ $\lim_{n \to \infty} \frac{\sigma^2}{n\varepsilon^2} = 0$, z twierdzenia o trzech ciągach otrzymujemy $\lim_{n \to \infty} \mathbb{P}(|\bar{X}_n - \mu| \ge \varepsilon) = 0$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki: zerowa korelacja to NIE niezależność, znak w wariancji różnicy i brak wariancji w CLT">
+1. **$\operatorname{Cov}(X, Y) = 0$ NIE implikuje niezależności:** korelacja mierzy wyłącznie zależność **liniową**. Niech $X \sim \operatorname{Uniform}\{-1, 0, 1\}$ oraz $Y = X^2$. Zmienne są deterministycznie zależne, lecz $\mathbb{E}[X] = 0$ i $\mathbb{E}[XY] = \mathbb{E}[X^3] = 0$, więc $\operatorname{Cov}(X, Y) = 0$!
+2. **Wariancja różnicy niezależnych zmiennych DODAJĘ wariancje:** dla niezależnych $X, Y$ zachodzi $\operatorname{Var}(X - Y) = \operatorname{Var}(X) + (-1)^2\operatorname{Var}(Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$, a **nie** $\operatorname{Var}(X) - \operatorname{Var}(Y)$! Niepewność nie znika przy odejmowaniu.
+3. **CLT wymaga skończonej wariancji $\sigma^2 < \infty$:** średnia z próbki o rozkładzie Cauchy'ego (który nie ma nawet wartości oczekiwanej) ma dokładnie ten sam rozkład Cauchy'ego dla dowolnego $n$ — nie zbiega ani do stałej, ani do Gaussa!
+</Pitfall>
+
+<WorkedExample title="Kowariancja i korelacja kombinacji liniowych niezależnych zmiennych">
+Niech $U$ i $V$ będą niezależnymi zmiennymi losowymi o wariancjach $\operatorname{Var}(U) = 4$ oraz $\operatorname{Var}(V) = 9$. Zdefiniujmy $X = U + V$ oraz $Y = 2U - V$. Oblicz $\operatorname{Cov}(X, Y)$ oraz $\rho(X, Y)$.
+
+**Krok 1 (Dwuliniowość kowariancji):** Korzystamy z faktu, że $\operatorname{Cov}(U, U) = \operatorname{Var}(U)$, $\operatorname{Cov}(V, V) = \operatorname{Var}(V)$ oraz z niezależności $\operatorname{Cov}(U, V) = 0$:
+$$\begin{aligned}
+\operatorname{Cov}(X, Y) &= \operatorname{Cov}(U + V,\; 2U - V) \\
+&= 2\operatorname{Cov}(U, U) - \operatorname{Cov}(U, V) + 2\operatorname{Cov}(V, U) - \operatorname{Cov}(V, V) \\
+&= 2\operatorname{Var}(U) - \operatorname{Var}(V) = 2(4) - 9 = -1.
+\end{aligned}$$
+
+**Krok 2 (Wariancje i korelacja):** Ponieważ $U$ i $V$ są niezależne:
+$$\operatorname{Var}(X) = 4 + 9 = 13, \qquad \operatorname{Var}(Y) = 2^2(4) + (-1)^2(9) = 16 + 9 = 25.$$
+Stąd odchylenia standardowe to $\sigma_X = \sqrt{13}$ oraz $\sigma_Y = 5$, więc:
+$$\rho(X, Y) = \frac{-1}{5\sqrt{13}}.$$
+</WorkedExample>
