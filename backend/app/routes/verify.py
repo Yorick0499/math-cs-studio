@@ -12,6 +12,7 @@ from app.config import CONTENT_DIR, DB_PATH
 from app.db.database import get_connection
 from app.engines.contracts import VerificationResult
 from app.engines.geometry_verifier import GeometryMode, verify_geometry
+from app.engines.lean_verifier import LeanMode, get_lean_status, verify_lean
 from app.engines.sympy_verifier import MathAction, MathMode, run_math_action, verify_math
 from app.routes.exercises import load_raw_topic_exercises
 
@@ -29,6 +30,11 @@ SYMPY_MODES: set[str] = {
 GEOMETRY_MODES: set[str] = {
     "geometry_2d",
     "geometry_3d",
+}
+
+LEAN_MODES: set[str] = {
+    "lean_proof",
+    "lean_sandbox",
 }
 
 
@@ -70,6 +76,18 @@ class GeometryVerifyRequest(BaseModel):
     exercise_id: str | None = None
     mode: GeometryMode | None = None
     expected: dict[str, Any] | None = None
+    record_attempt: bool = True
+
+
+class LeanVerifyRequest(BaseModel):
+    """Payload for POST /api/verify/lean."""
+
+    code: str = Field(min_length=1)
+    topic_id: str | None = None
+    exercise_id: str | None = None
+    mode: LeanMode = "lean_proof"
+    expected: dict[str, Any] | None = None
+    inspect_only: bool = False
     record_attempt: bool = True
 
 
@@ -253,4 +271,58 @@ def verify_geometry_endpoint(payload: GeometryVerifyRequest) -> VerificationResu
         mode=payload.mode,
         snapshot=payload.snapshot,
         expected=payload.expected or {},
+    )
+
+
+@router.get("/lean/status")
+def lean_status_endpoint() -> dict[str, Any]:
+    """Report local Lean 4 (`lake` / `lean`) availability and install guidance."""
+    return get_lean_status()
+
+
+@router.post("/lean", response_model=VerificationResult)
+async def verify_lean_endpoint(payload: LeanVerifyRequest) -> VerificationResult:
+    """Verify a Lean 4 formal proof exercise or sandbox snippet via `lake env lean --json`."""
+    if payload.topic_id and payload.exercise_id:
+        _, raw_exercises = load_raw_topic_exercises(payload.topic_id, CONTENT_DIR)
+        exercise = next(
+            (item for item in raw_exercises if item.get("id") == payload.exercise_id),
+            None,
+        )
+        if exercise is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Exercise '{payload.exercise_id}' not found in '{payload.topic_id}'.",
+            )
+
+        mode_str = str(exercise["mode"])
+        if mode_str not in LEAN_MODES:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Exercise mode '{mode_str}' is not handled by Lean 4 verifier.",
+            )
+
+        result = await verify_lean(
+            code=payload.code,
+            mode=cast(LeanMode, mode_str),
+            expected=dict(exercise.get("expected", {})),
+            inspect_only=payload.inspect_only,
+        )
+        if payload.record_attempt and not payload.inspect_only and result.status != "unavailable":
+            _record_exercise_attempt(
+                topic_id=payload.topic_id,
+                exercise_id=payload.exercise_id,
+                difficulty=int(exercise["difficulty"]),
+                mode=mode_str,
+                submission=payload.code,
+                result=result,
+                total_topic_exercises=len(raw_exercises),
+            )
+        return result
+
+    return await verify_lean(
+        code=payload.code,
+        mode=payload.mode,
+        expected=payload.expected or {},
+        inspect_only=payload.inspect_only,
     )
