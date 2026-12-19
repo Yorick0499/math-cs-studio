@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" role="img" aria-label="Math &amp; CS Studio System Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1096" height="496" rx="18" fill="url(#archBg)" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">
+    Local-First Full-Stack &amp; Four-Engine Verification Flow
+  </text>
+  <text x="1064" y="42" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#94A3B8">
+    100% Local · Zero Cloud Lock-in · Resource Guardrails Active
+  </text>
+  <line x1="36" y1="56" x2="1064" y2="56" stroke="url(#accentLine)" stroke-width="1.5" opacity="0.65"/>
+
+  <!-- ROW 1: Knowledge Base & Frontend -->
+  <!-- Declarative Knowledge Base -->
+  <g transform="translate(36, 78)">
+    <rect width="310" height="126" rx="12" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect width="310" height="28" rx="12" fill="#0EA5E9" fill-opacity="0.16"/>
+    <text x="16" y="19" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#7DD3FC">
+      DECLARATIVE CONTENT (content/)
+    </text>
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#CBD5E1">
+      <text x="16" y="50">• meta.yaml + Prerequisite DAG</text>
+      <text x="16" y="70">• theory.mdx (5-block anatomy)</text>
+      <text x="16" y="90">• exercises.yaml (Tiers 1–4)</text>
+      <text x="16" y="110">• proofs/*.lean → manifest.json</text>
+    </g>
+  </g>
+
+  <!-- React 19 Frontend -->
+  <g transform="translate(396, 78)">
+    <rect width="668" height="126" rx="12" fill="#111C33" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect width="668" height="28" rx="12" fill="#6366F1" fill-opacity="0.18"/>
+    <text x="16" y="19" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#C7D2FE">
+      FRONTEND — Vite + React 19 + TypeScript (pl-PL UI · Lazy-Loaded Heavy Modules)
+    </text>
+
+    <!-- 3 sub-blocks inside frontend -->
+    <g transform="translate(14, 40)">
+      <rect width="204" height="74" rx="8" fill="#0B1220" stroke="#334155"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#E2E8F0">Theory Reader &amp; DAG</text>
+      <text x="12" y="40" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">MDX + KaTeX + Mafs</text>
+      <text x="12" y="58" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#38BDF8">Light / Dark · 65–75ch</text>
+    </g>
+    <g transform="translate(232, 40)">
+      <rect width="204" height="74" rx="8" fill="#0B1220" stroke="#334155"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#E2E8F0">Split Workbench</text>
+      <text x="12" y="40" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">MathLive · JSXGraph</text>
+      <text x="12" y="58" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#34D399">R3F demand · dpr≤1.5</text>
+    </g>
+    <g transform="translate(450, 40)">
+      <rect width="204" height="74" rx="8" fill="#0B1220" stroke="#334155"/>
+      <text x="12" y="21" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#E2E8F0">Dual Scratchpads</text>
+      <text x="12" y="40" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">Math Cells + Sketch</text>
+      <text x="12" y="58" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#FBBF24">Monaco Code / Lean</text>
+    </g>
+  </g>
+
+  <!-- Arrow: Content -> Frontend -->
+  <line x1="346" y1="141" x2="390" y2="141" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)"/>
+
+  <!-- ROW 2: FastAPI Backend & SQLite -->
+  <g transform="translate(396, 240)">
+    <rect width="424" height="92" rx="12" fill="#111C33" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect width="424" height="26" rx="12" fill="#10B981" fill-opacity="0.16"/>
+    <text x="16" y="18" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7">
+      FASTAPI BACKEND (Python 3.12 · 1 Worker · Semaphore(2))
+    </text>
+    <text x="16" y="49" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">
+      /api/health · /api/manifest · /api/progress · /api/scratchpads
+    </text>
+    <text x="16" y="71" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94A3B8">
+      Unified Contracts: VerificationResult &amp; ExecutionResult (Pydantic v2)
+    </text>
+  </g>
+
+  <!-- SQLite DB -->
+  <g transform="translate(856, 240)">
+    <rect width="208" height="92" rx="12" fill="#111C33" stroke="#FBBF24" stroke-opacity="0.6" stroke-width="1.3"/>
+    <rect width="208" height="26" rx="12" fill="#F59E0B" fill-opacity="0.16"/>
+    <text x="14" y="18" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FDE68A">
+      SQLITE (progress.db)
+    </text>
+    <text x="14" y="48" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">• topic_progress</text>
+    <text x="14" y="65" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">• exercise_attempts</text>
+    <text x="14" y="82" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">• scratchpads (scoped)</text>
+  </g>
+
+  <!-- Validator Gate box on left of row 2 -->
+  <g transform="translate(36, 240)">
+    <rect width="310" height="92" rx="12" fill="#111C33" stroke="#94A3B8" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect width="310" height="26" rx="12" fill="#64748B" fill-opacity="0.22"/>
+    <text x="16" y="18" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#E2E8F0">
+      ZERO-TOKEN GATE (make verify)
+    </text>
+    <text x="16" y="48" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">• tsc --noEmit + ruff check</text>
+    <text x="16" y="66" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CBD5E1">• Schema, KaTeX &amp; DAG check</text>
+    <text x="16" y="83" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34D399">• pytest pass/fail regression</text>
+  </g>
+
+  <!-- Arrows between Row 1 & Row 2 -->
+  <line x1="608" y1="204" x2="608" y2="235" stroke="#818CF8" stroke-width="1.8" marker-end="url(#arrowIndigo)" marker-start="url(#arrowIndigo)"/>
+  <line x1="820" y1="286" x2="851" y2="286" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)" marker-start="url(#arrowEmerald)"/>
+  <line x1="191" y1="204" x2="191" y2="235" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowCyan)"/>
+
+  <!-- ROW 3: Four Verification & Execution Engines -->
+  <!-- Connector bus from FastAPI down to 4 engines -->
+  <line x1="608" y1="332" x2="608" y2="352" stroke="#34D399" stroke-width="1.8"/>
+  <line x1="160" y1="352" x2="940" y2="352" stroke="#34D399" stroke-width="1.5"/>
+  <line x1="160" y1="352" x2="160" y2="369" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowEmerald)"/>
+  <line x1="420" y1="352" x2="420" y2="369" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowEmerald)"/>
+  <line x1="680" y1="352" x2="680" y2="369" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowEmerald)"/>
+  <line x1="940" y1="352" x2="940" y2="369" stroke="#34D399" stroke-width="1.5" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Engine 1: SymPy -->
+  <g transform="translate(36, 375)">
+    <rect width="248" height="104" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.3"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#38BDF8">1. SymPy Engine</text>
+    <text x="14" y="46" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#CBD5E1">LaTeX → SymPy AST</text>
+    <text x="14" y="64" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">symbolic_equiv · step_equiv</text>
+    <text x="14" y="82" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">antiderivative (+C) · matrix</text>
+  </g>
+
+  <!-- Engine 2: Lean 4 -->
+  <g transform="translate(296, 375)">
+    <rect width="248" height="104" rx="12" fill="#0B1220" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.3"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#818CF8">2. Lean 4 Prover</text>
+    <text x="14" y="46" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#CBD5E1">lake env lean --json</text>
+    <text x="14" y="64" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">No sorry · Tactic Infoview</text>
+    <text x="14" y="82" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">Core Lean · Graceful fallback</text>
+  </g>
+
+  <!-- Engine 3: Geometry -->
+  <g transform="translate(556, 375)">
+    <rect width="248" height="104" rx="12" fill="#0B1220" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.3"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#34D399">3. Geometry 2D/3D</text>
+    <text x="14" y="46" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#CBD5E1">JSXGraph &amp; 3D Snapshots</text>
+    <text x="14" y="64" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">Collinearity · Orthogonality</text>
+    <text x="14" y="82" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">Area · Volume · Vector eqs</text>
+  </g>
+
+  <!-- Engine 4: Code Sandbox -->
+  <g transform="translate(816, 375)">
+    <rect width="248" height="104" rx="12" fill="#0B1220" stroke="#FBBF24" stroke-opacity="0.65" stroke-width="1.3"/>
+    <text x="14" y="24" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#FBBF24">4. Code Sandbox</text>
+    <text x="14" y="46" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#CBD5E1">Python · C++ (g++) · SQL</text>
+    <text x="14" y="64" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">matplotlib SVG/PNG · tables</text>
+    <text x="14" y="82" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#94A3B8">5–10s · 512MB · 64KB cap</text>
+  </g>
+</svg>

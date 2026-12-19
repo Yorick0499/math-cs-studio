@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Math &amp; CS Studio Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="52%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <linearGradient id="cyanIndigo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="20%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="84%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="316" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer rounded container -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#bg)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#grid)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#glowLeft)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#glowRight)"/>
+
+    <!-- Top glowing accent bar -->
+    <rect x="0" y="0" width="1200" height="3" fill="url(#cyanIndigo)"/>
+
+    <!-- Subtle decorative integral curve & shaded area across right/bottom -->
+    <path d="M 650 250 C 720 245, 760 115, 845 110 C 925 105, 965 215, 1050 185 C 1105 165, 1140 120, 1190 95 L 1190 280 L 650 280 Z"
+          fill="url(#areaGrad)"/>
+    <path d="M 650 250 C 720 245, 760 115, 845 110 C 925 105, 965 215, 1050 185 C 1105 165, 1140 120, 1190 95"
+          fill="none" stroke="url(#cyanIndigo)" stroke-width="2.5"/>
+
+    <!-- Tangent line & highlighted derivative point -->
+    <line x1="740" y1="168" x2="945" y2="62" stroke="#34D399" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.85"/>
+    <circle cx="845" cy="110" r="9" fill="#38BDF8" fill-opacity="0.22"/>
+    <circle cx="845" cy="110" r="4.5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.5"/>
+
+    <!-- Right-side isometric 3D wireframe polyhedron motif -->
+    <g transform="translate(985, 58)" stroke="#818CF8" stroke-width="1.3" fill="none" opacity="0.72">
+      <polygon points="75,8 138,44 138,116 75,152 12,116 12,44"/>
+      <line x1="75" y1="8" x2="75" y2="80"/>
+      <line x1="75" y1="80" x2="138" y2="116"/>
+      <line x1="75" y1="80" x2="12" y2="116"/>
+      <line x1="12" y1="44" x2="75" y2="80" stroke="#38BDF8" stroke-dasharray="3 3"/>
+      <line x1="138" y1="44" x2="75" y2="80" stroke="#38BDF8" stroke-dasharray="3 3"/>
+      <line x1="75" y1="80" x2="75" y2="152" stroke="#34D399" stroke-dasharray="3 3"/>
+      <circle cx="75" cy="80" r="3" fill="#38BDF8" stroke="none"/>
+      <circle cx="75" cy="8" r="2.5" fill="#818CF8" stroke="none"/>
+      <circle cx="138" cy="44" r="2.5" fill="#818CF8" stroke="none"/>
+      <circle cx="12" cy="44" r="2.5" fill="#818CF8" stroke="none"/>
+    </g>
+
+    <!-- Floating subtle mathematical glyphs -->
+    <g font-family="Georgia, 'Times New Roman', serif" fill="#CBD5E1" opacity="0.22" font-size="26">
+      <text x="720" y="74">∀ε &gt; 0 ∃δ &gt; 0</text>
+      <text x="872" y="255">∫ f(x) dx = F(x) + C</text>
+      <text x="1088" y="250">∇ · E</text>
+      <text x="698" y="218">⊢ P → Q</text>
+    </g>
+
+    <!-- Terminal status pill top-left -->
+    <g transform="translate(52, 34)">
+      <rect x="0" y="0" width="388" height="30" rx="15" fill="#0F172A" stroke="#334155" stroke-width="1"/>
+      <circle cx="16" cy="15" r="4" fill="#34D399"/>
+      <text x="30" y="19" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#94A3B8">
+        ~/math-cs-studio $ <tspan fill="#E2E8F0">make verify</tspan> <tspan fill="#34D399">✓ 4-engine ready</tspan>
+      </text>
+    </g>
+
+    <!-- Main Hero Typography -->
+    <text x="52" y="142" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          font-size="52" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">
+      Math &amp; CS <tspan fill="url(#cyanIndigo)">Studio</tspan>
+    </text>
+
+    <text x="54" y="180" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+          font-size="18" font-weight="400" fill="#CBD5E1">
+      Local-First Academic Learning Platform for Formal Mathematics &amp; Computer Science
+    </text>
+
+    <text x="54" y="206" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="13" fill="#94A3B8">
+      Rigorous Theory (MDX + KaTeX) · Interactive 2D/3D Geometry · Automated Symbolic, Lean 4 &amp; Code Verification
+    </text>
+
+    <!-- Bottom feature chips -->
+    <g transform="translate(52, 240)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+      <rect x="0" y="0" width="136" height="30" rx="8" fill="#0EA5E9" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.5"/>
+      <text x="68" y="19" text-anchor="middle" fill="#7DD3FC">SymPy + NumPy</text>
+
+      <rect x="148" y="0" width="128" height="30" rx="8" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.5"/>
+      <text x="212" y="19" text-anchor="middle" fill="#C7D2FE">Lean 4 Proofs</text>
+
+      <rect x="288" y="0" width="144" height="30" rx="8" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-opacity="0.5"/>
+      <text x="360" y="19" text-anchor="middle" fill="#6EE7B7">2D/3D Geometry</text>
+
+      <rect x="444" y="0" width="166" height="30" rx="8" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24" stroke-opacity="0.5"/>
+      <text x="527" y="19" text-anchor="middle" fill="#FDE68A">Python · C++ · SQL</text>
+    </g>
+  </g>
+
+  <!-- Crisp border -->
+  <rect x="2" y="2" width="1196" height="316" rx="18" fill="none" stroke="#334155" stroke-width="1.5"/>
+</svg>
