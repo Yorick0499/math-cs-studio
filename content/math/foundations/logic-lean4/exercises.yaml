@@ -1,0 +1,88 @@
+exercises:
+  - id: lean-01
+    title: Równość definicyjna n + 0 = n
+    difficulty: 1
+    mode: lean_proof
+    estimated_minutes: 3
+    concepts: [rfl, rownosc-definicyjna, lean4]
+    prompt_mdx: "Uzupełnij dowód twierdzenia $\\forall n \\in \\mathbb{N},\\; n + 0 = n$ w Core Lean 4 bez użycia `sorry`."
+    hints:
+      - "W Core Lean 4 dodawanie `n + 0` upraszcza się definicyjnie bezpośrednio do `n`."
+      - "Zastąp `sorry` pojedynczą taktyką `rfl`."
+    solution_mdx: "Ponieważ `n + 0` jest definicyjnie równe `n`, dowód zamyka pojedyncza taktyka `rfl`:\n\n`theorem add_zero_right_ex (n : Nat) : n + 0 = n := by rfl`"
+    workspace:
+      template_file: proofs/ex01_add_zero.lean
+    expected:
+      theorem_name: add_zero_right_ex
+      theorem_signature: "theorem add_zero_right_ex (n : Nat) : n + 0 = n"
+    regression:
+      pass_cases:
+        - "theorem add_zero_right_ex (n : Nat) : n + 0 = n := by\n  rfl\n"
+      fail_cases:
+        - "theorem add_zero_right_ex (n : Nat) : n + 0 = n := by\n  sorry\n"
+
+  - id: lean-02
+    title: Przemienność koniunkcji P ∧ Q → Q ∧ P
+    difficulty: 2
+    mode: lean_proof
+    estimated_minutes: 5
+    concepts: [koniunkcja, cases, constructor, lean4]
+    prompt_mdx: "Udowodnij w Core Lean 4, że dla dowolnych zdań $P, Q \\colon \\mathrm{Prop}$ zachodzi implikacja $P \\land Q \\to Q \\land P$."
+    hints:
+      - "Użyj `cases h with | intro hp hq =>`, aby rozbić hipotezę `h : P ∧ Q` na składowe `hp : P` i `hq : Q`."
+      - "Zbuduj wynikowy term za pomocą `exact ⟨hq, hp⟩` lub taktyki `constructor`."
+    solution_mdx: "Rozbijamy hipotezę `h : P ∧ Q` taktyką `cases h with | intro hp hq =>`, a następnie zamykamy cel przez `exact ⟨hq, hp⟩`."
+    workspace:
+      template_file: proofs/ex02_and_comm.lean
+    expected:
+      theorem_name: and_comm_ex
+      theorem_signature: "theorem and_comm_ex (P Q : Prop) : P ∧ Q → Q ∧ P"
+    regression:
+      pass_cases:
+        - "theorem and_comm_ex (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  intro h\n  cases h with\n  | intro hp hq => exact ⟨hq, hp⟩\n"
+      fail_cases:
+        - "theorem and_comm_ex (P Q : Prop) : P ∧ Q → Q ∧ P := by\n  intro h\n  sorry\n"
+
+  - id: lean-03
+    title: Przechodniość implikacji
+    difficulty: 3
+    mode: lean_proof
+    estimated_minutes: 6
+    concepts: [implikacja, curry-howard, exact, lean4]
+    prompt_mdx: "Udowodnij przechodniość implikacji $(P \\to Q) \\to (Q \\to R) \\to (P \\to R)$ w Core Lean 4."
+    hints:
+      - "Masz już w kontekście hipotezy `hpq : P → Q`, `hqr : Q → R` oraz `hp : P`."
+      - "Zastosuj funkcję `hpq` do `hp`, otrzymując dowód `Q`, a następnie podaj go do `hqr`: `exact hqr (hpq hp)`."
+    solution_mdx: "Po wprowadzeniu `intro hpq hqr hp` składamy implikacje jak funkcje: `exact hqr (hpq hp)`."
+    workspace:
+      template_file: proofs/ex03_imp_trans.lean
+    expected:
+      theorem_name: imp_trans_ex
+      theorem_signature: "theorem imp_trans_ex (P Q R : Prop) : (P → Q) → (Q → R) → (P → R)"
+    regression:
+      pass_cases:
+        - "theorem imp_trans_ex (P Q R : Prop) : (P → Q) → (Q → R) → (P → R) := by\n  intro hpq hqr hp\n  exact hqr (hpq hp)\n"
+      fail_cases:
+        - "theorem imp_trans_ex (P Q R : Prop) : (P → Q) → (Q → R) → (P → R) := by\n  sorry\n"
+
+  - id: lean-04
+    title: Indukcja matematyczna 0 + n = n
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [indukcja, liczby-naturalne, simp, lean4]
+    prompt_mdx: "Udowodnij przez indukcję strukturalną w Core Lean 4, że dla każdej liczby naturalnej $n \\in \\mathbb{N}$ zachodzi $0 + n = n$."
+    hints:
+      - "W gałęzi bazowej `zero` cel `0 + 0 = 0` zamyka taktyka `rfl`."
+      - "W kroku indukcyjnym `succ k ih` użyj lematu `Nat.add_succ` oraz założenia indukcyjnego `ih` (np. `simp [Nat.add_succ, ih]`)."
+    solution_mdx: "W gałęzi `zero` używamy `rfl`, a w gałęzi `succ k ih` upraszczamy `0 + (k + 1)` do `(0 + k) + 1 = k + 1` poleceniem `simp [Nat.add_succ, ih]`."
+    workspace:
+      template_file: proofs/ex04_zero_add.lean
+    expected:
+      theorem_name: zero_add_ex
+      theorem_signature: "theorem zero_add_ex (n : Nat) : 0 + n = n"
+    regression:
+      pass_cases:
+        - "theorem zero_add_ex (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ k ih => simp [Nat.add_succ, ih]\n"
+      fail_cases:
+        - "theorem zero_add_ex (n : Nat) : 0 + n = n := by\n  sorry\n"

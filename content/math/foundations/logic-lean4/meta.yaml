@@ -1,0 +1,9 @@
+id: math/foundations/logic-lean4
+title: Logika formalna i dowody w Lean 4 (Formal Logic & Lean 4)
+domain: math
+section: foundations
+order: 1
+summary: Rachunek zdań, izomorfizm Curry'ego-Howarda oraz formalna weryfikacja dowodów i indukcji matematycznej w lekkim Core Lean 4.
+prerequisites: []
+estimated_minutes: 50
+tags: [logika, dowody-formalne, lean4, indukcja, curry-howard]

@@ -1,0 +1,49 @@
+<Motivation title="Skąd pewność, że dowód matematyczny nie zawiera ukrytej luki?">
+W złożonych dowodach analizy, algebry czy teorii programów łatwo przeoczyć przypadek brzegowy lub niejawne założenie. **Asystenty dowodzenia (Proof Assistants)** takie jak **Lean 4** sprawdzają każdy krok wnioskowania mechanicznie za pomocą niewielkiego, godnego zaufania jądra (*kernel*). Jeśli Lean 4 zaakceptuje dowód bez luki `sorry`, twierdzenie jest gwarantowanie poprawne w ramach aksjomatyki teorii typów.
+</Motivation>
+
+<Intuition title="Izomorfizm Curry'ego-Howarda: twierdzenia to typy, dowody to programy">
+W teorii typów zależnych (Dependent Type Theory) każdemu zdaniu logicznemu odpowiada pewien **typ**, a jego dowodowi — **wartość (term)** tego typu:
+
+- Implikacja $P \to Q$ to typ funkcji przekształcającej dowód $P$ w dowód $Q$.
+- Koniunkcja $P \land Q$ to typ pary $\langle h_p, h_q \rangle$ zawierającej jednocześnie dowód $P$ oraz dowód $Q$.
+- W trybie taktyk (`:= by`) budujemy taki term krok po kroku, redukując aktualny cel (wyświetlany za symbolem `⊢` w panelu **Infoview**) aż wszystkie cele znikną.
+</Intuition>
+
+<FormalDef title="Podstawowe reguły dedukcji naturalnej w Core Lean 4">
+Niech $P, Q, R \colon \mathrm{Prop}$ będą zdaniami logicznymi. Podstawowe taktyki odpowiadają bezpośrednio regułom wprowadzania i eliminacji:
+
+1. **Wprowadzenie implikacji (`intro h`):** aby dowieść $\vdash P \to Q$, przyjmujemy hipotezę $h \colon P$ i redukujemy cel do $\vdash Q$.
+2. **Wprowadzenie koniunkcji (`constructor` lub `exact ⟨hp, hq⟩`):** cel $\vdash P \land Q$ rozbija się na dwa podcele $\vdash P$ oraz $\vdash Q$.
+3. **Eliminacja koniunkcji (`cases h with | intro hp hq => ...`):** z założenia $h \colon P \land Q$ wydobywamy składowe $h_p \colon P$ oraz $h_q \colon Q$.
+4. **Zwrotność równości (`rfl`):** zamyka cel postaci $\vdash a = b$, gdy obie strony są definicyjnie równe (np. $n + 0 = n$ w definicji `Nat.add`).
+</FormalDef>
+
+<Theorem title="Zasada indukcji matematycznej dla liczb naturalnych">
+Dla dowolnego predykatu $P \colon \mathbb{N} \to \mathrm{Prop}$, jeśli zachodzi baza $P(0)$ oraz krok indukcyjny $\forall k \in \mathbb{N},\; P(k) \to P(k + 1)$, to:
+
+$$\forall n \in \mathbb{N} \quad P(n).$$
+
+W Core Lean 4 zasadę tę realizuje taktyka `induction n with | zero => ... | succ k ih => ...`.
+</Theorem>
+
+<Proof collapsible title="Dlaczego 0 + n = n wymaga indukcji, a n + 0 = n nie?">
+W definicji dodawania w `Init` (Core Lean 4) rekurencja odbywa się po **drugim** argumencie:
+
+- `n + 0` upraszcza się definicyjnie bezpośrednio do `n` (wystarcza pojedyncze `rfl`).
+- `0 + n` nie może się uprościć bez znajomości struktury `n` — dopiero rozbicie indukcyjne na `zero` (`0 + 0 = 0` przez `rfl`) oraz `succ k` (`0 + (k + 1) = (0 + k) + 1 = k + 1` z założenia indukcyjnego `ih`) domyka dowód. $\blacksquare$
+</Proof>
+
+<Pitfall title="Słowo kluczowe `sorry` oszukuje logikę!">
+W trakcie pracy nad dowodem słowo `sorry` pozwala chwilowo zamknąć dowolny cel i podejrzeć resztę pliku. Jednak `sorry` jest aksjomatem sprzeczności — pozwalałoby „udowodnić” nawet fałsz (`False`). Dlatego silnik weryfikacyjny Math & CS Studio zawsze odrzuca dowody zawierające `sorry`, `admit` lub własne `axiom`, a także pilnuje, by student nie zmienił sygnatury dowodzonego twierdzenia.
+</Pitfall>
+
+<WorkedExample title="Formalny dowód przemienności koniunkcji w Lean 4">
+Udowodnij twierdzenie `theorem and_comm_ex (P Q : Prop) : P ∧ Q → Q ∧ P`.
+
+**Krok 1 (`intro h`):** Wprowadzamy założenie `h : P ∧ Q` do kontekstu; nowy cel to `⊢ Q ∧ P`.
+
+**Krok 2 (`cases h with | intro hp hq =>`):** Rozbijamy koniunkcję na dwie hipotezy: `hp : P` oraz `hq : Q`.
+
+**Krok 3 (`exact ⟨hq, hp⟩`):** Składamy parę w odwróconej kolejności — kernel Lean 4 potwierdza zgodność typów i zamyka wszystkie cele!
+</WorkedExample>
