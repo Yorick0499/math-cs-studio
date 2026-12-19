@@ -1,0 +1,121 @@
+exercises:
+  - id: elt-01
+    title: Wartość wyrażenia logarytmicznego
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [logarytm, definicja-logarytmu]
+    prompt_mdx: "Oblicz wartość wyrażenia $\\log_2(32) - \\log_3(27) + \\log_5(1)$."
+    hints:
+      - "Zapisz argumenty jako potęgi odpowiednich podstaw: $32 = 2^5$, $27 = 3^3$, $1 = 5^0$."
+      - "Skorzystaj z tożsamości $\\log_a(a^k) = k$."
+    solution_mdx: "Wyznaczamy kolejno wartości logarytmów:\n- $\\log_2(32) = \\log_2(2^5) = 5$,\n- $\\log_3(27) = \\log_3(3^3) = 3$,\n- $\\log_5(1) = \\log_5(5^0) = 0$.\n\nStąd wynik wynosi $5 - 3 + 0 = 2$."
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "5 - 3 + 0"]
+      fail_cases: ["3", "8", "1"]
+
+  - id: elt-02
+    title: Proste równanie wykładnicze
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [funkcja-wykladnicza, roznowartosciowosc]
+    prompt_mdx: "Rozwiąż równanie wykładnicze $2^{3x - 1} = 32$."
+    hints:
+      - "Zapisz prawą stronę jako potęgę dwójki: $32 = 2^5$."
+      - "Ponieważ funkcja $t \\mapsto 2^t$ jest różnowartościowa, przyrównaj wykładniki: $3x - 1 = 5$."
+    solution_mdx: "Zapisujemy $32 = 2^5$, skąd z różnowartościowości funkcji wykładniczej:\n\n$$2^{3x - 1} = 2^5 \\iff 3x - 1 = 5 \\iff 3x = 6 \\iff x = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["5/3", "3", "6"]
+
+  - id: elt-03
+    title: Równanie logarytmiczne z weryfikacją dziedziny
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [rownanie-logarytmiczne, dziedzina, prawa-logarytmow]
+    prompt_mdx: "Wyznacz jedyne rozwiązanie rzeczywiste równania $\\log_2(x) + \\log_2(x - 2) = 3$."
+    hints:
+      - "Najpierw wyznacz dziedzinę: $x > 0$ i $x - 2 > 0$, czyli $x > 2$."
+      - "Połącz sumę logarytmów: $\\log_2(x(x - 2)) = 3 \\iff x(x - 2) = 2^3 = 8$."
+      - "Odrzuć pierwiastek nienależący do dziedziny $x > 2$."
+    solution_mdx: "Dziedzina: $x > 2$. Łącząc logarytmy:\n\n$$\\log_2(x(x - 2)) = 3 \\iff x^2 - 2x = 8 \\iff (x - 4)(x + 2) = 0.$$\n\nPierwiastek $x = -2$ nie należy do dziedziny, więc jedynym rozwiązaniem jest $x = 4$."
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4"]
+      fail_cases: ["-2", "2", "8"]
+
+  - id: elt-04
+    title: Sinus kąta podwojonego z jedynki trygonometrycznej
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [trygonometria, jedynka-trygonometryczna, kat-podwojony]
+    prompt_mdx: "Wiedząc, że $\\sin(\\alpha) = \\frac{3}{5}$ oraz $\\alpha \\in \\left(0, \\frac{\\pi}{2}\\right)$, oblicz dokładną wartość $\\sin(2\\alpha)$."
+    hints:
+      - "Ponieważ $\\alpha$ leży w pierwszej ćwiartce, $\\cos(\\alpha) > 0$, więc $\\cos(\\alpha) = \\sqrt{1 - \\sin^2(\\alpha)}$."
+      - "Zastosuj wzór $\\sin(2\\alpha) = 2\\sin(\\alpha)\\cos(\\alpha)$."
+    solution_mdx: "Z jedynki trygonometrycznej i warunku $\\alpha \\in (0, \\pi/2)$:\n\n$$\\cos(\\alpha) = \\sqrt{1 - \\left(\\frac{3}{5}\\right)^2} = \\sqrt{\\frac{16}{25}} = \\frac{4}{5}.$$\n\nZe wzoru na sinus kąta podwojonego:\n\n$$\\sin(2\\alpha) = 2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25}.$$"
+    expected:
+      expression: "24/25"
+    regression:
+      pass_cases: ["24/25", "0.96"]
+      fail_cases: ["6/5", "7/25", "12/25"]
+
+  - id: elt-05
+    title: Równanie trygonometryczne w przedziale [0, 2π)
+    difficulty: 3
+    mode: equation_set
+    estimated_minutes: 7
+    concepts: [rownanie-trygonometryczne, okrag-jednostkowy]
+    prompt_mdx: "Wyznacz wszystkie rozwiązania równania $2\\cos^2(x) - \\cos(x) - 1 = 0$ w przedziale $x \\in [0, 2\\pi)$. Podaj dokładne wartości (z symbolem `pi`) oddzielone przecinkiem."
+    hints:
+      - "Podstaw $t = \\cos(x)$ i rozłóż trójmian: $2t^2 - t - 1 = (2t + 1)(t - 1) = 0$."
+      - "Rozwiąż osobno $\\cos(x) = 1$ oraz $\\cos(x) = -\\frac{1}{2}$ na okręgu jednostkowym dla $x \\in [0, 2\\pi)$."
+    solution_mdx: "Rozkładamy trójmian względem $\\cos(x)$:\n\n$$(2\\cos x + 1)(\\cos x - 1) = 0 \\iff \\cos x = 1 \\;\\vee\\; \\cos x = -\\frac{1}{2}.$$\n\nW przedziale $[0, 2\\pi)$:\n- $\\cos x = 1 \\iff x = 0$,\n- $\\cos x = -\\frac{1}{2} \\iff x = \\frac{2\\pi}{3}$ lub $x = \\frac{4\\pi}{3}$.\n\nRozwiązania to $0, \\frac{2\\pi}{3}, \\frac{4\\pi}{3}$."
+    expected:
+      solutions: ["0", "2*pi/3", "4*pi/3"]
+    regression:
+      pass_cases: ["0, 2*pi/3, 4*pi/3", "4*pi/3, 0, 2*pi/3"]
+      fail_cases: ["0, pi/3, 5*pi/3", "2*pi/3, 4*pi/3", "0, 2*pi/3"]
+
+  - id: elt-06
+    title: Zmiana podstawy logarytmu z parametrem a
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [zmiana-podstawy-logarytmu, prawa-logarytmow]
+    prompt_mdx: "Niech $a = \\log_2(3)$. Wyraź $\\log_{12}(18)$ jako funkcję wymierną zmiennej $a$."
+    hints:
+      - "Zastosuj wzór na zmianę podstawy na podstawę $2$: $\\log_{12}(18) = \\frac{\\log_2(18)}{\\log_2(12)}$."
+      - "Rozłóż liczby $18 = 2 \\cdot 3^2$ oraz $12 = 2^2 \\cdot 3$ na czynniki pierwsze i użyj praw logarytmów."
+    solution_mdx: "Przechodząc na podstawę $2$:\n\n$$\\log_{12}(18) = \\frac{\\log_2(2 \\cdot 3^2)}{\\log_2(2^2 \\cdot 3)} = \\frac{\\log_2 2 + 2\\log_2 3}{2\\log_2 2 + \\log_2 3} = \\frac{1 + 2a}{2 + a}.$$"
+    expected:
+      expression: "(1 + 2*a)/(2 + a)"
+    regression:
+      pass_cases: ["(1 + 2*a)/(2 + a)", "(2*a + 1)/(a + 2)"]
+      fail_cases: ["(2 + a)/(1 + 2*a)", "(1 + a)/(2 + a)", "2*a/(a + 2)"]
+
+  - id: elt-07
+    title: Równanie potęgowo-logarytmiczne x^(log_2 x) = 16x^3
+    difficulty: 4
+    mode: equation_set
+    estimated_minutes: 9
+    concepts: [rownanie-logarytmiczne, logarytmowanie-stronami, podstawienie]
+    prompt_mdx: "Wyznacz wszystkie dodatnie rozwiązania rzeczywiste równania $x^{\\log_2(x)} = 16x^3$. Podaj rozwiązania oddzielone przecinkiem."
+    hints:
+      - "Dla $x > 0$ obie strony są dodatnie — zlogarytmuj równanie obustronnie przy podstawie $2$."
+      - "Po podstawieniu $u = \\log_2(x)$ otrzymasz równanie kwadratowe $u^2 = 4 + 3u$."
+      - "Dla każdego wyznaczonego $u$ oblicz $x = 2^u$."
+    solution_mdx: "Logarytmując obie strony przy podstawie $2$ (dla $x > 0$):\n\n$$\\log_2(x^{\\log_2 x}) = \\log_2(16x^3) \\iff (\\log_2 x)^2 = 4 + 3\\log_2 x.$$\n\nPodstawiając $u = \\log_2 x$, otrzymujemy $u^2 - 3u - 4 = 0 \\iff (u - 4)(u + 1) = 0$, więc:\n- $u = 4 \\implies x = 2^4 = 16$,\n- $u = -1 \\implies x = 2^{-1} = \\frac{1}{2}$."
+    expected:
+      solutions: ["1/2", "16"]
+    regression:
+      pass_cases: ["1/2, 16", "16, 0.5"]
+      fail_cases: ["16", "-1, 4", "2, 16"]

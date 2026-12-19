@@ -1,0 +1,10 @@
+id: math/algebra/polynomials-rational
+title: Wielomiany, twierdzenie Bézouta, schemat Hornera i funkcje wymierne (Polynomials & Rational Functions)
+domain: math
+section: algebra
+order: 3
+summary: Pierścień wielomianów R[x], dzielenie z resztą, twierdzenie Bézouta, schemat Hornera, pierwiastki wymierne, wzory Viète'a, rozkład na czynniki oraz funkcje wymierne, asymptoty i ułamki proste.
+prerequisites:
+  - math/algebra/linear-nonlinear-functions
+estimated_minutes: 55
+tags: [algebra, wielomiany, bezout, horner, funkcje-wymierne, ulamki-proste, viete]
