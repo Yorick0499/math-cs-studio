@@ -1,0 +1,140 @@
+exercises:
+  - id: mv-01
+    title: Pochodna cząstkowa pierwszego rzędu względem x
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [pochodne-czastkowe, funkcje-wielu-zmiennych]
+    prompt_mdx: "Oblicz pochodną cząstkową $\\frac{\\partial f}{\\partial x}(x, y)$ funkcji $f(x, y) = 3x^2 y + 4y^3 - 5x$."
+    hints:
+      - "Traktuj zmienną $y$ jako stałą podczas różniczkowania po $x$."
+      - "Pochodna składnika $4y^3$ względem $x$ wynosi $0$."
+    solution_mdx: "Różniczkując wyraz po wyrazie względem $x$ przy ustalonym $y$:\n\n$$\\frac{\\partial f}{\\partial x} = 6xy + 0 - 5 = 6xy - 5.$$"
+    expected:
+      expression: "6*x*y - 5"
+    regression:
+      pass_cases: ["6*x*y - 5", "6xy - 5"]
+      fail_cases: ["3*x^2 + 12*y^2", "6*x*y + 12*y^2 - 5", "6*x*y"]
+
+  - id: mv-02
+    title: Pochodna mieszana drugiego rzędu (twierdzenie Schwarza)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [pochodna-mieszana, twierdzenie-schwarza]
+    prompt_mdx: "Oblicz pochodną mieszaną $\\frac{\\partial^2 f}{\\partial x \\partial y}(x, y)$ dla funkcji $f(x, y) = x^3 y^2 + \\sin(x)$."
+    hints:
+      - "Najpierw zróżniczkuj $f$ po $y$: $\\frac{\\partial f}{\\partial y} = 2x^3 y$ (składnik $\\sin(x)$ znika)."
+      - "Następnie zróżniczkuj otrzymany wynik po $x$."
+    solution_mdx: "Obliczamy kolejno:\n\n$$\\frac{\\partial f}{\\partial y} = 2x^3 y \\implies \\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial}{\\partial x}(2x^3 y) = 6x^2 y.$$"
+    expected:
+      expression: "6*x**2*y"
+    regression:
+      pass_cases: ["6*x^2*y", "6x^2*y"]
+      fail_cases: ["6*x^2*y + cos(x)", "2*x^3", "3*x^2*y^2"]
+
+  - id: mv-03
+    title: Pochodna kierunkowa z wykorzystaniem gradientu
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [gradient, pochodna-kierunkowa]
+    prompt_mdx: "Oblicz pochodną kierunkową $D_{\\mathbf{u}} f(1, 2)$ funkcji $f(x, y) = x^2 + xy$ w kierunku wersora $\\mathbf{u} = \\left(\\frac{3}{5}, \\frac{4}{5}\\right)$."
+    hints:
+      - "Wyznacz gradient $\\nabla f(x, y) = (2x + y,\\; x)$ i podstaw punkt $(1, 2)$."
+      - "Sprawdź, że $\\|\\mathbf{u}\\| = 1$, a następnie oblicz iloczyn skalarny $\\nabla f(1, 2) \\cdot \\mathbf{u}$."
+    solution_mdx: "Gradient wynosi $\\nabla f(x, y) = (2x + y, x)$, więc $\\nabla f(1, 2) = (4, 1)$. Ponieważ $\\|\\mathbf{u}\\| = \\sqrt{(3/5)^2 + (4/5)^2} = 1$, otrzymujemy:\n\n$$D_{\\mathbf{u}} f(1, 2) = (4, 1) \\cdot \\left(\\frac{3}{5}, \\frac{4}{5}\\right) = \\frac{12}{5} + \\frac{4}{5} = \\frac{16}{5}.$$"
+    expected:
+      expression: "16/5"
+    regression:
+      pass_cases: ["16/5", "3.2"]
+      fail_cases: ["16", "12/5", "11/5"]
+
+  - id: mv-04
+    title: "Macierz Jacobiego odwzorowania F: R² → R² w punkcie"
+    difficulty: 2
+    mode: matrix_equiv
+    estimated_minutes: 5
+    concepts: [jakobian, macierz-jacobiego, pochodne-czastkowe]
+    prompt_mdx: "Wyznacz macierz Jacobiego $J_F(1, 2)$ odwzorowania $F(x, y) = (x^2 + y^2,\\; xy)$ w punkcie $(1, 2)$. Podaj wynik w formacie `[[a, b], [c, d]]`."
+    hints:
+      - "Pierwszy wiersz to gradient $f_1(x, y) = x^2 + y^2$, czyli $(2x, 2y)$."
+      - "Drugi wiersz to gradient $f_2(x, y) = xy$, czyli $(y, x)$."
+    solution_mdx: "Macierz Jacobiego ma postać:\n\n$$J_F(x, y) = \\begin{pmatrix} 2x & 2y \\\\ y & x \\end{pmatrix}.$$\n\nPo podstawieniu $(x, y) = (1, 2)$ otrzymujemy $J_F(1, 2) = \\begin{pmatrix} 2 & 4 \\\\ 2 & 1 \\end{pmatrix}$."
+    expected:
+      matrix: [[2, 4], [2, 1]]
+    regression:
+      pass_cases:
+        - "[[2, 4], [2, 1]]"
+      fail_cases:
+        - "[[2, 2], [4, 1]]"
+        - "[[2, 4], [1, 2]]"
+
+  - id: mv-05
+    title: Wyznacznik hesjanu (test drugiej pochodnej)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [hesjan, klasyfikacja-ekstremow]
+    prompt_mdx: "Oblicz wyznacznik macierzy Hessego $\\det H_f(x, y)$ dla funkcji kwadratowej $f(x, y) = x^2 - 4xy + 5y^2$."
+    hints:
+      - "Oblicz drugie pochodne cząstkowe: $f_{xx} = 2$, $f_{xy} = f_{yx} = -4$, $f_{yy} = 10$."
+      - "Wyznacznik hesjanu wynosi $\\det H_f = f_{xx} f_{yy} - (f_{xy})^2$."
+    solution_mdx: "Macierz Hessego jest stała:\n\n$$H_f = \\begin{pmatrix} 2 & -4 \\\\ -4 & 10 \\end{pmatrix} \\implies \\det H_f = 2 \\cdot 10 - (-4)^2 = 20 - 16 = 4.$$\n\nPonieważ $\\det H_f > 0$ oraz $f_{xx} > 0$, punkt $(0, 0)$ jest minimum globalnym."
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4", "20 - 16"]
+      fail_cases: ["36", "16", "-4"]
+
+  - id: mv-06
+    title: Płaszczyzna styczna do paraboloidy z = x² + y²
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [plaszczyzna-styczna, gradient, aproksymacja-liniowa]
+    prompt_mdx: "Wyznacz równanie płaszczyzny stycznej $z(x, y)$ do paraboloidy $f(x, y) = x^2 + y^2$ w punkcie $(1, 2, 5)$. Podaj wyrażenie po prawej stronie równania $z = \\dots$"
+    hints:
+      - "Wzór na płaszczyznę styczną w $(x_0, y_0)$: $z = f(x_0, y_0) + f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$."
+      - "Oblicz $f_x(1, 2) = 2$ oraz $f_y(1, 2) = 4$."
+    solution_mdx: "Mamy $f(1, 2) = 5$, $f_x(1, 2) = 2(1) = 2$ oraz $f_y(1, 2) = 2(2) = 4$. Stąd:\n\n$$z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5.$$"
+    expected:
+      expression: "2*x + 4*y - 5"
+    regression:
+      pass_cases: ["2*x + 4*y - 5", "5 + 2*(x - 1) + 4*(y - 2)"]
+      fail_cases: ["2*x + 4*y + 5", "2*x + 4*y", "x + 2*y - 5"]
+
+  - id: mv-07
+    title: Ekstremum warunkowe metodą mnożników Lagrange'a
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [mnozniki-lagrangea, optymalizacja-warunkowa]
+    prompt_mdx: "Wyznacz **maksymalną** wartość funkcji $f(x, y) = xy$ na zbiorze dodatnich liczb spełniających warunek $2x + y = 12$ ($x > 0, y > 0$)."
+    hints:
+      - "Zapisz układ mnożników Lagrange'a $\\nabla f = \\lambda \\nabla g$: $y = 2\\lambda$ oraz $x = \\lambda$."
+      - "Z układu wynika zależność $y = 2x$; podstaw ją do warunku $2x + y = 12$."
+      - "Wyznacz $(x, y) = (3, 6)$ i oblicz wartość iloczynu $xy$."
+    solution_mdx: "Dla $g(x, y) = 2x + y = 12$ warunek $\\nabla f = \\lambda \\nabla g$ daje $y = 2\\lambda$ oraz $x = \\lambda$, czyli $y = 2x$. Podstawiając do ograniczenia:\n\n$$2x + 2x = 12 \\implies x = 3,\\; y = 6.$$\n\nMaksymalna wartość wynosi $f(3, 6) = 3 \\cdot 6 = 18$."
+    expected:
+      expression: "18"
+    regression:
+      pass_cases: ["18", "3*6"]
+      fail_cases: ["36", "12", "9"]
+
+  - id: mv-08
+    title: Minimum globalne funkcji kwadratowej dwóch zmiennych
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [ekstrema-lokalne, gradient, hesjan]
+    prompt_mdx: "Wyznacz **minimalną wartość** funkcji $f(x, y) = x^2 + y^2 - 2x - 4y + 9$ na całej płaszczyźnie $\\mathbb{R}^2$."
+    hints:
+      - "Wyznacz punkt krytyczny z układu $\\nabla f = (2x - 2, 2y - 4) = (0, 0)$ (lub zwiń do sumy kwadratów)."
+      - "Zauważ, że $f(x, y) = (x - 1)^2 + (y - 2)^2 + 4$."
+    solution_mdx: "Z warunku $\\nabla f(x, y) = (2x - 2, 2y - 4) = (0, 0)$ jedynym punktem krytycznym jest $(1, 2)$. Równoważnie:\n\n$$f(x, y) = (x - 1)^2 + (y - 2)^2 + 4 \\ge 4,$$\n\nz równością w punkcie $(1, 2)$. Wartość minimalna wynosi $4$."
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4"]
+      fail_cases: ["9", "5", "1"]

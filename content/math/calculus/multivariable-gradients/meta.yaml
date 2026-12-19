@@ -1,0 +1,12 @@
+id: math/calculus/multivariable-gradients
+title: "Funkcje wielu zmiennych: pochodne cząstkowe, gradient, jakobian i ekstrema (Multivariable Calculus)"
+domain: math
+section: calculus
+order: 6
+summary: Pochodne cząstkowe, twierdzenie Schwarza, gradient i pochodna kierunkowa, płaszczyzna styczna, macierz Jacobiego (jakobian), macierz Hessego (hesjan), klasyfikacja ekstremów lokalnych i punktów siodłowych oraz mnożniki Lagrange'a.
+prerequisites:
+  - math/calculus/derivatives
+  - math/linear-algebra/matrices-linear-systems
+  - math/geometry/analytic-geometry-3d
+estimated_minutes: 65
+tags: [analiza, funkcje-wielu-zmiennych, pochodne-czastkowe, gradient, jakobian, hesjan, lagrange]

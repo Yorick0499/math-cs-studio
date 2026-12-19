@@ -1,0 +1,74 @@
+<Motivation title="Spadek gradientowy, propagacja wsteczna i fizyka pól">
+Współczesne uczenie głębokie (Deep Learning) trenuje modele o miliardach parametrów, minimalizując funkcję straty $L(\theta_1, \dots, \theta_n)$ metodą **spadku gradientowego (Gradient Descent)**: $\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta \nabla L(\boldsymbol{\theta}_t)$. Algorytm propagacji wstecznej (**Backpropagation**) to w istocie wielowymiarowa reguła łańcuchowa mnożąca **macierze Jacobiego (Jacobians)** kolejnych warstw.
+
+W fizyce gradient wyznacza kierunek sił w polu potencjalnym ($\mathbf{F} = -\nabla V$), a **macierz Hessego (Hessian)** odróżnia stabilne minima energii od niestabilnych punktów siodłowych.
+</Motivation>
+
+<Intuition title="Gradient jako kierunek najszybszego wzrostu oraz geometria paraboloidy i siodła">
+Wyobraź sobie wykres funkcji $z = f(x, y)$ jako górzysty krajobraz w $\mathbb{R}^3$. Stojąc w punkcie $(x_0, y_0)$:
+- **Pochodna cząstkowa (Partial Derivative)** $\frac{\partial f}{\partial x}$ to nachylenie zbocza na wschód (przy ustalonym $y$), a $\frac{\partial f}{\partial y}$ — na północ (przy ustalonym $x$).
+- **Gradient (Gradient)** $\nabla f(x_0, y_0) = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)$ jest wektorem w płaszczyźnie dziedziny wskazującym **kierunek najszybszego wzrostu** funkcji — i jest zawsze prostopadły do warstwic $f(x, y) = c$.
+- W punkcie stacjonarnym ($\nabla f = \mathbf{0}$) lokalny kształt powierzchni przypomina misę (**paraboloida eliptyczna** — minimum/maksimum) albo przełęcz (**paraboloida hiperboliczna / siodło — Saddle Point**), o czym rozstrzyga wyznacznik macierzy drugich pochodnych (hesjanu).
+
+<Scene3D
+  title="Powierzchnia z = x² + y² (paraboloida eliptyczna) z globalnym minimum w (0, 0)"
+  surface="paraboloid"
+  caption="Obróć powierzchnię 3D. W punkcie (0, 0) gradient znika (∇f = (0, 0)), a hesjan jest dodatnio określony (det H > 0, f_xx > 0), co gwarantuje minimum lokalne."
+/>
+</Intuition>
+
+<FormalDef title="Pochodna cząstkowa, gradient, pochodna kierunkowa, jakobian i hesjan">
+Dla funkcji $f \colon U \subseteq \mathbb{R}^n \to \mathbb{R}$ określonej na zbiorze otwartym $U$:
+1. **Pochodna cząstkowa (Partial Derivative)** względem $x_i$:
+   $$\frac{\partial f}{\partial x_i}(\mathbf{x}) = \lim_{h \to 0} \frac{f(\mathbf{x} + h\mathbf{e}_i) - f(\mathbf{x})}{h}.$$
+2. **Gradient:** wektor wszystkich pochodnych cząstkowych pierwszego rzędu:
+   $$\nabla f(\mathbf{x}) = \left(\frac{\partial f}{\partial x_1}(\mathbf{x}), \dots, \frac{\partial f}{\partial x_n}(\mathbf{x})\right).$$
+3. **Pochodna kierunkowa (Directional Derivative)** w kierunku wersora $\mathbf{u}$ ($\|\mathbf{u}\| = 1$) dla funkcji różniczkowalnej $f$:
+   $$D_{\mathbf{u}} f(\mathbf{x}) = \nabla f(\mathbf{x}) \cdot \mathbf{u}.$$
+4. **Macierz Jacobiego (Jacobian Matrix)** odwzorowania $F = (f_1, \dots, f_m) \colon \mathbb{R}^n \to \mathbb{R}^m$:
+   $$J_F(\mathbf{x}) = \left[\frac{\partial f_i}{\partial x_j}(\mathbf{x})\right]_{m \times n}.$$
+5. **Macierz Hessego / Hesjan (Hessian Matrix)** funkcji $f \in C^2(U)$:
+   $$H_f(\mathbf{x}) = \left[\frac{\partial^2 f}{\partial x_i \partial x_j}(\mathbf{x})\right]_{n \times n}.$$
+</FormalDef>
+
+<Theorem title="Twierdzenie Schwarza, kryterium hesjanu (Sylvestera) i mnożniki Lagrange'a">
+1. **Twierdzenie Schwarza (Clairaut's / Schwarz's Theorem):** jeśli mieszane pochodne cząstkowe $\frac{\partial^2 f}{\partial x \partial y}$ i $\frac{\partial^2 f}{\partial y \partial x}$ są ciągłe w otoczeniu punktu $\mathbf{x}_0$, to są sobie równe: $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$ (hesjan jest symetryczny).
+2. **Klasyfikacja punktów krytycznych w $\mathbb{R}^2$ (Second Derivative Test):** niech $\nabla f(x_0, y_0) = \mathbf{0}$ oraz $D = \det H_f(x_0, y_0) = f_{xx} f_{yy} - (f_{xy})^2$. Wówczas:
+   - $D > 0$ i $f_{xx} > 0 \implies$ **minimum lokalne**,
+   - $D > 0$ i $f_{xx} < 0 \implies$ **maksimum lokalne**,
+   - $D < 0 \implies$ **punkt siodłowy (Saddle Point)**,
+   - $D = 0 \implies$ kryterium nie rozstrzyga.
+3. **Metoda mnożników Lagrange'a (Lagrange Multipliers):** jeżeli $f$ osiąga ekstremum warunkowe na zbiorze $g(\mathbf{x}) = c$ w punkcie $\mathbf{x}_0$, w którym $\nabla g(\mathbf{x}_0) \neq \mathbf{0}$, to istnieje skalar $\lambda \in \mathbb{R}$ taki, że:
+   $$\nabla f(\mathbf{x}_0) = \lambda \nabla g(\mathbf{x}_0).$$
+</Theorem>
+
+<Proof collapsible title="Dowód, że gradient wskazuje kierunek najszybszego wzrostu funkcji">
+Niech $f \colon \mathbb{R}^n \to \mathbb{R}$ będzie różniczkowalna w punkcie $\mathbf{x}_0$ z $\nabla f(\mathbf{x}_0) \neq \mathbf{0}$, a $\mathbf{u} \in \mathbb{R}^n$ niech będzie dowolnym wektorem jednostkowym ($\|\mathbf{u}\| = 1$). Z nierówności Cauchy'ego–Schwarza otrzymujemy:
+
+$$D_{\mathbf{u}} f(\mathbf{x}_0) = \nabla f(\mathbf{x}_0) \cdot \mathbf{u} = \|\nabla f(\mathbf{x}_0)\| \cdot \|\mathbf{u}\| \cdot \cos\theta = \|\nabla f(\mathbf{x}_0)\| \cos\theta.$$
+
+Ponieważ $\cos\theta \in [-1, 1]$:
+- maksimum pochodnej kierunkowej wynosi $+\|\nabla f(\mathbf{x}_0)\|$ i jest osiągane dla $\theta = 0$, czyli dokładnie w kierunku wersora $\mathbf{u} = \frac{\nabla f(\mathbf{x}_0)}{\|\nabla f(\mathbf{x}_0)\|}$,
+- minimum wynosi $-\|\nabla f(\mathbf{x}_0)\|$ w kierunku przeciwnym $-\nabla f(\mathbf{x}_0)$ (kierunek spadku gradientowego). $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki: brak normalizacji wektora kierunkowego, istnienie pochodnych cząstkowych bez ciągłości">
+1. **Wektor kierunkowy $\mathbf{u}$ w $D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u}$ MUSI mieć długość $1$:** jeśli zadanie podaje wektor $\mathbf{v} = (3, 4)$, najpierw podziel go przez jego normę $\|\mathbf{v}\| = 5$, otrzymując $\mathbf{u} = \left(\frac{3}{5}, \frac{4}{5}\right)$. Bez normalizacji wynik jest zawyżony $5$-krotnie!
+2. **Istnienie wszystkich pochodnych cząstkowych NIE gwarantuje nawet ciągłości funkcji:** funkcja $f(x, y) = \frac{xy}{x^2 + y^2}$ dla $(x, y) \neq (0, 0)$ oraz $f(0, 0) = 0$ ma w zerze obie pochodne cząstkowe równe $0$ (bo na osiach $f \equiv 0$), lecz wzdłuż prostej $y = x$ ma stałą wartość $\frac{1}{2}$, więc nie jest w $(0, 0)$ ciągła ani różniczkowalna!
+3. **Warunek $\nabla f = \mathbf{0}$ nie oznacza ekstremum:** w wysokich wymiarach (np. w sieciach neuronowych) zdecydowana większość punktów krytycznych to **punkty siodłowe**, gdzie część wartości własnych hesjanu jest dodatnia, a część ujemna.
+</Pitfall>
+
+<WorkedExample title="Płaszczyzna styczna, klasyfikacja punktu krytycznego i mnożniki Lagrange'a">
+**Zadanie A:** Sklasyfikuj punkt krytyczny funkcji $f(x, y) = x^2 - 2xy + 2y^2 - 4y + 5$.
+
+**Rozwiązanie A:**
+1. *Punkt krytyczny:* przyrównujemy gradient do zera:
+   $$\begin{cases} f_x = 2x - 2y = 0 \implies x = y \\ f_y = -2x + 4y - 4 = 0 \implies 2y = 4 \implies y = 2,\; x = 2. \end{cases}$$
+2. *Hesjan:* $f_{xx} = 2$, $f_{xy} = -2$, $f_{yy} = 4$, skąd $\det H_f = 2 \cdot 4 - (-2)^2 = 4 > 0$. Ponieważ $f_{xx} = 2 > 0$, w punkcie $(2, 2)$ istnieje **minimum lokalne** (i globalne) równe $f(2, 2) = 1$.
+
+**Zadanie B:** Wyznacz maksymalną wartość $f(x, y) = xy$ na elipsie $g(x, y) = x^2 + 4y^2 = 8$.
+
+**Rozwiązanie B:** Z równania $\nabla f = \lambda \nabla g$:
+$$\begin{cases} y = 2\lambda x \\ x = 8\lambda y \end{cases} \implies y = 16\lambda^2 y.$$
+Dla $y \neq 0$ mamy $\lambda = \pm \frac{1}{4}$, skąd $x = \pm 2y$. Podstawiając $x^2 = 4y^2$ do warunku $x^2 + 4y^2 = 8$: $8y^2 = 8 \implies y = \pm 1$, $x = \pm 2$. Maksymalna wartość to $f(2, 1) = f(-2, -1) = 2$.
+</WorkedExample>

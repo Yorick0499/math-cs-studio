@@ -1,0 +1,75 @@
+<Motivation title="Od paradoksu Zenona do metod numerycznych i analizy Fouriera">
+Paradoks Achillesa i żółwia pokazał starożytnym Grekom, że nieskończona suma coraz mniejszych odcinków może dawać skończoną drogę: $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots = 1$. Współczesna informatyka i fizyka opierają się na **ciągach (Sequences)** i **szeregach nieskończonych (Infinite Series)** na każdym kroku: od wyznaczania funkcji $\sin x, e^x$ w procesorach przez szeregi potęgowe, po dowody zbieżności algorytmów iteracyjnych (metoda Newtona, spadek gradientowy) i kompresję audio/obrazu szeregami Fouriera.
+
+Kluczowe pytanie brzmi: kiedy nieskończone sumowanie stabilizuje się przy skończonej liczbie, a kiedy wybucha do nieskończoności lub oscyluje?
+</Motivation>
+
+<Intuition title="Sumy częściowe jako ciąg oraz tempo zanikania wyrazów">
+**Szereg nieskończony** $\sum_{n=1}^{\infty} a_n$ nie jest „dodawaniem nieskończenie wielu liczb naraz”, lecz granicą **ciągu sum częściowych (Partial Sums)** $S_N = \sum_{n=1}^{N} a_n$. Aby $S_N$ mogło zbiegać, wyrazy $a_n$ muszą dążyć do zera — ale to **nie wystarcza**!
+
+Porównaj dwa słynne szeregi o wyrazach malejących do zera:
+- **Szereg harmoniczny (Harmonic Series)** $\sum_{n=1}^{\infty} \frac{1}{n}$ jest **rozbieżny** (rośnie jak $\ln N \to +\infty$).
+- **Szereg bazylejski (Basel Series)** $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$ jest **zbieżny**, bo wyrazy $\frac{1}{n^2}$ maleją wystarczająco szybko.
+
+Poniższy wykres ilustruje ciągłą obwiednię wyrazów $f(x) = x^{-p}$ — dla $p > 1$ pole pod krzywą na $[1, +\infty)$ jest skończone, co odpowiada zbieżności szeregu harmonicznego rzędu $p$.
+
+<MafsPlot
+  title="Tempo zanikania wyrazów szeregu p-harmonicznego f(x) = 1 / x^p"
+  fn="1 / (x^p)"
+  xDomain={[0.5, 10]}
+  yDomain={[0, 2.5]}
+  interactivePoint={true}
+  sliders={[
+    { name: "p", label: "wykładnik p", min: 0.5, max: 3.0, step: 0.25, initial: 1.0 }
+  ]}
+  caption="Próg zbieżności szeregu ∑ 1/n^p to dokładnie p = 1: dla p ≤ 1 szereg jest rozbieżny, a dla p > 1 zbieżny."
+/>
+</Intuition>
+
+<FormalDef title="Granica ciągu, szereg liczbowy, zbieżność bezwzględna i szereg potęgowy">
+1. **Granica ciągu (Limit of a Sequence):** ciąg $(a_n)_{n=1}^{\infty}$ zbiega do $L \in \mathbb{R}$ ($\lim_{n\to\infty} a_n = L$), jeżeli:
+   $$\forall \varepsilon > 0\; \exists N \in \mathbb{N}\; \forall n \ge N,\quad |a_n - L| < \varepsilon.$$
+2. **Szereg liczbowy (Infinite Series):** szereg $\sum_{n=1}^{\infty} a_n$ nazywamy **zbieżnym (Convergent)** do sumy $S$, jeśli istnieje skończona granica ciągu sum częściowych $S = \lim_{N\to\infty} \sum_{n=1}^{N} a_n$.
+3. **Zbieżność bezwzględna i warunkowa (Absolute & Conditional Convergence):** szereg $\sum a_n$ jest **bezwzględnie zbieżny**, gdy zbiega $\sum |a_n|$. Jeśli zbiega $\sum a_n$, lecz $\sum |a_n| = +\infty$, szereg nazywamy **warunkowo zbieżnym** (np. szereg naprzemienny $\sum \frac{(-1)^{n-1}}{n} = \ln 2$).
+4. **Szereg potęgowy (Power Series):** szereg postaci $\sum_{n=0}^{\infty} c_n (x - x_0)^n$, którego **promień zbieżności (Radius of Convergence)** $R \in [0, +\infty]$ spełnia wzór Cauchy'ego–Hadamarda $\frac{1}{R} = \limsup_{n\to\infty} \sqrt[n]{|c_n|}$.
+</FormalDef>
+
+<Theorem title="Warunek konieczny oraz podstawowe kryteria zbieżności szeregów">
+1. **Warunek konieczny zbieżności (Divergence Test):** jeśli szereg $\sum_{n=1}^{\infty} a_n$ jest zbieżny, to $\lim_{n\to\infty} a_n = 0$.
+2. **Szereg geometryczny (Geometric Series):** $\sum_{n=0}^{\infty} a q^n = \frac{a}{1 - q}$ wtedy i tylko wtedy, gdy $|q| < 1$ (dla $a \neq 0$).
+3. **Kryterium d'Alemberta (Ratio Test):** dla $a_n > 0$, niech $L = \lim_{n\to\infty} \frac{a_{n+1}}{a_n}$. Jeśli $L < 1$, szereg zbiega; jeśli $L > 1$, szereg rozbiega; dla $L = 1$ kryterium nie rozstrzyga.
+4. **Kryterium Cauchy'ego (Root Test):** dla $a_n \ge 0$, niech $L = \lim_{n\to\infty} \sqrt[n]{a_n}$. Te same wnioski co w kryterium d'Alemberta.
+5. **Kryterium Leibniza (Alternating Series Test):** jeśli $b_n \ge 0$, ciąg $(b_n)$ jest nierosnący i $\lim_{n\to\infty} b_n = 0$, to szereg $\sum_{n=1}^{\infty} (-1)^{n-1} b_n$ jest zbieżny.
+6. **Twierdzenie o ciągu monotonicznym i ograniczonym (Monotone Convergence Theorem):** każdy ciąg monotoniczny i ograniczony ma skończoną granicę.
+</Theorem>
+
+<Proof collapsible title="Dowód warunku koniecznego oraz rozbieżności szeregu harmonicznego">
+**Część 1 (Warunek konieczny):** Jeśli $\lim_{N\to\infty} S_N = S \in \mathbb{R}$, to ponieważ $a_N = S_N - S_{N-1}$, otrzymujemy:
+$$\lim_{N\to\infty} a_N = \lim_{N\to\infty} S_N - \lim_{N\to\infty} S_{N-1} = S - S = 0.$$
+
+**Część 2 (Rozbieżność szeregu harmonicznego — dowód Oresme'a z XIV w.):** Grupujemy wyrazy w bloki o długościach będących potęgami dwójki:
+$$\begin{aligned}
+\sum_{n=1}^{\infty} \frac{1}{n} &= 1 + \frac{1}{2} + \left(\frac{1}{3} + \frac{1}{4}\right) + \left(\frac{1}{5} + \frac{1}{6} + \frac{1}{7} + \frac{1}{8}\right) + \dots \\
+&> 1 + \frac{1}{2} + \left(\frac{1}{4} + \frac{1}{4}\right) + \left(\frac{1}{8} + \frac{1}{8} + \frac{1}{8} + \frac{1}{8}\right) + \dots = 1 + \frac{1}{2} + \frac{1}{2} + \frac{1}{2} + \dots = +\infty. \quad \blacksquare
+\end{aligned}$$
+</Proof>
+
+<Pitfall title="Pułapki: odwracanie warunku koniecznego, przypadek L = 1 i przestawianie wyrazów">
+1. **$\lim a_n = 0$ NIE gwarantuje zbieżności szeregu:** dla szeregu harmonicznego $\frac{1}{n} \to 0$, a mimo to $\sum \frac{1}{n} = +\infty$. Warunek konieczny służy wyłącznie do szybkiego wykrywania **rozbieżności** (gdy $a_n \not\to 0$).
+2. **Gdy $L = 1$ w kryterium d'Alemberta lub Cauchy'ego, nic nie wiadomo:** oba szeregi $\sum \frac{1}{n}$ (rozbieżny) i $\sum \frac{1}{n^2}$ (zbieżny) dają $L = 1$. W takich przypadkach sięgaj po kryterium porównawcze, ilorazowe lub całkowe.
+3. **Twierdzenie Riemanna o przestawianiu wyrazów:** w szeregu **warunkowo zbieżnym** (np. $\sum \frac{(-1)^{n-1}}{n}$) zmiana kolejności dodawania wyrazów może zmienić jego sumę na **dowolną** zadaną liczbę rzeczywistą! Bezpieczne przestawianie gwarantuje dopiero zbieżność **bezwzględna**.
+</Pitfall>
+
+<WorkedExample title="Szereg teleskopowy oraz wyznaczanie promienia zbieżności">
+**Zadanie A:** Oblicz dokładną sumę szeregu teleskopowego $S = \sum_{n=1}^{\infty} \frac{1}{n(n + 1)}$.
+
+**Rozwiązanie A:** Rozkładamy wyraz ogólny na ułamki proste: $\frac{1}{n(n+1)} = \frac{1}{n} - \frac{1}{n+1}$. Suma częściowa $S_N$ zwija się teleskopowo:
+$$S_N = \sum_{n=1}^{N} \left(\frac{1}{n} - \frac{1}{n+1}\right) = \left(1 - \frac{1}{2}\right) + \left(\frac{1}{2} - \frac{1}{3}\right) + \dots + \left(\frac{1}{N} - \frac{1}{N+1}\right) = 1 - \frac{1}{N+1}.$$
+Przechodząc do granicy: $S = \lim_{N\to\infty} \left(1 - \frac{1}{N+1}\right) = 1$.
+
+**Zadanie B:** Wyznacz promień zbieżności $R$ szeregu potęgowego $\sum_{n=1}^{\infty} \frac{x^n}{n \cdot 2^n}$.
+
+**Rozwiązanie B:** Stosujemy kryterium d'Alemberta dla $u_n = \frac{|x|^n}{n \cdot 2^n}$ ($x \neq 0$):
+$$\lim_{n\to\infty} \frac{u_{n+1}}{u_n} = \lim_{n\to\infty} \frac{|x|^{n+1}}{(n+1)2^{n+1}} \cdot \frac{n \cdot 2^n}{|x|^n} = \frac{|x|}{2} \lim_{n\to\infty} \frac{n}{n+1} = \frac{|x|}{2}.$$
+Warunek zbieżności $\frac{|x|}{2} < 1 \iff |x| < 2$ daje promień zbieżności $R = 2$.
+</WorkedExample>
