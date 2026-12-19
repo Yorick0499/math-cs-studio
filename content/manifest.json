@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "domain": "math",
+      "slug": "foundations",
+      "title": "Podstawy i logika (Foundations)",
+      "order": 1,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "algebra",
+      "title": "Algebra i funkcje (Algebra)",
+      "order": 2,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "linear-algebra",
+      "title": "Algebra liniowa (Linear Algebra)",
+      "order": 3,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "calculus",
+      "title": "Analiza matematyczna (Calculus)",
+      "order": 4,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "geometry",
+      "title": "Geometria 2D i 3D (Geometry)",
+      "order": 5,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "probability",
+      "title": "Rachunek prawdopodobieństwa (Probability)",
+      "order": 6,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "math",
+      "slug": "discrete",
+      "title": "Matematyka dyskretna (Discrete Math)",
+      "order": 7,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "programming",
+      "slug": "python",
+      "title": "Python i obliczenia naukowe",
+      "order": 1,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "programming",
+      "slug": "data-science",
+      "title": "Data Science i wizualizacja",
+      "order": 2,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    {
+      "domain": "programming",
+      "slug": "algorithms",
+      "title": "Algorytmy, C++ i SQL",
+      "order": 3,
+      "topic_count": 0,
+      "exercise_count": 0,
+      "tiers": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    }
+  ],
+  "topics": [],
+  "stats": {
+    "total_topics": 0,
+    "total_exercises": 0,
+    "tier_totals": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  }
+}

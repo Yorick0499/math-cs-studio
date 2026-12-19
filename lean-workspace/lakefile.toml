@@ -1,0 +1,6 @@
+name = "math-cs-studio"
+version = "0.1.0"
+defaultTargets = ["MathCsStudio"]
+
+[[lean_lib]]
+name = "MathCsStudio"
