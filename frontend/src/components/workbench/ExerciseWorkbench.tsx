@@ -19,6 +19,7 @@ import {
   fetchSectionExercises,
   fetchTopicExercises,
   verifyGeometryExercise,
+  verifyLeanExercise,
   verifyMathExercise,
 } from "../../api/client";
 import type {
@@ -42,6 +43,11 @@ const JsxGraphWorkspace = lazy(() =>
 const Geometry3DWorkspace = lazy(() =>
   import("../geometry/Geometry3DWorkspace").then((mod) => ({
     default: mod.Geometry3DWorkspace,
+  })),
+);
+const LeanProofWorkspace = lazy(() =>
+  import("../lean/LeanProofWorkspace").then((mod) => ({
+    default: mod.LeanProofWorkspace,
   })),
 );
 
@@ -223,8 +229,9 @@ export function ExerciseWorkbench({
   const isGeometry2D = activeExercise?.mode === "geometry_2d";
   const isGeometry3D = activeExercise?.mode === "geometry_3d";
   const isGeometryMode = isGeometry2D || isGeometry3D;
+  const isLeanMode = activeExercise?.mode === "lean_proof";
 
-  const handleVerify = async () => {
+  const handleVerify = async (inspectOnly = false) => {
     if (!activeExercise) return;
     if (isGeometryMode) {
       if (!geometrySnapshot) return;
@@ -240,16 +247,25 @@ export function ExerciseWorkbench({
             activeExercise.id,
             geometrySnapshot ?? {},
           )
-        : await verifyMathExercise(
-            activeExercise.topic_id,
-            activeExercise.id,
-            submission,
-          );
+        : isLeanMode
+          ? await verifyLeanExercise(
+              activeExercise.topic_id,
+              activeExercise.id,
+              submission,
+              inspectOnly,
+            )
+          : await verifyMathExercise(
+              activeExercise.topic_id,
+              activeExercise.id,
+              submission,
+            );
       setResult(res);
-      onProgressRefresh();
+      if (!inspectOnly) {
+        onProgressRefresh();
+      }
     } catch (err) {
       setResult({
-        engine: isGeometryMode ? "geometry" : "sympy",
+        engine: isGeometryMode ? "geometry" : isLeanMode ? "lean" : "sympy",
         mode: activeExercise.mode,
         status: "error",
         passed: false,
@@ -547,7 +563,7 @@ export function ExerciseWorkbench({
             </div>
           </section>
 
-          {/* RIGHT PANE: MathLive / JSXGraph 2D / R3F 3D Workspace + Verification + Scratchpad */}
+          {/* RIGHT PANE: MathLive / JSXGraph 2D / R3F 3D / Lean 4 Workspace + Verification + Scratchpad */}
           <section className="flex min-h-0 flex-col overflow-y-auto bg-white/50 p-6 dark:bg-slate-950/40">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -555,10 +571,12 @@ export function ExerciseWorkbench({
                   ? "Konstrukcja geometryczna 2D (JSXGraph)"
                   : isGeometry3D
                     ? "Konstrukcja przestrzenna 3D (React Three Fiber)"
-                    : "Twoja odpowiedź (SymPy + MathLive)"}
+                    : isLeanMode
+                      ? "Dowód formalny (Lean 4 + Monaco)"
+                      : "Twoja odpowiedź (SymPy + MathLive)"}
               </h2>
               <div className="flex items-center gap-2">
-                {!isGeometryMode && (
+                {!isGeometryMode && !isLeanMode && (
                   <button
                     type="button"
                     onClick={() => setRawLatexMode((prev) => !prev)}
@@ -573,11 +591,12 @@ export function ExerciseWorkbench({
                     onOpenScratchpad({
                       exerciseScopeId: `${activeExercise.topic_id}::${activeExercise.id}`,
                       topicScopeId: activeExercise.topic_id,
-                      onTransfer: isGeometryMode
-                        ? () => {
-                            // Geometry modes verify board/3D snapshots rather than LaTeX strings
-                          }
-                        : (latex) => setSubmission(latex),
+                      onTransfer:
+                        isGeometryMode || isLeanMode
+                          ? () => {
+                              // Geometry and Lean modes use dedicated structured workspaces
+                            }
+                          : (latex) => setSubmission(latex),
                     })
                   }
                   className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-200"
@@ -617,6 +636,27 @@ export function ExerciseWorkbench({
                     exerciseKey={activeUniqueId ?? activeExercise.id}
                     workspace={activeExercise.workspace}
                     onSnapshotChange={setGeometrySnapshot}
+                  />
+                </Suspense>
+              </div>
+            ) : isLeanMode ? (
+              <div className="mt-4">
+                <Suspense
+                  fallback={
+                    <div className="flex h-[340px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100/70 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60">
+                      Ładowanie edytora Monaco i panelu Lean 4 Infoview...
+                    </div>
+                  }
+                >
+                  <LeanProofWorkspace
+                    exerciseKey={activeUniqueId ?? activeExercise.id}
+                    workspace={activeExercise.workspace}
+                    code={submission}
+                    onCodeChange={setSubmission}
+                    result={result}
+                    verifying={verifying}
+                    onVerify={() => void handleVerify(false)}
+                    onInspectGoals={() => void handleVerify(true)}
                   />
                 </Suspense>
               </div>
@@ -698,7 +738,7 @@ export function ExerciseWorkbench({
               <button
                 type="button"
                 disabled={verifying || (isGeometryMode ? !geometrySnapshot : !submission.trim())}
-                onClick={() => void handleVerify()}
+                onClick={() => void handleVerify(false)}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-50"
               >
                 <Play className="h-4 w-4" />
@@ -706,13 +746,17 @@ export function ExerciseWorkbench({
                   {verifying
                     ? isGeometryMode
                       ? "Weryfikacja niezmienników..."
-                      : "Sprawdzanie (SymPy)..."
+                      : isLeanMode
+                        ? "Weryfikacja (Lean 4)..."
+                        : "Sprawdzanie (SymPy)..."
                     : isGeometryMode
                       ? "Sprawdź konstrukcję"
-                      : "Sprawdź odpowiedź"}
+                      : isLeanMode
+                        ? "Sprawdź dowód (Lean 4)"
+                        : "Sprawdź odpowiedź"}
                 </span>
               </button>
-              {!isGeometryMode && submission && (
+              {!isGeometryMode && !isLeanMode && submission && (
                 <button
                   type="button"
                   onClick={() => {

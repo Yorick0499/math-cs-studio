@@ -8,6 +8,7 @@ import {
   PenTool,
   Plus,
   Save,
+  Terminal,
   Trash2,
   X,
   XCircle,
@@ -41,6 +42,11 @@ const ScratchpadSketchCanvas = lazy(() =>
     default: mod.ScratchpadSketchCanvas,
   })),
 );
+const ScratchpadLeanSandbox = lazy(() =>
+  import("../lean/ScratchpadLeanSandbox").then((mod) => ({
+    default: mod.ScratchpadLeanSandbox,
+  })),
+);
 
 interface MathScratchpadDrawerProps {
   open: boolean;
@@ -56,6 +62,13 @@ const DEFAULT_CELLS: ScratchpadCell[] = [
 
 const DEFAULT_PLOT_EXPR = "a * x^2 + b * x + c";
 const DEFAULT_PARAMS: PlotParams = { a: 1, b: 0, c: 0 };
+const DEFAULT_LEAN_CODE = `-- Piaskownica Core Lean 4
+theorem and_comm_demo (P Q : Prop) : P ∧ Q → Q ∧ P := by
+  intro h
+  cases h with
+  | intro hp hq =>
+    exact ⟨hq, hp⟩
+`;
 
 const SYMPY_ACTIONS: Array<{ id: MathActionType; label: string }> = [
   { id: "simplify", label: "Uprość" },
@@ -79,12 +92,13 @@ export function MathScratchpadDrawer({
       : "global";
 
   const [scopeType, setScopeType] = useState<ScratchpadScopeType>(defaultScope);
-  const [activeTab, setActiveTab] = useState<"notebook" | "plotter" | "sketch">("notebook");
+  const [activeTab, setActiveTab] = useState<"notebook" | "plotter" | "sketch" | "lean">("notebook");
   const [cells, setCells] = useState<ScratchpadCell[]>(DEFAULT_CELLS);
   const [variable, setVariable] = useState("x");
   const [plotExpr, setPlotExpr] = useState(DEFAULT_PLOT_EXPR);
   const [params, setParams] = useState<PlotParams>(DEFAULT_PARAMS);
   const [sketchStrokes, setSketchStrokes] = useState<SketchStroke[]>([]);
+  const [leanCode, setLeanCode] = useState<string>(DEFAULT_LEAN_CODE);
   const [loading, setLoading] = useState(false);
   const [savingState, setSavingState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [busyCellId, setBusyCellId] = useState<string | null>(null);
@@ -123,12 +137,18 @@ export function MathScratchpadDrawer({
         setPlotExpr(content.plotExpr ?? DEFAULT_PLOT_EXPR);
         setParams(content.params ?? DEFAULT_PARAMS);
         setSketchStrokes(Array.isArray(content.sketch) ? content.sketch : []);
+        setLeanCode(
+          typeof content.leanCode === "string" && content.leanCode.trim()
+            ? content.leanCode
+            : DEFAULT_LEAN_CODE,
+        );
         loadedScopeKeyRef.current = scopeKey;
       })
       .catch(() => {
         if (!cancelled) {
           setCells(DEFAULT_CELLS);
           setSketchStrokes([]);
+          setLeanCode(DEFAULT_LEAN_CODE);
           loadedScopeKeyRef.current = scopeKey;
         }
       })
@@ -146,6 +166,7 @@ export function MathScratchpadDrawer({
     nextPlotExpr: string,
     nextParams: PlotParams,
     nextSketch: SketchStroke[],
+    nextLeanCode: string,
   ) => {
     if (loadedScopeKeyRef.current !== scopeKey) return;
     setSavingState("saving");
@@ -154,6 +175,7 @@ export function MathScratchpadDrawer({
       plotExpr: nextPlotExpr,
       params: nextParams,
       sketch: nextSketch,
+      leanCode: nextLeanCode,
     };
     try {
       await saveScratchpad(scopeType, effectiveScopeId, payload);
@@ -167,11 +189,11 @@ export function MathScratchpadDrawer({
   useEffect(() => {
     if (!open || loading || loadedScopeKeyRef.current !== scopeKey) return;
     const timer = window.setTimeout(() => {
-      void persistNow(cells, plotExpr, params, sketchStrokes);
+      void persistNow(cells, plotExpr, params, sketchStrokes, leanCode);
     }, 650);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cells, plotExpr, params, sketchStrokes, open, loading, scopeKey]);
+  }, [cells, plotExpr, params, sketchStrokes, leanCode, open, loading, scopeKey]);
 
   if (!open) return null;
 
@@ -267,7 +289,7 @@ export function MathScratchpadDrawer({
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => void persistNow(cells, plotExpr, params, sketchStrokes)}
+              onClick={() => void persistNow(cells, plotExpr, params, sketchStrokes, leanCode)}
               title="Zapisz teraz"
               className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             >
@@ -363,6 +385,18 @@ export function MathScratchpadDrawer({
               <PenTool className="h-3.5 w-3.5" />
               <span>Szkic 2D</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("lean")}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === "lean"
+                  ? "bg-white text-slate-950 shadow-xs dark:bg-slate-700 dark:text-white"
+                  : "text-slate-600 dark:text-slate-400"
+              }`}
+            >
+              <Terminal className="h-3.5 w-3.5" />
+              <span>Lean 4</span>
+            </button>
           </div>
         </div>
 
@@ -400,6 +434,16 @@ export function MathScratchpadDrawer({
                 strokes={sketchStrokes}
                 onStrokesChange={setSketchStrokes}
               />
+            </Suspense>
+          ) : activeTab === "lean" ? (
+            <Suspense
+              fallback={
+                <div className="py-12 text-center text-xs text-slate-500">
+                  Ładowanie edytora Monaco i piaskownicy Lean 4...
+                </div>
+              }
+            >
+              <ScratchpadLeanSandbox code={leanCode} onCodeChange={setLeanCode} />
             </Suspense>
           ) : (
             <div className="space-y-4">

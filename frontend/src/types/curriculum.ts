@@ -121,6 +121,29 @@ export interface VerificationResult {
   details: Record<string, unknown>;
 }
 
+export interface LeanStatusPayload {
+  available: boolean;
+  binary: string | null;
+  command: string | null;
+  toolchain: string;
+  workspace: string;
+  install_command: string;
+  install_url: string;
+}
+
+export interface LeanGoalEntry {
+  case: string | null;
+  hypotheses: string[];
+  goal: string;
+}
+
+export interface LeanTacticState {
+  line: number | null;
+  column: number | null;
+  goals: LeanGoalEntry[];
+  raw: string;
+}
+
 export type MathActionType = "simplify" | "diff" | "integrate" | "solve" | "approx";
 
 export interface MathActionResponse {
@@ -186,6 +209,7 @@ export interface MathScratchpadContent {
   plotExpr?: string;
   params?: { a: number; b: number; c: number };
   sketch?: SketchStroke[];
+  leanCode?: string;
 }
 
 export interface ScratchpadPayload {
