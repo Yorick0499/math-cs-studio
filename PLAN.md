@@ -31,10 +31,10 @@ Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `m
 - [x] **DoD:** Unit tests cover geometric invariants; GPU restraint verified; `make verify` passes; PR merged.
 
 ## M4 — Lean 4 Proof Engine & Sandbox
-- [ ] Lightweight `lean-workspace/` (core Lean 4 only; no auto-download of Mathlib).
-- [ ] `lean_verifier.py` (`lake env lean --json`, `asyncio.Semaphore(2)`, no `sorry`, theorem signature check, graceful degradation when Lean is absent).
-- [ ] Lazy-loaded Monaco Editor + Tactic State Infoview panel + fill-in-the-blank proof templates + Lean Sandbox tab in Math Scratchpad.
-- [ ] **DoD:** Works with Lean installed and degrades cleanly without Lean; `make verify` passes; PR merged.
+- [x] Lightweight `lean-workspace/` (core Lean 4 only; no auto-download of Mathlib).
+- [x] `lean_verifier.py` (`lake env lean --json`, `asyncio.Semaphore(2)`, no `sorry`, theorem signature check, graceful degradation when Lean is absent).
+- [x] Lazy-loaded Monaco Editor + Tactic State Infoview panel + fill-in-the-blank proof templates + Lean Sandbox tab in Math Scratchpad.
+- [x] **DoD:** Works with Lean installed and degrades cleanly without Lean; `make verify` passes; PR merged.
 
 ## M5 — Code Playground (Interpreter & Compiler)
 - [ ] `code_runner/` (`registry.py` + `sandbox.py`: `TemporaryDirectory`, `asyncio.Semaphore(2)`, timeout 5–10s, RAM 512 MB–1 GB, stdout 64 KB cap).
