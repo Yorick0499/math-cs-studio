@@ -1,0 +1,10 @@
+id: math/discrete/graph-theory-trees
+title: Teoria grafów, drzewa i kolorowanie (Graph Theory & Trees)
+domain: math
+section: discrete
+order: 2
+summary: Grafy proste, lemat o uściskach dłoni, spójność, cykle Eulera i Hamiltona, charakteryzacja drzew, grafy dwudzielne, wzór Eulera dla grafów planarnych oraz liczba chromatyczna.
+prerequisites:
+  - math/discrete/combinatorics-recurrence
+estimated_minutes: 60
+tags: [matematyka-dyskretna, grafy, drzewa, grafy-planarne, kolorowanie, euler, lean4]

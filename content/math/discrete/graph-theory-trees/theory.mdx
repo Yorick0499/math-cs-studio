@@ -1,0 +1,73 @@
+<Motivation title="Od mostów królewieckich Eulera do routingu w Internecie i alokacji rejestrów CPU">
+W 1736 roku Leonhard Euler rozwiązał zagadkę siedmiu mostów królewieckich, odrzucając mapę miasta i zostawiając jedynie punkty (wierzchołki) oraz połączenia (krawędzie) — tak narodziła się **teoria grafów (Graph Theory)**.
+
+Dziś grafy są kręgosłupem informatyki: drzewa rozpinające sterują protokołami sieciowymi, **kolorowanie grafów (Graph Coloring)** rozwiązuje problem przydziału rejestrów w kompilatorach i układania planów zajęć, acykliczne grafy skierowane (DAG) opisują zależności kompilacji, a **planarność (Planarity)** ogranicza projektowanie obwodów drukowanych PCB.
+</Motivation>
+
+<Intuition title="Gęstość krawędzi: od rzadkich drzew O(n) do gęstych klik Θ(n²)">
+Liczba krawędzi grafu o $n$ wierzchołkach waha się od zaledwie $n - 1$ dla minimalnego grafu spójnego (**drzewa — Tree**), przez maksymalnie $3n - 6$ dla **grafu planarnego (Planar Graph)** (wzrost liniowy!), aż po $\binom{n}{2} = \frac{n(n-1)}{2}$ w **grafie pełnym (Complete Graph)** $K_n$ (wzrost kwadratowy). Pomiędzy nimi leży **twierdzenie Mantela (Mantel's Theorem)**: graf prosty bez trójkątów (w szczególności graf dwudzielny) ma co najwyżej $\lfloor n^2 / 4 \rfloor$ krawędzi — czyli gęstość nie przekracza $p \approx 0.5$.
+
+<MafsPlot
+  title="Liczba krawędzi grafu o gęstości p: E(n) = 0.5 · p · n(n - 1)"
+  fn="0.5 * p * x * (x - 1)"
+  xDomain={[1, 10]}
+  yDomain={[0, 50]}
+  interactivePoint={true}
+  sliders={[
+    { name: "p", label: "gęstość p", min: 0.1, max: 1.0, step: 0.1, initial: 1.0 }
+  ]}
+  caption="Oś pozioma reprezentuje liczbę wierzchołków n. Dla p = 1 mamy graf pełny Kₙ (n(n-1)/2 krawędzi), dla p = 0.5 granicę gęstości grafu dwudzielnego (K_{n/2, n/2}), a dla drzew liczba krawędzi rośnie tylko liniowo (n - 1)."
+/>
+</Intuition>
+
+<FormalDef title="Graf prosty, stopnie wierzchołków, drzewa, dwudzielność i liczba chromatyczna">
+1. **Graf prosty (Simple Graph):** para $G = (V, E)$, gdzie $V$ jest skończonym zbiorem **wierzchołków (Vertices)**, a $E \subseteq \binom{V}{2}$ zbiorem **krawędzi (Edges)** (bez pętli własnych i krawędzi wielokrotnych).
+2. **Stopień wierzchołka (Degree):** $\deg(v) = |\{e \in E \colon v \in e\}|$. Graf nazywamy **$k$-regularnym ($k$-Regular)**, jeśli $\forall v \in V,\; \deg(v) = k$.
+3. **Drzewo (Tree) i las (Forest):** **Las** to graf acykliczny; **drzewo** to spójny graf acykliczny. Dla grafu o $n \ge 1$ wierzchołkach równoważne są warunki: (a) $G$ jest drzewem, (b) $G$ jest spójny i $|E| = n - 1$, (c) $G$ jest acykliczny i $|E| = n - 1$, (d) między dowolnymi dwoma wierzchołkami istnieje dokładnie jedna ścieżka prosta.
+4. **Graf dwudzielny (Bipartite Graph):** graf, dla którego istnieje podział $V = A \sqcup B$ taki, że każda krawędź łączy wierzchołek z $A$ z wierzchołkiem z $B$ (równoważnie: graf nie zawiera cykli nieparzystej długości).
+5. **Liczba chromatyczna (Chromatic Number)** $\chi(G)$: najmniejsza liczba kolorów $k \in \mathbb{N}_+$, dla której istnieje funkcja $c \colon V \to \{1, \dots, k\}$ taka, że $\{u, w\} \in E \implies c(u) \neq c(w)$.
+</FormalDef>
+
+<Theorem title="Lemat o uściskach dłoni, twierdzenie Eulera o cyklach oraz wzór Eulera dla grafów planarnych">
+1. **Lemat o uściskach dłoni (Handshaking Lemma):** W każdym grafie $G = (V, E)$ zachodzi:
+   $$\sum_{v \in V} \deg(v) = 2|E|,$$
+   skąd wynika, że liczba wierzchołków o nieparzystym stopniu jest zawsze parzysta.
+2. **Charakteryzacja grafów eulerowskich:** Spójny graf posiada zamknięty **cykl Eulera (Eulerian Circuit)** (przechodzący przez każdą krawędź dokładnie raz) wtedy i tylko wtedy, gdy każdy wierzchołek ma parzysty stopień.
+3. **Wzór Eulera dla spójnych grafów planarnych (Euler's Formula):** Jeśli spójny graf planarny ma $v = |V|$ wierzchołków, $e = |E|$ krawędzi i dzieli płaszczyznę na $f$ ścian (*faces*, łącznie ze ścianą nieograniczoną), to:
+   $$v - e + f = 2.$$
+   W konsekwencji każdy prosty graf planarny o $v \ge 3$ spełnia $e \le 3v - 6$, a jeśli nie zawiera trójkątów, to $e \le 2v - 4$.
+</Theorem>
+
+<Proof collapsible title="Dowód ograniczenia e ≤ 3v - 6 i nieplanarności K₅">
+Niech $G$ będzie spójnym prostym grafem planarnym o $v \ge 3$ wierzchołkach i $e \ge 2$ krawędziach. Ponieważ graf jest prosty, brzeg każdej ściany składa się z co najmniej $3$ krawędzi (brak pętli i krawędzi wielokrotnych). Sumując długości brzegów po wszystkich $f$ ścianach, każdą krawędź liczymy co najwyżej dwukrotnie (po jednej z każdej strony), skąd:
+
+$$3f \le 2e \implies f \le \frac{2}{3}e.$$
+
+Podstawiając to oszacowanie do wzoru Eulera $v - e + f = 2$:
+
+$$2 = v - e + f \le v - e + \frac{2}{3}e = v - \frac{1}{3}e \implies e \le 3v - 6.$$
+
+Dla grafu pełnego $K_5$ mamy $v = 5$ oraz $e = \binom{5}{2} = 10 > 3\cdot 5 - 6 = 9$, więc $K_5$ nie może być narysowany na płaszczyźnie bez przecięć. $\blacksquare$
+</Proof>
+
+<Pitfall title="Cykl Eulera ≠ Hamiltona, e = v - 1 nie wystarcza na drzewo, a e ≤ 3v - 6 nie gwarantuje planarności">
+Trzy klasyczne pułapki w zadaniach z teorii grafów:
+
+1. **Cykl Eulera vs cykl Hamiltona:** Istnienie cyklu Eulera (każda **krawędź** raz) sprawdzamy w czasie liniowym przez parzystość stopni. Istnienie cyklu Hamiltona (każdy **wierzchołek** raz) jest problemem NP-zupełnym — brak prostej charakteryzacji stopniowej.
+2. **Sama równość $e = v - 1$ NIE czyni grafu drzewem!** Graf złożony z trójkąta $K_3$ i jednego izolowanego wierzchołka ma $v = 4$ oraz $e = 3 = v - 1$, lecz nie jest ani spójny, ani acykliczny. Do charakteryzacji drzewa potrzeba **dwóch** z trzech własności (spójność, acykliczność, $e = v - 1$).
+3. **Warunek $e \le 3v - 6$ jest konieczny, ale NIE dostateczny dla planarności:** Pełny graf dwudzielny $K_{3,3}$ ma $v = 6$ i $e = 9 \le 3\cdot 6 - 6 = 12$, ale jest **nieplanarny** (ponieważ jako dwudzielny nie ma trójkątów, musiałby spełniać mocniejszy warunek $e \le 2v - 4 = 8$, a ma $9$ krawędzi!).
+</Pitfall>
+
+<WorkedExample title="Dowód nieplanarności K₃,₃ i liczba chromatyczna grafu koła Wₙ">
+**Część A (Nieplanarność $K_{3,3}$):** Graf $K_{3,3}$ ma $v = 6$ wierzchołków i $e = 3 \cdot 3 = 9$ krawędzi. Jako graf dwudzielny nie zawiera cykli nieparzystej długości, w szczególności nie zawiera trójkątów ($C_3$). Gdyby był planarny, każda ściana miałaby brzeg długości co najmniej $4$, więc $4f \le 2e \implies f \le \frac{e}{2}$. Z wzoru Eulera:
+
+$$2 = v - e + f \le v - \frac{e}{2} \implies e \le 2v - 4 = 2\cdot 6 - 4 = 8.$$
+
+Ponieważ $e = 9 > 8$, otrzymujemy sprzeczność — $K_{3,3}$ jest nieplanarny.
+
+**Część B (Liczba chromatyczna koła $W_n$):** Graf koła $W_n$ ($n \ge 3$) powstaje z cyklu $C_n$ przez dodanie jednego wierzchołka centralnego $w$ połączonego ze wszystkimi wierzchołkami cyklu.
+
+- Wierzchołek $w$ sąsiaduje z całym $C_n$, więc musi otrzymać kolor nieużyty na cyklu: $\chi(W_n) = 1 + \chi(C_n)$.
+- Gdy $n$ jest **parzyste**, cykl $C_n$ jest dwudzielny ($\chi(C_n) = 2$), więc $\chi(W_n) = 3$.
+- Gdy $n$ jest **nieparzyste**, $\chi(C_n) = 3$, więc $\chi(W_n) = 4$.
+</WorkedExample>

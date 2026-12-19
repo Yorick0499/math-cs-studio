@@ -111,8 +111,8 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 | **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | **Done** |
 | **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | **Done** |
 
-### Included Reference Curriculum (13 Topics · 61 Exercises · Tiers 1–4)
-- **Mathematics (`content/math/`):** *Logika formalna i dowody w Lean 4*, *Funkcje i odwzorowania*, *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* (with JSXGraph tangent + Core Lean 4 proof) → *Całka nieoznaczona i oznaczona*, *Granica funkcji*, *Wektory i geometria w R² i R³* → *Macierze i układy równań liniowych* → *Wartości własne i diagonalizacja*, and *Przestrzeń probabilistyczna i twierdzenie Bayesa* → *Zmienne losowe, wartość oczekiwana i rozkłady* (with matrix/set verifiers, JSXGraph 2D & Core Lean 4 proofs).
+### Included Reference Curriculum (15 Topics · 75 Exercises · Tiers 1–4)
+- **Mathematics (`content/math/`):** All 7 sections populated — *Logika formalna i dowody w Lean 4*, *Funkcje i odwzorowania*, *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* → *Całka nieoznaczona i oznaczona*, *Granica funkcji*, *Wektory i geometria w R² i R³* → *Macierze i układy równań liniowych* → *Wartości własne i diagonalizacja*, *Przestrzeń probabilistyczna i twierdzenie Bayesa* → *Zmienne losowe, wartość oczekiwana i rozkłady*, and *Kombinatoryka i rekurencja* → *Teoria grafów, drzewa i kolorowanie* (with symbolic, matrix, set, JSXGraph 2D & Core Lean 4 verifiers).
 - **Programming (`content/programming/`):** *NumPy i analiza wektorowa w praktyce* (Python + Matplotlib + Gram–Schmidt) and *Algorytmy, wejście stdin i zapytania SQL w piaskownicy* (Python, C++20, SQLite).
 
 ---

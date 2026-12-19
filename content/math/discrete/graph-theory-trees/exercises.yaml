@@ -1,0 +1,127 @@
+exercises:
+  - id: disc-gr-01
+    title: Lemat o uściskach dłoni dla grafu regularnego
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [lemat-o-usciskach-dloni, graf-regularny]
+    prompt_mdx: "Graf prosty $G$ ma $11$ wierzchołków i jest $4$-regularny (każdy wierzchołek ma stopień $4$). Ile krawędzi ma graf $G$?"
+    hints:
+      - "Zastosuj lemat o uściskach dłoni: $\\sum_{v \\in V} \\deg(v) = 2|E|$."
+      - "Suma stopni wynosi $11 \\cdot 4 = 44$ — podziel ją przez $2$."
+    solution_mdx: "Z lematu o uściskach dłoni każda krawędź jest liczona dwukrotnie w sumie stopni:\n\n$$2|E| = 11 \\cdot 4 = 44 \\implies |E| = 22.$$"
+    expected:
+      expression: "22"
+    regression:
+      pass_cases: ["22", "11*4/2"]
+      fail_cases: ["44", "11", "20"]
+
+  - id: disc-gr-02
+    title: Liczba krawędzi w lesie o wielu składowych
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [drzewo, las, spojnosc]
+    prompt_mdx: "Las (graf acykliczny) ma $25$ wierzchołków i składa się z dokładnie $6$ spójnych składowych (drzew). Ile łącznie krawędzi ma ten las?"
+    hints:
+      - "Każde drzewo o $n_i$ wierzchołkach ma dokładnie $n_i - 1$ krawędzi."
+      - "Zsumuj $n_i - 1$ po wszystkich $k = 6$ składowych: $|E| = n - k$."
+    solution_mdx: "Jeśli składowe mają odpowiednio $n_1, \\dots, n_6$ wierzchołków (gdzie $\\sum_{i=1}^6 n_i = 25$), to liczba krawędzi wynosi:\n\n$$|E| = \\sum_{i=1}^{6}(n_i - 1) = 25 - 6 = 19.$$"
+    expected:
+      expression: "19"
+    regression:
+      pass_cases: ["19", "25 - 6"]
+      fail_cases: ["24", "20", "18"]
+
+  - id: disc-gr-03
+    title: Liczba ścian spójnego grafu planarnego (wzór Eulera)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [wzor-eulera, graf-planarny, lemat-o-usciskach-dloni]
+    prompt_mdx: "Spójny graf planarny ma $10$ wierzchołków i jest $3$-regularny (każdy wierzchołek ma stopień $3$). Na ile ścian (łącznie ze ścianą zewnętrzną) dzieli on płaszczyznę?"
+    hints:
+      - "Najpierw wyznacz liczbę krawędzi $e$ z lematu o uściskach dłoni: $2e = 10 \\cdot 3$."
+      - "Następnie wstaw $v = 10$ oraz $e = 15$ do wzoru Eulera $v - e + f = 2$."
+    solution_mdx: "Z lematu o uściskach dłoni $e = \\frac{10 \\cdot 3}{2} = 15$. Z wzoru Eulera dla spójnego grafu planarnego:\n\n$$f = 2 - v + e = 2 - 10 + 15 = 7.$$\n\n(Geometrycznym przykładem takiego grafu jest siatka graniastosłupa pięciokątnego: $2$ pięciokąty i $5$ czworokątów)."
+    expected:
+      expression: "7"
+    regression:
+      pass_cases: ["7", "2 - 10 + 15"]
+      fail_cases: ["5", "6", "15"]
+
+  - id: disc-gr-04
+    title: Maksymalna liczba krawędzi w grafie dwudzielnym (twierdzenie Mantela)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [graf-dwudzielny, twierdzenie-mantela, optymalizacja]
+    prompt_mdx: "Jaka jest maksymalna możliwa liczba krawędzi w prostym grafie dwudzielnym o $13$ wierzchołkach?"
+    hints:
+      - "Graf dwudzielny o klasach rozmiarów $a$ i $b$ ($a + b = 13$) ma co najwyżej $a \\cdot b$ krawędzi (pełny graf dwudzielny $K_{a, b}$)."
+      - "Iloczyn $a(13 - a)$ osiąga maksimum dla jak najbardziej wyrównanego podziału: $a = 6$, $b = 7$."
+    solution_mdx: "Dla podziału $V = A \\sqcup B$ o rozmiarach $|A| = a$, $|B| = 13 - a$ maksymalna liczba krawędzi wynosi $a(13 - a)$. Funkcja kwadratowa osiąga maksimum dla $a \\in \\{6, 7\\}$, dając:\n\n$$|E|_{\\max} = 6 \\cdot 7 = 42 = \\left\\lfloor \\frac{13^2}{4} \\right\\rfloor.$$"
+    expected:
+      expression: "42"
+    regression:
+      pass_cases: ["42", "6 * 7"]
+      fail_cases: ["78", "40", "36"]
+
+  - id: disc-gr-05
+    title: Wyznaczenie liczby liści w drzewie z ciągu stopni
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [drzewo, ciag-stopni, lemat-o-usciskach-dloni]
+    prompt_mdx: "Drzewo $T$ posiada dokładnie $3$ wierzchołki stopnia $4$, $2$ wierzchołki stopnia $3$, $4$ wierzchołki stopnia $2$, a wszystkie pozostałe wierzchołki są **liśćmi** (mają stopień $1$). Ile liści ma drzewo $T$?"
+    hints:
+      - "Oznacz liczbę liści przez $L$. Wtedy łączna liczba wierzchołków wynosi $v = 3 + 2 + 4 + L = 9 + L$, a liczba krawędzi w drzewie to $e = v - 1 = 8 + L$."
+      - "Zapisz sumę stopni wierzchołków: $3\\cdot 4 + 2\\cdot 3 + 4\\cdot 2 + L\\cdot 1 = 26 + L$."
+      - "Przyrównaj sumę stopni do $2e = 2(8 + L)$ i rozwiąż równanie względem $L$."
+    solution_mdx: "Niech $L$ oznacza liczbę liści. Mamy $v = 9 + L$ wierzchołków oraz $e = v - 1 = 8 + L$ krawędzi. Z lematu o uściskach dłoni:\n\n$$3\\cdot 4 + 2\\cdot 3 + 4\\cdot 2 + L = 2(8 + L) \\iff 26 + L = 16 + 2L \\implies L = 10.$$\n\n(Skrót: w każdym drzewie z $v \\ge 2$ zachodzi $L = 2 + \\sum_{\\deg(u) \\ge 2}(\\deg(u) - 2) = 2 + 3\\cdot 2 + 2\\cdot 1 + 4\\cdot 0 = 10$.)"
+    expected:
+      expression: "10"
+    regression:
+      pass_cases: ["10", "2 + 6 + 2"]
+      fail_cases: ["9", "11", "8"]
+
+  - id: disc-gr-06
+    title: Wielomian chromatyczny dowolnego drzewa (liczba k-kolorowań)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [kolorowanie-grafow, wielomian-chromatyczny, drzewo]
+    prompt_mdx: "Ile istnieje różnych poprawnych pokolorowań wierzchołków ustalonego drzewa $T$ o $n \\ge 1$ wierzchołkach przy użyciu palety $k$ kolorów? Podaj ogólny wzór (wielomian chromatyczny $P_T(k)$) zależny od $k$ i $n$."
+    hints:
+      - "Ukorzeń drzewo w dowolnym wierzchołku $r$ i koloruj wierzchołki w kolejności przeszukiwania BFS/DFS (od korzenia w dół)."
+      - "Korzeń $r$ można pokolorować na $k$ sposobów, a każdy z pozostałych $n - 1$ wierzchołków ma dokładnie **jednego** już pokolorowanego rodzica."
+      - "Każdy z $n - 1$ pozostałych wierzchołków ma więc dokładnie $k - 1$ dopuszczalnych kolorów — zastosuj regułę mnożenia."
+    solution_mdx: "Ukorzeniając drzewo w wierzchołku $r$ i przechodząc po nim w kolejności BFS, kolorujemy najpierw $r$ na $k$ sposobów. Każdy z pozostałych $n - 1$ wierzchołków ma dokładnie jednego sąsiada wśród już pokolorowanych wierzchołków (swojego rodzica, bo drzewo jest acykliczne), zatem może otrzymać dowolny z $k - 1$ pozostałych kolorów. Z reguły mnożenia:\n\n$$P_T(k) = k(k - 1)^{n - 1}.$$"
+    expected:
+      expression: "k * (k - 1)**(n - 1)"
+    regression:
+      pass_cases: ["k*(k - 1)^(n - 1)", "(k - 1)^(n - 1) * k"]
+      fail_cases: ["k^n", "(k - 1)^n", "k*(k - 1)^n"]
+
+  - id: disc-gr-07
+    title: Formalny dowód ograniczenia e ≤ 3v - 6 i nieplanarności K₅ (Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [graf-planarny, wzor-eulera, nieplanarnosc-k5, dowod-formalny, lean4]
+    prompt_mdx: "Dla spójnego prostego grafu planarnego ($v \\ge 3, e \\ge 2$) zachodzą wzór Eulera `v + f = e + 2` oraz nierówność ścian `3 * f ≤ 2 * e`. Udowodnij formalnie w **Core Lean 4** (bez `sorry`), że jednocześnie zachodzi ograniczenie `e + 6 ≤ 3 * v` oraz graf pełny $K_5$ ($v = 5, e = 10$) nie może spełnić tych warunków."
+    hints:
+      - "Rozbij koniunkcję `∧` na dwa podcele taktyką `constructor`."
+      - "W pierwszym podcelu pomnożenie `hEuler` przez `3` i połączenie z `hFaces` to czysta liniowa arytmetyka (`omega`)."
+      - "W drugim podcelu negacja `¬(v = 5 ∧ e = 10)` wynika natychmiast ze sprzeczności `10 + 6 ≤ 15` — również zamyka ją `omega`."
+    solution_mdx: "W Core Lean 4 oba wnioski (ograniczenie krawędziowe z wzoru Eulera i wynikająca stąd nieplanarność $K_5$) są liniowymi konsekwencjami `hEuler` i `hFaces`:\n\n```lean\ntheorem planar_bound_and_k5_nonplanar (v e f : Nat)\n    (hEuler : v + f = e + 2)\n    (hFaces : 3 * f ≤ 2 * e) :\n    e + 6 ≤ 3 * v ∧ ¬(v = 5 ∧ e = 10) := by\n  constructor\n  · omega\n  · omega\n```"
+    workspace:
+      template_file: proofs/planar_edge_bound.lean
+    expected:
+      theorem_name: planar_bound_and_k5_nonplanar
+      theorem_signature: "theorem planar_bound_and_k5_nonplanar (v e f : Nat) (hEuler : v + f = e + 2) (hFaces : 3 * f ≤ 2 * e) : e + 6 ≤ 3 * v ∧ ¬(v = 5 ∧ e = 10)"
+    regression:
+      pass_cases:
+        - "theorem planar_bound_and_k5_nonplanar (v e f : Nat)\n    (hEuler : v + f = e + 2)\n    (hFaces : 3 * f ≤ 2 * e) :\n    e + 6 ≤ 3 * v ∧ ¬(v = 5 ∧ e = 10) := by\n  constructor\n  · omega\n  · omega\n"
+      fail_cases:
+        - "theorem planar_bound_and_k5_nonplanar (v e f : Nat)\n    (hEuler : v + f = e + 2)\n    (hFaces : 3 * f ≤ 2 * e) :\n    e + 6 ≤ 3 * v ∧ ¬(v = 5 ∧ e = 10) := by\n  sorry\n"

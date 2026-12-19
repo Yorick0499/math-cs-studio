@@ -1,0 +1,10 @@
+id: math/discrete/combinatorics-recurrence
+title: Kombinatoryka, zasada włączania–wyłączania i rekurencja (Combinatorics & Recurrence Relations)
+domain: math
+section: discrete
+order: 1
+summary: Reguła mnożenia i dodawania, współczynniki dwumianowe, metoda kul i przegródek, zasada szufladkowa Dirichleta, zasada włączania–wyłączania, nieporządki oraz liniowe równania rekurencyjne.
+prerequisites:
+  - math/foundations/logic-lean4
+estimated_minutes: 60
+tags: [matematyka-dyskretna, kombinatoryka, dwumian-newtona, rekurencja, dirichlet, lean4]
