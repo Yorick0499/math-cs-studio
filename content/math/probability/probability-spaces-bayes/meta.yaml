@@ -1,0 +1,10 @@
+id: math/probability/probability-spaces-bayes
+title: Przestrzeń probabilistyczna, prawdopodobieństwo warunkowe i twierdzenie Bayesa (Probability Spaces & Bayes' Theorem)
+domain: math
+section: probability
+order: 1
+summary: Aksjomatyka Kołmogorowa, własności miary probabilistycznej, zasada włączania–wyłączania, prawdopodobieństwo warunkowe, niezależność zdarzeń, wzór na prawdopodobieństwo całkowite oraz twierdzenie Bayesa.
+prerequisites:
+  - math/algebra/functions-intro
+estimated_minutes: 55
+tags: [prawdopodobienstwo, kolmogorow, bayes, niezaleznosc, warunkowe, lean4]

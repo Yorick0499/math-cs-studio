@@ -1,0 +1,11 @@
+id: math/probability/random-variables-distributions
+title: Zmienne losowe, wartość oczekiwana i rozkłady (Random Variables & Distributions)
+domain: math
+section: probability
+order: 2
+summary: Zmienne losowe dyskretne i ciągłe, dystrybuanta (CDF), gęstość prawdopodobieństwa (PDF), wartość oczekiwana, wariancja, rozkład dwumianowy, wykładniczy i normalny oraz nierówności Markowa i Czebyszewa.
+prerequisites:
+  - math/probability/probability-spaces-bayes
+  - math/calculus/integrals
+estimated_minutes: 60
+tags: [prawdopodobienstwo, zmienne-losowe, wartosc-oczekiwana, wariancja, rozklad-normalny, czebyszew, lean4]
