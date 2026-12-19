@@ -1,0 +1,117 @@
+exercises:
+  - id: np-01
+    title: Iloczyn skalarny i norma L₂ w NumPy
+    difficulty: 1
+    mode: code_python
+    estimated_minutes: 5
+    concepts: [numpy, iloczyn-skalarny, norma-euklidesowa]
+    prompt_mdx: "Napisz funkcję `vector_metrics(u, v)` przyjmującą dwie listy lub tablice NumPy i zwracającą krotkę `(dot_product, norm_u)`, gdzie `dot_product` to $\\vec{u} \\cdot \\vec{v}$, a `norm_u` to $\\|\\vec{u}\\|_2$ (jako `float`)."
+    hints:
+      - "Zamień argumenty na tablice `np.asarray(..., dtype=float)`."
+      - "Użyj `float(np.dot(u_arr, v_arr))` oraz `float(np.linalg.norm(u_arr))`."
+    solution_mdx: "Implementacja wektorowa:\n\n```python\nimport numpy as np\n\ndef vector_metrics(u, v):\n    u_arr = np.asarray(u, dtype=float)\n    v_arr = np.asarray(v, dtype=float)\n    return float(np.dot(u_arr, v_arr)), float(np.linalg.norm(u_arr))\n```"
+    workspace:
+      template: "import numpy as np\n\ndef vector_metrics(u, v):\n    # Zwróć (iloczyn_skalarny, norma_u)\n    return 0.0, 0.0\n\nprint(vector_metrics([3, 4], [1, 2]))\n"
+    expected:
+      data_science: true
+      python_assert: |
+        d1, n1 = vector_metrics([3, 4], [1, 2])
+        assert abs(d1 - 11.0) < 1e-6, f"Expected dot=11.0, got {d1}"
+        assert abs(n1 - 5.0) < 1e-6, f"Expected norm=5.0, got {n1}"
+        d2, n2 = vector_metrics([1, 0, -1], [1, 5, 1])
+        assert abs(d2 - 0.0) < 1e-6, f"Expected orthogonal dot=0.0, got {d2}"
+        assert abs(n2 - (2.0 ** 0.5)) < 1e-6
+    regression:
+      pass_cases:
+        - "import numpy as np\ndef vector_metrics(u, v):\n    u_a = np.asarray(u, dtype=float)\n    v_a = np.asarray(v, dtype=float)\n    return float(np.dot(u_a, v_a)), float(np.linalg.norm(u_a))\n"
+      fail_cases:
+        - "def vector_metrics(u, v):\n    return 0.0, 0.0\n"
+
+  - id: np-02
+    title: Rzut ortogonalny wektora w Rⁿ
+    difficulty: 2
+    mode: code_python
+    estimated_minutes: 6
+    concepts: [numpy, rzut-ortogonalny, wektoryzacja]
+    prompt_mdx: "Zaimplementuj funkcję `project_onto(u, v)` zwracającą tablicę NumPy równą rzutowi ortogonalnemu $\\mathrm{proj}_{\\vec{v}}(\\vec{u}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\vec{v} \\cdot \\vec{v}} \\vec{v}$."
+    hints:
+      - "Oblicz skalar `coef = np.dot(u_arr, v_arr) / np.dot(v_arr, v_arr)`."
+      - "Pomnóż skalar przez tablicę `v_arr`: `return coef * v_arr`."
+    solution_mdx: "Poprawna implementacja:\n\n```python\nimport numpy as np\n\ndef project_onto(u, v):\n    u_arr = np.asarray(u, dtype=float)\n    v_arr = np.asarray(v, dtype=float)\n    return (np.dot(u_arr, v_arr) / np.dot(v_arr, v_arr)) * v_arr\n```"
+    workspace:
+      template: "import numpy as np\n\ndef project_onto(u, v):\n    u_arr = np.asarray(u, dtype=float)\n    v_arr = np.asarray(v, dtype=float)\n    # Zwróć rzut ortogonalny u na v\n    return np.zeros_like(u_arr)\n\nprint(project_onto([3, 4], [1, 0]))\n"
+    expected:
+      data_science: true
+      python_assert: |
+        import numpy as _np
+        p1 = _np.asarray(project_onto([3, 4], [1, 0]), dtype=float)
+        assert _np.allclose(p1, [3.0, 0.0]), f"Unexpected projection: {p1}"
+        u2 = _np.array([2.0, 3.0, 1.0])
+        v2 = _np.array([1.0, 1.0, 0.0])
+        p2 = _np.asarray(project_onto(u2, v2), dtype=float)
+        assert _np.allclose(p2, [2.5, 2.5, 0.0]), f"Unexpected 3D projection: {p2}"
+        assert abs(float(_np.dot(u2 - p2, v2))) < 1e-6, "Residual must be orthogonal to v"
+    regression:
+      pass_cases:
+        - "import numpy as np\ndef project_onto(u, v):\n    ua = np.asarray(u, dtype=float)\n    va = np.asarray(v, dtype=float)\n    return (np.dot(ua, va) / np.dot(va, va)) * va\n"
+      fail_cases:
+        - "import numpy as np\ndef project_onto(u, v):\n    return np.zeros_like(np.asarray(u, dtype=float))\n"
+
+  - id: np-03
+    title: Wykres funkcji i jej pochodnej numerycznej (Matplotlib)
+    difficulty: 3
+    mode: code_python
+    estimated_minutes: 8
+    concepts: [matplotlib, gradient-numeryczny, numpy]
+    prompt_mdx: "Dla siatki $x \\in [0, 2\\pi]$ (np. 120 punktów) oblicz tablicę $y = \\sin(x) + 0.5\\cos(2x)$ oraz jej pochodną numeryczną `dy = np.gradient(y, x)`. Wygeneruj wykres obu funkcji w **Matplotlib** (`plt.show()`) i wypisz `OK_PLOT` na `stdout`."
+    hints:
+      - "Użyj `x = np.linspace(0, 2 * np.pi, 120)` oraz `dy = np.gradient(y, x)`."
+      - "Wywołaj `plt.plot(x, y)`, `plt.plot(x, dy)` oraz `plt.show()`, aby piaskownica przechwyciła wykres SVG/PNG."
+    solution_mdx: "Kod generujący wykres i weryfikujący pochodną numeryczną:\n\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 120)\ny = np.sin(x) + 0.5 * np.cos(2 * x)\ndy = np.gradient(y, x)\nplt.figure(figsize=(5.5, 3))\nplt.plot(x, y, label='f(x)')\nplt.plot(x, dy, '--', label=\"f'(x)\")\nplt.legend()\nplt.show()\nprint('OK_PLOT')\n```"
+    workspace:
+      template: "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 120)\ny = np.sin(x) + 0.5 * np.cos(2 * x)\n# Oblicz pochodną numeryczną dy = np.gradient(y, x), narysuj wykres i wypisz OK_PLOT\n"
+    expected:
+      data_science: true
+      require_plot: true
+      stdout_contains: ["OK_PLOT"]
+      python_assert: |
+        import numpy as _np
+        assert "dy" in globals(), "Zdefiniuj zmienną `dy = np.gradient(y, x)`."
+        exact_dy = _np.cos(x) - _np.sin(2 * x)
+        err = float(_np.max(_np.abs(dy[2:-2] - exact_dy[2:-2])))
+        assert err < 0.05, f"Zbyt duży błąd pochodnej numerycznej: {err}"
+    regression:
+      pass_cases:
+        - "import numpy as np\nimport matplotlib.pyplot as plt\nx = np.linspace(0, 2 * np.pi, 120)\ny = np.sin(x) + 0.5 * np.cos(2 * x)\ndy = np.gradient(y, x)\nplt.plot(x, y)\nplt.plot(x, dy)\nplt.show()\nprint('OK_PLOT')\n"
+      fail_cases:
+        - "import numpy as np\nx = np.linspace(0, 2 * np.pi, 120)\ny = np.sin(x) + 0.5 * np.cos(2 * x)\ndy = np.zeros_like(x)\nprint('OK_PLOT')\n"
+
+  - id: np-04
+    title: Ortogonalizacja Grama–Schmidta w R³
+    difficulty: 4
+    mode: code_python
+    estimated_minutes: 10
+    concepts: [gram-schmidt, baza-ortonormalna, algebra-liniowa]
+    prompt_mdx: "Zaimplementuj funkcję `gram_schmidt(vectors)` przyjmującą listę 3 liniowo niezależnych wektorów w $\\mathbb{R}^3$ i zwracającą macierz (listę lub 2D `ndarray` o kształcie `(3, 3)`) złożoną z wektorów **bazy ortonormalnej** $(e_1, e_2, e_3)$."
+    hints:
+      - "Dla każdego wektora $v_k$ odejmij jego rzuty na wszystkie poprzednio wyznaczone wektory bazowe $e_j$: $u_k = v_k - \\sum_{j < k} (v_k \\cdot e_j) e_j$."
+      - "Na końcu znormalizuj każdy wektor: $e_k = u_k / \\|u_k\\|_2$."
+    solution_mdx: "Klasyczny algorytm Grama–Schmidta w NumPy:\n\n```python\nimport numpy as np\n\ndef gram_schmidt(vectors):\n    basis = []\n    for v in vectors:\n        u = np.asarray(v, dtype=float).copy()\n        for e in basis:\n            u -= np.dot(u, e) * e\n        basis.append(u / np.linalg.norm(u))\n    return np.array(basis)\n```"
+    workspace:
+      template: "import numpy as np\n\ndef gram_schmidt(vectors):\n    # Zwróć tablicę (3, 3) wektorów bazy ortonormalnej\n    return np.eye(len(vectors))\n\nprint(gram_schmidt([[1, 1, 0], [1, 0, 1], [0, 1, 1]]))\n"
+    expected:
+      data_science: true
+      python_assert: |
+        import numpy as _np
+        raw = [[1.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 1.0]]
+        Q = _np.asarray(gram_schmidt(raw), dtype=float)
+        assert Q.shape == (3, 3), f"Expected shape (3, 3), got {Q.shape}"
+        # Q * Q^T must equal identity matrix I_3 (orthonormal rows)
+        assert _np.allclose(Q @ Q.T, _np.eye(3), atol=1e-6), "Wektory nie tworzą bazy ortonormalnej."
+        # First vector must align with [1, 1, 0] / sqrt(2)
+        assert _np.allclose(Q[0], _np.array([1.0, 1.0, 0.0]) / _np.sqrt(2.0), atol=1e-6)
+    regression:
+      pass_cases:
+        - "import numpy as np\ndef gram_schmidt(vectors):\n    basis = []\n    for v in vectors:\n        u = np.asarray(v, dtype=float).copy()\n        for e in basis:\n            u -= np.dot(u, e) * e\n        basis.append(u / np.linalg.norm(u))\n    return np.array(basis)\n"
+      fail_cases:
+        - "import numpy as np\ndef gram_schmidt(vectors):\n    return np.eye(len(vectors))\n"
