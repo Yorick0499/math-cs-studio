@@ -32,6 +32,7 @@ class WorkbenchExercise(BaseModel):
     prompt_mdx: str
     hints: list[str] = Field(default_factory=list)
     solution_mdx: str
+    workspace: dict[str, Any] | None = None
 
 
 def load_raw_topic_exercises(
@@ -67,6 +68,7 @@ def _to_workbench_exercise(meta: dict[str, Any], entry: dict[str, Any]) -> Workb
         prompt_mdx=str(entry["prompt_mdx"]),
         hints=list(entry.get("hints", [])),
         solution_mdx=str(entry["solution_mdx"]),
+        workspace=dict(entry["workspace"]) if isinstance(entry.get("workspace"), dict) else None,
     )
 
 

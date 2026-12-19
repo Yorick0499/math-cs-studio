@@ -1,5 +1,6 @@
 import type {
   CurriculumManifest,
+  GeometrySnapshot,
   MathActionResponse,
   MathActionType,
   MathScratchpadContent,
@@ -74,6 +75,27 @@ export async function verifyMathExercise(
   });
   if (!response.ok) {
     throw new Error(`Błąd weryfikacji SymPy (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as VerificationResult;
+}
+
+export async function verifyGeometryExercise(
+  topicId: string,
+  exerciseId: string,
+  snapshot: GeometrySnapshot,
+): Promise<VerificationResult> {
+  const response = await fetch("/api/verify/geometry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      topic_id: topicId,
+      exercise_id: exerciseId,
+      snapshot,
+      record_attempt: true,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Błąd weryfikacji geometrii (HTTP ${response.status}).`);
   }
   return (await response.json()) as VerificationResult;
 }

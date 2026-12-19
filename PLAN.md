@@ -24,11 +24,11 @@ Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `m
 - [x] **DoD:** Automated regression verifies pass/fail cases; MathLive lazy-loaded; `make verify` passes; PR merged.
 
 ## M3 — Geometry 2D & 3D + Sketchpad
-- [ ] Interactive `<MafsPlot>` components in MDX with theme-aware palettes.
-- [ ] Lazy-loaded JSXGraph 2D construction exercises + `geometry_verifier.py` (collinearity, parallelism, perpendicularity, area, volume, vectors).
-- [ ] Lazy-loaded React Three Fiber `<Scene3D>` strictly enforcing `frameloop="demand"`, `dpr={[1, 1.5]}`, and resource disposal on unmount.
-- [ ] Lightweight 2D sketch canvas integrated into Math Scratchpad.
-- [ ] **DoD:** Unit tests cover geometric invariants; GPU restraint verified; `make verify` passes; PR merged.
+- [x] Interactive `<MafsPlot>` components in MDX with theme-aware palettes.
+- [x] Lazy-loaded JSXGraph 2D construction exercises + `geometry_verifier.py` (collinearity, parallelism, perpendicularity, area, volume, vectors).
+- [x] Lazy-loaded React Three Fiber `<Scene3D>` strictly enforcing `frameloop="demand"`, `dpr={[1, 1.5]}`, and resource disposal on unmount.
+- [x] Lightweight 2D sketch canvas integrated into Math Scratchpad.
+- [x] **DoD:** Unit tests cover geometric invariants; GPU restraint verified; `make verify` passes; PR merged.
 
 ## M4 — Lean 4 Proof Engine & Sandbox
 - [ ] Lightweight `lean-workspace/` (core Lean 4 only; no auto-download of Mathlib).

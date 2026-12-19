@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   GitCompareArrows,
   LineChart,
+  PenTool,
   Plus,
   Save,
   Trash2,
@@ -22,6 +23,7 @@ import type {
   MathScratchpadContent,
   ScratchpadCell,
   ScratchpadScopeType,
+  SketchStroke,
 } from "../../types/curriculum";
 import type { PlotParams } from "../../utils/safeMathEval";
 import { KatexFormula } from "./KatexText";
@@ -32,6 +34,11 @@ const MathLiveInput = lazy(() =>
 const ScratchpadMafsPlotter = lazy(() =>
   import("./ScratchpadMafsPlotter").then((mod) => ({
     default: mod.ScratchpadMafsPlotter,
+  })),
+);
+const ScratchpadSketchCanvas = lazy(() =>
+  import("./ScratchpadSketchCanvas").then((mod) => ({
+    default: mod.ScratchpadSketchCanvas,
   })),
 );
 
@@ -72,11 +79,12 @@ export function MathScratchpadDrawer({
       : "global";
 
   const [scopeType, setScopeType] = useState<ScratchpadScopeType>(defaultScope);
-  const [activeTab, setActiveTab] = useState<"notebook" | "plotter">("notebook");
+  const [activeTab, setActiveTab] = useState<"notebook" | "plotter" | "sketch">("notebook");
   const [cells, setCells] = useState<ScratchpadCell[]>(DEFAULT_CELLS);
   const [variable, setVariable] = useState("x");
   const [plotExpr, setPlotExpr] = useState(DEFAULT_PLOT_EXPR);
   const [params, setParams] = useState<PlotParams>(DEFAULT_PARAMS);
+  const [sketchStrokes, setSketchStrokes] = useState<SketchStroke[]>([]);
   const [loading, setLoading] = useState(false);
   const [savingState, setSavingState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [busyCellId, setBusyCellId] = useState<string | null>(null);
@@ -114,11 +122,13 @@ export function MathScratchpadDrawer({
         );
         setPlotExpr(content.plotExpr ?? DEFAULT_PLOT_EXPR);
         setParams(content.params ?? DEFAULT_PARAMS);
+        setSketchStrokes(Array.isArray(content.sketch) ? content.sketch : []);
         loadedScopeKeyRef.current = scopeKey;
       })
       .catch(() => {
         if (!cancelled) {
           setCells(DEFAULT_CELLS);
+          setSketchStrokes([]);
           loadedScopeKeyRef.current = scopeKey;
         }
       })
@@ -135,6 +145,7 @@ export function MathScratchpadDrawer({
     nextCells: ScratchpadCell[],
     nextPlotExpr: string,
     nextParams: PlotParams,
+    nextSketch: SketchStroke[],
   ) => {
     if (loadedScopeKeyRef.current !== scopeKey) return;
     setSavingState("saving");
@@ -142,6 +153,7 @@ export function MathScratchpadDrawer({
       cells: nextCells,
       plotExpr: nextPlotExpr,
       params: nextParams,
+      sketch: nextSketch,
     };
     try {
       await saveScratchpad(scopeType, effectiveScopeId, payload);
@@ -155,11 +167,11 @@ export function MathScratchpadDrawer({
   useEffect(() => {
     if (!open || loading || loadedScopeKeyRef.current !== scopeKey) return;
     const timer = window.setTimeout(() => {
-      void persistNow(cells, plotExpr, params);
+      void persistNow(cells, plotExpr, params, sketchStrokes);
     }, 650);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cells, plotExpr, params, open, loading, scopeKey]);
+  }, [cells, plotExpr, params, sketchStrokes, open, loading, scopeKey]);
 
   if (!open) return null;
 
@@ -255,7 +267,7 @@ export function MathScratchpadDrawer({
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => void persistNow(cells, plotExpr, params)}
+              onClick={() => void persistNow(cells, plotExpr, params, sketchStrokes)}
               title="Zapisz teraz"
               className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             >
@@ -339,6 +351,18 @@ export function MathScratchpadDrawer({
               <LineChart className="h-3.5 w-3.5" />
               <span>Wykres Mafs</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("sketch")}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
+                activeTab === "sketch"
+                  ? "bg-white text-slate-950 shadow-xs dark:bg-slate-700 dark:text-white"
+                  : "text-slate-600 dark:text-slate-400"
+              }`}
+            >
+              <PenTool className="h-3.5 w-3.5" />
+              <span>Szkic 2D</span>
+            </button>
           </div>
         </div>
 
@@ -362,6 +386,19 @@ export function MathScratchpadDrawer({
                 params={params}
                 onExpressionChange={setPlotExpr}
                 onParamsChange={setParams}
+              />
+            </Suspense>
+          ) : activeTab === "sketch" ? (
+            <Suspense
+              fallback={
+                <div className="py-12 text-center text-xs text-slate-500">
+                  Ładowanie szkicownika 2D...
+                </div>
+              }
+            >
+              <ScratchpadSketchCanvas
+                strokes={sketchStrokes}
+                onStrokesChange={setSketchStrokes}
               />
             </Suspense>
           ) : (

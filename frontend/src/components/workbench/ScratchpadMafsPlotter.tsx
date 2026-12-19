@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Coordinates, Mafs, Plot } from "mafs";
+import { useIsDarkTheme } from "../../hooks/useIsDarkTheme";
 import { compilePlotFunction, type PlotParams } from "../../utils/safeMathEval";
 
 interface ScratchpadMafsPlotterProps {
@@ -22,6 +23,7 @@ export function ScratchpadMafsPlotter({
   onExpressionChange,
   onParamsChange,
 }: ScratchpadMafsPlotterProps) {
+  const isDark = useIsDarkTheme();
   const compiled = useMemo(() => compilePlotFunction(expression), [expression]);
 
   return (
@@ -68,7 +70,7 @@ export function ScratchpadMafsPlotter({
                 const yVal = compiled.fn?.(x, params) ?? Number.NaN;
                 return Number.isFinite(yVal) ? yVal : Number.NaN;
               }}
-              color="#6366f1"
+              color={isDark ? "#818cf8" : "#4f46e5"}
               weight={2.5}
             />
           )}

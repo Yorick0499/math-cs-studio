@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Milestone-M2%20Workbench%20%26%20SymPy-38BDF8?style=flat-square&logo=github" alt="Milestone M2" />
+  <img src="https://img.shields.io/badge/Milestone-M3%20Geometry%202D%2F3D%20%26%20Sketchpad-38BDF8?style=flat-square&logo=github" alt="Milestone M3" />
   <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=white" alt="Frontend Stack" />
   <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.12-009688?style=flat-square&logo=fastapi&logoColor=white" alt="Backend Stack" />
   <img src="https://img.shields.io/badge/Storage-Local%20SQLite-FBBF24?style=flat-square&logo=sqlite&logoColor=black" alt="Local SQLite" />
@@ -106,7 +106,7 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 | **M0** | Foundation, Living Control Plane, SQLite schema, validation scripts, `make verify`, showcase README | **Done** |
 | **M1** | Theory Reader (`pl-PL`), Light/Dark academic UI, MDX components, sidebar tree & Prerequisite DAG | **Done** |
 | **M2** | Split-Screen Workbench (Tiers 1–4), SymPy Engine, SQLite Mastery Breakdown & Math Scratchpad | **Done** |
-| **M3** | Interactive 2D/3D Geometry (`Mafs`, `JSXGraph`, `R3F` demand-mode), `geometry_verifier.py` & Sketchpad | Planned |
+| **M3** | Interactive 2D/3D Geometry (`Mafs`, `JSXGraph`, `R3F` demand-mode), `geometry_verifier.py` & Sketchpad | **Done** |
 | **M4** | Lean 4 Proof Engine (`lean_verifier.py`, graceful degradation), Monaco + Tactic Infoview & Sandbox | Planned |
 | **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | Planned |
 | **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | Planned |

@@ -1,0 +1,10 @@
+id: math/geometry/vectors-2d-3d
+title: Wektory, iloczyn skalarny i geometria w R² i R³ (Vectors & 3D Geometry)
+domain: math
+section: geometry
+order: 1
+summary: Geometria analityczna wektorów w przestrzeni euklidesowej R² i R³ — prostopadłość, równoległość, pole równoległoboku oraz objętość równoległościanu.
+prerequisites:
+  - math/algebra/functions-intro
+estimated_minutes: 45
+tags: [geometria, wektory, iloczyn-skalarny, iloczyn-wektorowy, 3d]
