@@ -17,11 +17,11 @@ Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `m
 - [x] **DoD:** Sample topic renders cleanly in Light/Dark mode; `make verify` passes; PR merged.
 
 ## M2 — Exercise Workbench (Tier 1–4), SymPy Engine & Math Scratchpad
-- [ ] Split-screen Workbench (prompt + progressive hints + solution | MathLive input + slide-over Scratchpad).
-- [ ] `sympy_verifier.py` (`symbolic_equiv`, `antiderivative`, `equation_set`, `matrix_equiv`, `numeric_tol`, `step_equiv`).
-- [ ] Difficulty (`1–4`), mode, and status filters + Random Practice Set generator + SQLite progress & Tier Mastery Breakdown (`T1–T4`).
-- [ ] Math Scratchpad persisted in SQLite: cell-based MathLive notebook, SymPy quick actions, „Sprawdź krok”, „Przenieś do odpowiedzi”, live Mafs plotter with sliders.
-- [ ] **DoD:** Automated regression verifies pass/fail cases; MathLive lazy-loaded; `make verify` passes; PR merged.
+- [x] Split-screen Workbench (prompt + progressive hints + solution | MathLive input + slide-over Scratchpad).
+- [x] `sympy_verifier.py` (`symbolic_equiv`, `antiderivative`, `equation_set`, `matrix_equiv`, `numeric_tol`, `step_equiv`).
+- [x] Difficulty (`1–4`), mode, and status filters + Random Practice Set generator + SQLite progress & Tier Mastery Breakdown (`T1–T4`).
+- [x] Math Scratchpad persisted in SQLite: cell-based MathLive notebook, SymPy quick actions, „Sprawdź krok”, „Przenieś do odpowiedzi”, live Mafs plotter with sliders.
+- [x] **DoD:** Automated regression verifies pass/fail cases; MathLive lazy-loaded; `make verify` passes; PR merged.
 
 ## M3 — Geometry 2D & 3D + Sketchpad
 - [ ] Interactive `<MafsPlot>` components in MDX with theme-aware palettes.
