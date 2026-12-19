@@ -1,0 +1,10 @@
+id: math/foundations/sets-relations-induction
+title: Teoria mnogości, relacje równoważności i indukcja matematyczna (Set Theory, Equivalence Relations & Induction)
+domain: math
+section: foundations
+order: 2
+summary: Algebra zbiorów, iloczyn kartezjański, relacje binarne, relacje równoważności i klasy abstrakcji, zbiór ilorazowy oraz zasada indukcji matematycznej (zwykłej i zupełnej) z formalnym dowodem w Core Lean 4.
+prerequisites:
+  - math/foundations/logic-lean4
+estimated_minutes: 55
+tags: [teoria-mnogosci, relacje-rownowaznosci, klasy-abstrakcji, indukcja-matematyczna, lean4]

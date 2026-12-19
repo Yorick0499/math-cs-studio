@@ -1,0 +1,95 @@
+<Motivation title="Od krzywych Béziera po kody korekcji błędów — dlaczego wielomiany są wszędzie?">
+**Wielomiany (Polynomials)** stanowią najbardziej uniwersalną klasę funkcji w analizie numerycznej, algebrze i informatyce. Grafika komputerowa opisuje gładkie kształty czcionek i karoserii krzywymi Béziera oraz B-sklejanymi (B-splines), analiza sygnałów filtruje częstotliwości za pomocą **funkcji wymiernych (Rational Functions)** (transmitancji Laplace'a), a kody Reeda–Solomona w kodach QR i komunikacji satelitarnej odzyskują uszkodzone dane przez interpolację wielomianową.
+
+Kluczowa zaleta wielomianów polega na tym, że do ich wyznaczenia wystarczą wyłącznie dodawanie i mnożenie — a dzięki **schematowi Hornera (Horner's Method)** obliczenie wartości wielomianu stopnia $n$ wymaga jedynie $n$ mnożeń zamiast $O(n^2)$.
+</Motivation>
+
+<Intuition title="Geometria pierwiastków, krotności i zachowania w nieskończoności">
+Zachowanie wykresu wielomianu $P(x) = a_n x^n + \dots + a_1 x + a_0$ ($a_n \neq 0$) w skali globalnej zależy wyłącznie od wyrazu wiodącego $a_n x^n$, natomiast lokalnie wokół pierwiastka $r$ o **krotności (Multiplicity)** $k$ wykres zachowuje się jak $c(x - r)^k$:
+
+- Dla krotności **nieparzystej** ($k = 1, 3, \dots$) wykres przecina oś $OX$ (zmienia znak).
+- Dla krotności **parzystej** ($k = 2, 4, \dots$) wykres jest styczny do osi $OX$ i odbija się od niej bez zmiany znaku.
+
+Z kolei funkcja wymierna $R(x) = \frac{P(x)}{Q(x)}$ wnosi nowe zjawisko geometryczne: miejsca zerowe mianownika $Q(x)$ (po skróceniu wspólnych czynników) generują **asymptoty pionowe (Vertical Asymptotes)**, gdzie wartości uciekają do $\pm\infty$, a stosunek stopni $\deg P$ i $\deg Q$ decyduje o istnieniu asymptoty poziomej lub ukośnej.
+
+<MafsPlot
+  title="Wielomian sześcienny P(x) = (x - a)·(x² - b) — zlewanie się pierwiastków"
+  fn="(x - a) * (x^2 - b)"
+  xDomain={[-4, 4]}
+  yDomain={[-6, 6]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "pierwiastek a", min: -2.5, max: 2.5, step: 0.25, initial: 1.0 },
+    { name: "b", label: "parametr b", min: -1.0, max: 4.0, step: 0.25, initial: 1.0 }
+  ]}
+  caption="Ustaw b = 1 oraz a = 1, aby zaobserwować pierwiastek podwójny x = 1 (wykres odbija się od osi OX). Dla b < 0 wielomian ma tylko jeden pierwiastek rzeczywisty x = a."
+/>
+</Intuition>
+
+<FormalDef title="Pierścień wielomianów, dzielenie z resztą, pierwiastek k-krotny i funkcja wymierna">
+**Wielomianem (Polynomial)** zmiennej $x$ o współczynnikach z ciała $\mathbb{R}$ (lub $\mathbb{C}$) nazywamy wyrażenie:
+
+$$P(x) = \sum_{k=0}^{n} a_k x^k = a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0,$$
+
+gdzie $a_k \in \mathbb{R}$. Jeżeli $a_n \neq 0$, to liczbę $n$ nazywamy **stopniem wielomianu (Degree)** i oznaczamy $\deg P = n$ (dla wielomianu zerowego przyjmujemy umownie $\deg 0 = -\infty$).
+
+**Dzielenie z resztą (Euclidean Division of Polynomials):** dla każdych $P, D \in \mathbb{R}[x]$ z $D \neq 0$ istnieje dokładnie jedna para wielomianów $(Q, R)$ taka, że:
+
+$$P(x) = D(x) Q(x) + R(x) \qquad \text{oraz} \qquad \deg R < \deg D.$$
+
+Liczbę $r$ nazywamy **pierwiastkiem $k$-krotnym (Root of Multiplicity $k$)** wielomianu $P$, jeżeli $(x - r)^k \mid P(x)$ oraz $(x - r)^{k+1} \nmid P(x)$.
+
+**Funkcją wymierną (Rational Function)** nazywamy iloraz dwóch wielomianów $R(x) = \frac{P(x)}{Q(x)}$ ($Q \not\equiv 0$) o naturalnej dziedzinie $D_R = \{x \in \mathbb{R} \colon Q(x) \neq 0\}$.
+</FormalDef>
+
+<Theorem title="Twierdzenie Bézouta, kryterium pierwiastków wymiernych i wzory Viète'a">
+1. **Twierdzenie o reszcie i twierdzenie Bézouta (Remainder & Factor Theorem):** reszta z dzielenia wielomianu $P \in \mathbb{R}[x]$ przez dwumian $(x - r)$ jest równa $P(r)$. W szczególności:
+   $$(x - r) \mid P(x) \iff P(r) = 0.$$
+2. **Twierdzenie o pierwiastkach wymiernych (Rational Root Theorem):** jeżeli $P(x) = a_n x^n + \dots + a_0 \in \mathbb{Z}[x]$ ($a_n, a_0 \neq 0$) ma pierwiastek wymierny $\frac{p}{q}$ w postaci nieskracalnej ($\gcd(p, q) = 1$, $q > 0$), to $p \mid a_0$ oraz $q \mid a_n$.
+3. **Wzory Viète'a (Vieta's Formulas) dla wielomianu stopnia 3:** jeśli $P(x) = a_3 x^3 + a_2 x^2 + a_1 x + a_0$ ma pierwiastki $x_1, x_2, x_3 \in \mathbb{C}$, to:
+   $$x_1 + x_2 + x_3 = -\frac{a_2}{a_3}, \qquad x_1x_2 + x_2x_3 + x_3x_1 = \frac{a_1}{a_3}, \qquad x_1 x_2 x_3 = -\frac{a_0}{a_3}.$$
+</Theorem>
+
+<Proof collapsible title="Dowód twierdzenia o reszcie i twierdzenia Bézouta">
+Z twierdzenia o dzieleniu wielomianów z resztą dla dzielnika $D(x) = x - r$ (stopnia $1$) istnieją jedyne wielomiany $Q(x)$ oraz $R(x)$ takie, że:
+
+$$P(x) = (x - r)Q(x) + R(x), \qquad \deg R < \deg(x - r) = 1.$$
+
+Warunek $\deg R < 1$ oznacza, że $R(x) \equiv c$ jest wielomianem stałym ($c \in \mathbb{R}$). Podstawiając $x = r$ do tożsamości wielomianowej, otrzymujemy:
+
+$$P(r) = (r - r)Q(r) + c = 0 \cdot Q(r) + c = c.$$
+
+Zatem reszta z dzielenia przez $(x - r)$ wynosi dokładnie $P(r)$. Stąd $(x - r) \mid P(x) \iff R(x) \equiv 0 \iff P(r) = 0$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki z dziedziną funkcji wymiernych i skracaniem czynników">
+1. **Skracanie nie rozszerza dziedziny:** funkcje $f(x) = \frac{x^2 - 9}{x - 3}$ oraz $g(x) = x + 3$ **nie są równe**! Dla $f$ mamy $D_f = \mathbb{R} \setminus \{3\}$ (wykres ma „dziurę” — osobliwość usuwalną w punkcie $(3, 6)$), podczas gdy $D_g = \mathbb{R}$. W równaniach wymiernych zawsze wyznaczaj dziedzinę przed jakimkolwiek skracaniem czy mnożeniem przez mianownik.
+2. **Brak pierwiastków rzeczywistych nie oznacza rozkładalności ani nierozkładalności:** wielomian $x^4 + 4$ nie ma pierwiastków rzeczywistych, a mimo to rozkłada się w $\mathbb{R}[x]$ (tożsamość Sophie Germain): $x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2)$.
+3. **Schemat Hornera wymaga wszystkich potęg:** jeśli w wielomianie $P(x) = x^4 - 3x + 1$ brakuje $x^3$ i $x^2$, w wierszu współczynników musisz wpisać zera: $[1, 0, 0, -3, 1]$. Pominięcie zer daje całkowicie błędny iloraz i resztę.
+</Pitfall>
+
+<WorkedExample title="Schemat Hornera, rozkład wielomianu i rozkład na ułamki proste">
+**Zadanie:** Rozłóż wielomian $P(x) = x^3 - 2x^2 - 5x + 6$ na czynniki liniowe, a następnie rozłóż funkcję wymierną $R(x) = \frac{7x - 1}{(x - 1)(x + 2)}$ na **ułamki proste (Partial Fractions)**.
+
+**Krok 1 (Kandydaci na pierwiastki wymierne):** Ponieważ $a_3 = 1$ i $a_0 = 6$, kandydatami są dzielniki szóstki: $\pm 1, \pm 2, \pm 3, \pm 6$. Sprawdzamy $P(1) = 1 - 2 - 5 + 6 = 0$, więc $(x - 1) \mid P(x)$.
+
+**Krok 2 (Schemat Hornera dla $r = 1$):** Współczynniki $[1, -2, -5, 6]$ przetwarzamy regułą $b_k = a_k + r \cdot b_{k-1}$:
+- $b_2 = 1$,
+- $b_1 = -2 + 1 \cdot 1 = -1$,
+- $b_0 = -5 + 1 \cdot (-1) = -6$,
+- reszta: $6 + 1 \cdot (-6) = 0$.
+
+Otrzymujemy $P(x) = (x - 1)(x^2 - x - 6)$. Dla trójmianu kwadratowego $\Delta = 1 + 24 = 25$, pierwiastki to $-2$ i $3$, skąd:
+
+$$P(x) = (x - 1)(x + 2)(x - 3).$$
+
+**Krok 3 (Ułamki proste metodą przykrywania Heaviside'a):** Zapisujemy:
+
+$$\frac{7x - 1}{(x - 1)(x + 2)} = \frac{A}{x - 1} + \frac{B}{x + 2} \implies 7x - 1 = A(x + 2) + B(x - 1).$$
+
+Podstawiając kolejno pierwiastki mianownika:
+- dla $x = 1$: $7(1) - 1 = 3A \implies 6 = 3A \implies A = 2$,
+- dla $x = -2$: $7(-2) - 1 = -3B \implies -15 = -3B \implies B = 5$.
+
+Ostatecznie $R(x) = \frac{2}{x - 1} + \frac{5}{x + 2}$.
+</WorkedExample>

@@ -1,0 +1,10 @@
+id: math/algebra/exp-log-trig
+title: Funkcje wykładnicze, logarytmiczne i trygonometryczne (Exponential, Logarithmic & Trigonometric Functions)
+domain: math
+section: algebra
+order: 4
+summary: Funkcja wykładnicza i logarytmiczna jako odwrotności, prawa działań i zmiana podstawy logarytmu, miara łukowa, funkcje trygonometryczne na okręgu jednostkowym, tożsamości oraz równania trygonometryczne.
+prerequisites:
+  - math/algebra/linear-nonlinear-functions
+estimated_minutes: 60
+tags: [algebra, funkcja-wykladnicza, logarytm, trygonometria, tozsamosci, okresowosc]

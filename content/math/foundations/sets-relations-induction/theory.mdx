@@ -1,0 +1,91 @@
+<Motivation title="Język całej matematyki i informatyki — od Cantora do struktur danych">
+Pod koniec XIX wieku Georg Cantor sformułował **teorię mnogości (Set Theory)**, dostarczając wspólnego fundamentu dla analizy, algebry, topologii i informatyki teoretycznej. Każda relacyjna baza danych SQL operuje na iloczynach kartezjańskich i relacjach binarnych, arytmetyka modularna w kryptografii to w istocie **zbiór ilorazowy (Quotient Set)** $\mathbb{Z}/n\mathbb{Z}$, a dowód poprawności pętli i algorytmów rekurencyjnych jest zawsze formą **indukcji matematycznej (Mathematical Induction)**.
+
+Zamiast traktować zbiory, relacje i dowody indukcyjne jako oderwane techniki, zobaczymy, jak tworzą jeden spójny aparat pozwalający klasyfikować obiekty i dowodzić własności dla nieskończenie wielu przypadków w skończonej liczbie kroków.
+</Motivation>
+
+<Intuition title="Klasy abstrakcji jako podział przestrzeni oraz efekt domina w indukcji">
+Dwie kluczowe intuicje porządkują ten dział:
+
+- **Relacja równoważności jako utożsamianie:** gdy w zbiorze liczb całkowitych $\mathbb{Z}$ uznamy dwie liczby za „takie same”, jeśli dają tę samą resztę z dzielenia przez $3$, cały zbiór $\mathbb{Z}$ rozpada się bez luk i bez nakładania na trzy rozłączne pudełka (**klasy abstrakcji — Equivalence Classes**): $[0], [1], [2]$. Każda relacja równoważności jednoznacznie definiuje taki **podział zbioru (Partition)** i odwrotnie.
+- **Indukcja jako nieskończony rząd kostek domina:** aby przewrócić wszystkie kostki ponumerowane $n = 0, 1, 2, \dots$, wystarczą dwa warunki: przewrócenie pierwszej kostki (**baza indukcji — Base Case**) oraz gwarancja, że upadek kostki $n$ zawsze przewraca kostkę $n+1$ (**krok indukcyjny — Inductive Step**).
+
+W poniższym wykresie porównujemy ciąg sum liczb trójkątnych $T(n) = \sum_{k=1}^{n} k = \frac{1}{2}n(n+1)$ (krzywa ciągła dla $x \ge 0$) ze skalowaną funkcją kwadratową. Indukcja pozwala udowodnić zamknięty wzór algebraiczny bez sumowania nieskończenie wielu przypadków.
+
+<MafsPlot
+  title="Wzrost sumy liczb naturalnych T(x) = 0.5·x·(x + 1) przy skalowaniu parametrem a"
+  fn="a * 0.5 * x * (x + 1)"
+  xDomain={[0, 8]}
+  yDomain={[0, 40]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "skala a", min: 0.5, max: 2.0, step: 0.25, initial: 1.0 }
+  ]}
+  caption="Dla a = 1 wartości w punktach całkowitych x = 1, 2, 3, 4, 5 wynoszą kolejno 1, 3, 6, 10, 15 (liczby trójkątne). Dla a = 2 otrzymujemy dokładnie n(n + 1), zawsze parzyste."
+/>
+</Intuition>
+
+<FormalDef title="Operacje na zbiorach, zbiór potęgowy, relacja równoważności i zasada indukcji">
+Dla dowolnych zbiorów $A, B$ definiujemy:
+- **Zbiór potęgowy (Power Set):** $\mathcal{P}(A) = \{X \colon X \subseteq A\}$. Jeżeli $|A| = n < \infty$, to $|\mathcal{P}(A)| = 2^n$.
+- **Iloczyn kartezjański (Cartesian Product):** $A \times B = \{(a, b) \colon a \in A \wedge b \in B\}$, gdzie $|A \times B| = |A| \cdot |B|$.
+- **Relacja binarna (Binary Relation)** w zbiorze $A$ to dowolny podzbiór $R \subseteq A \times A$. Zamiast $(x, y) \in R$ piszemy często $x R y$.
+
+Relację $R \subseteq A \times A$ nazywamy **relacją równoważności (Equivalence Relation)**, jeżeli dla wszystkich $x, y, z \in A$ spełnia trzy aksjomaty:
+1. **Zwrotność (Reflexivity):** $x R x$,
+2. **Symetryczność (Symmetry):** $x R y \implies y R x$,
+3. **Przechodniość (Transitivity):** $(x R y \wedge y R z) \implies x R z$.
+
+Dla $a \in A$ **klasą abstrakcji (Equivalence Class)** elementu $a$ nazywamy zbiór $[a]_R = \{x \in A \colon a R x\}$, a rodzinę wszystkich klas abstrakcji nazywamy **zbiorem ilorazowym (Quotient Set)** $A/R = \{[a]_R \colon a \in A\}$.
+
+**Zasada indukcji matematycznej (Principle of Mathematical Induction):** niech $P(n)$ będzie predykatem dla $n \in \mathbb{N}$. Jeżeli:
+1. $P(n_0)$ jest prawdziwe (**baza**), oraz
+2. $\forall n \ge n_0,\; \bigl(P(n) \implies P(n + 1)\bigr)$ (**krok indukcyjny**),
+
+to $\forall n \ge n_0,\; P(n)$. W wariancie **indukcji zupełnej (Strong Induction)** założenie w kroku wzmacniamy do $(\forall k \in \{n_0, \dots, n\},\; P(k)) \implies P(n + 1)$.
+</FormalDef>
+
+<Theorem title="Zasadnicze twierdzenie o relacjach równoważności i podziałach (Fundamental Theorem of Equivalence Relations)">
+Niech $R$ będzie relacją równoważności na niepustym zbiorze $A$. Wówczas zbiór ilorazowy $A/R$ jest **podziałem (Partition)** zbioru $A$, tzn.:
+1. Każda klasa abstrakcji jest niepusta: $\forall a \in A,\; [a]_R \neq \emptyset$.
+2. Dwie klasy są albo równe, albo rozłączne: $\forall a, b \in A,\; ([a]_R = [b]_R) \vee ([a]_R \cap [b]_R = \emptyset)$.
+3. Suma wszystkich klas daje cały zbiór: $\bigcup_{a \in A} [a]_R = A$.
+
+Ponadto każdy podział $\Pi$ zbioru $A$ indukuje dokładnie jedną relację równoważności $R_\Pi$ określoną warunkiem: $x R_\Pi y \iff \exists B \in \Pi,\; (x \in B \wedge y \in B)$.
+</Theorem>
+
+<Proof collapsible title="Dowód rozłączności klas abstrakcji oraz wzoru Gaussa przez indukcję">
+**Część 1 (Klasy abstrakcji):** Ponieważ $R$ jest zwrotna, $a \in [a]_R$, więc każda klasa jest niepusta, a ich suma pokrywa $A$. Załóżmy, że $[a]_R \cap [b]_R \neq \emptyset$ i wybierzmy $c \in [a]_R \cap [b]_R$. Wtedy $a R c$ oraz $b R c$. Z symetrii mamy $c R b$, a z przechodniości $a R b$. Teraz dla dowolnego $x \in [b]_R$ zachodzi $b R x$, więc z przechodniości $a R x$, czyli $x \in [a]_R$. Analogicznie $[a]_R \subseteq [b]_R$, skąd $[a]_R = [b]_R$.
+
+**Część 2 (Indukcyjny dowód wzoru $\sum_{k=0}^{n} k = \frac{n(n+1)}{2}$):**
+- *Baza ($n = 0$):* lewa strona wynosi $0$, prawa $\frac{0 \cdot 1}{2} = 0$.
+- *Krok indukcyjny:* załóżmy, że teza zachodzi dla pewnego $n \ge 0$. Dla $n + 1$ otrzymujemy:
+  $$\sum_{k=0}^{n+1} k = \left(\sum_{k=0}^{n} k\right) + (n + 1) = \frac{n(n+1)}{2} + (n + 1) = \frac{(n+1)(n+2)}{2},$$
+  co kończy dowód indukcyjny. $\blacksquare$
+</Proof>
+
+<Pitfall title="Trzy klasyczne pułapki: paradoks Russella, „dowód” zwrotności i paradoks koni">
+1. **Naiwna teoria mnogości i paradoks Russella:** nie każda formuła definiuje zbiór. Gdyby istniał zbiór $S = \{X \colon X \notin X\}$, to $S \in S \iff S \notin S$ dałoby sprzeczność. Dlatego w aksjomatyce ZFC stosujemy **aksjomat wyróżniania (Axiom of Specification)**: wybieramy elementy wyłącznie z już istniejącego zbioru $A$.
+2. **Fałszywy dowód, że symetria i przechodniość implikują zwrotność:** rozumowanie „$x R y \implies y R x$, więc z przechodniości $x R x$” jest **błędne**, ponieważ zakłada istnienie jakiegokolwiek $y$ w relacji z $x$. Kontrprzykład: relacja pusta $R = \emptyset$ na niepustym zbiorze $A = \{1\}$ jest symetryczna i przechodnia, ale nie jest zwrotna.
+3. **Paradoks jednakowych koni w indukcji:** próba udowodnienia, że „w każdym stadzie $n$ koni wszystkie mają ten sam kolor”, zawodzi w przejściu z $n = 1$ do $n = 2$, ponieważ podzbiory $\{k_1\}$ oraz $\{k_2\}$ mają pustą część wspólną. W kroku indukcyjnym trzeba sprawdzić, czy argument działa już dla najmniejszego przejścia $n_0 \to n_0 + 1$.
+</Pitfall>
+
+<WorkedExample title="Relacja przystawania modulo 3 i dowód indukcyjny podzielności">
+**Zadanie A:** W zbiorze $A = \{1, 2, 3, 4, 5, 6, 7\}$ rozważ relację $x R y \iff 3 \mid (x - y)$. Wyznacz zbiór ilorazowy $A/R$ oraz liczbę par $|R|$.
+
+**Rozwiązanie A:**
+1. *Sprawdzenie aksjomatów:* $3 \mid (x - x) = 0$ (zwrotność); jeśli $3 \mid (x - y)$, to $3 \mid -(x - y) = y - x$ (symetria); jeśli $3 \mid (x - y)$ i $3 \mid (y - z)$, to $3 \mid ((x - y) + (y - z)) = x - z$ (przechodniość).
+2. *Wyznaczenie klas abstrakcji:* dzielimy elementy ze względu na resztę z dzielenia przez $3$:
+   $$[1]_R = \{1, 4, 7\}, \qquad [2]_R = \{2, 5\}, \qquad [3]_R = \{3, 6\}.$$
+   Zatem $A/R = \{\{1, 4, 7\}, \{2, 5\}, \{3, 6\}\}$.
+3. *Liczba par w relacji:* każda klasa mocy $c$ daje dokładnie $c^2$ par uporządkowanych w $R$, więc:
+   $$|R| = 3^2 + 2^2 + 2^2 = 9 + 4 + 4 = 17.$$
+
+**Zadanie B:** Udowodnij przez indukcję, że dla każdego $n \in \mathbb{N}$ zachodzi $3 \mid (4^n - 1)$.
+
+**Rozwiązanie B:**
+- *Baza ($n = 0$):* $4^0 - 1 = 0 = 3 \cdot 0$, podzielne przez $3$.
+- *Krok indukcyjny:* załóżmy, że $4^n - 1 = 3k$ dla pewnego $k \in \mathbb{Z}$. Wtedy:
+  $$4^{n+1} - 1 = 4 \cdot 4^n - 1 = 4(4^n - 1) + 3 = 4(3k) + 3 = 3(4k + 1),$$
+  co jest wielokrotnością $3$. Na mocy zasady indukcji teza zachodzi dla każdego $n \in \mathbb{N}$.
+</WorkedExample>

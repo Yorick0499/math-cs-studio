@@ -1,0 +1,121 @@
+exercises:
+  - id: poly-01
+    title: Reszta z dzielenia wielomianu (twierdzenie Bézouta)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [twierdzenie-bezouta, dzielenie-z-reszta]
+    prompt_mdx: "Oblicz resztę z dzielenia wielomianu $P(x) = 2x^3 - 5x^2 + 3x - 7$ przez dwumian $(x - 2)$."
+    hints:
+      - "Z twierdzenia o reszcie (Bézouta) reszta z dzielenia $P(x)$ przez $(x - r)$ jest równa $P(r)$."
+      - "Podstaw $x = 2$ do wzoru na $P(x)$: $P(2) = 2 \\cdot 8 - 5 \\cdot 4 + 3 \\cdot 2 - 7$."
+    solution_mdx: "Na mocy twierdzenia o reszcie szukana reszta wynosi:\n\n$$R = P(2) = 2(2)^3 - 5(2)^2 + 3(2) - 7 = 16 - 20 + 6 - 7 = -5.$$"
+    expected:
+      expression: "-5"
+    regression:
+      pass_cases: ["-5", "16 - 20 + 6 - 7"]
+      fail_cases: ["5", "-7", "1"]
+
+  - id: poly-02
+    title: Iloraz z dzielenia schematem Hornera
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [schemat-hornera, dzielenie-wielomianow]
+    prompt_mdx: "Wyznacz wielomian ilorazu $Q(x)$ z dzielenia $P(x) = x^3 - 4x^2 + 5x - 2$ przez $(x - 1)$."
+    hints:
+      - "Sprawdź, że $P(1) = 1 - 4 + 5 - 2 = 0$, więc dzielenie jest bezresztowe."
+      - "Zastosuj schemat Hornera dla $r = 1$ i współczynników $[1, -4, 5, -2]$."
+    solution_mdx: "W schemacie Hornera dla $r = 1$:\n- $b_2 = 1$,\n- $b_1 = -4 + 1 \\cdot 1 = -3$,\n- $b_0 = 5 + 1 \\cdot (-3) = 2$,\n- reszta: $-2 + 1 \\cdot 2 = 0$.\n\nStąd $Q(x) = x^2 - 3x + 2$."
+    expected:
+      expression: "x**2 - 3*x + 2"
+    regression:
+      pass_cases: ["x^2 - 3*x + 2", "(x - 1)*(x - 2)"]
+      fail_cases: ["x^2 + 3*x + 2", "x^2 - 3*x - 2", "x^2 - 4*x + 5"]
+
+  - id: poly-03
+    title: Wszystkie pierwiastki rzeczywiste wielomianu sześciennego
+    difficulty: 2
+    mode: equation_set
+    estimated_minutes: 5
+    concepts: [pierwiastki-wymierne, rozklad-na-czynniki, horner]
+    prompt_mdx: "Wyznacz wszystkie pierwiastki rzeczywiste wielomianu $P(x) = x^3 - 2x^2 - 5x + 6$. Podaj rozwiązania oddzielone przecinkiem."
+    hints:
+      - "Szukaj pierwiastków całkowitych wśród dzielników wyrazu wolnego $6$: $\\pm 1, \\pm 2, \\pm 3, \\pm 6$."
+      - "Ponieważ $P(1) = 0$, podziel $P(x)$ przez $(x - 1)$, otrzymując trójmian $x^2 - x - 6$."
+    solution_mdx: "Sprawdzamy $P(1) = 1 - 2 - 5 + 6 = 0$. Po podzieleniu przez $(x - 1)$ dostajemy $x^2 - x - 6 = (x + 2)(x - 3)$, więc:\n\n$$P(x) = (x - 1)(x + 2)(x - 3).$$\n\nPierwiastkami są $x \\in \\{-2, 1, 3\\}$."
+    expected:
+      solutions: ["-2", "1", "3"]
+    regression:
+      pass_cases: ["-2, 1, 3", "3, -2, 1"]
+      fail_cases: ["1, 3", "-1, 2, -3", "-2, 3"]
+
+  - id: poly-04
+    title: Współczynnik w rozkładzie na ułamki proste
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [funkcje-wymierne, ulamki-proste, metoda-heavisidea]
+    prompt_mdx: "Dla funkcji wymiernej $R(x) = \\frac{5x + 1}{(x - 1)(x + 2)}$ istnieje jednoznaczny rozkład na ułamki proste postaci $\\frac{A}{x - 1} + \\frac{B}{x + 2}$. Wyznacz wartość stałej $A$."
+    hints:
+      - "Pomnóż obie strony tożsamości przez $(x - 1)(x + 2)$, otrzymując $5x + 1 = A(x + 2) + B(x - 1)$."
+      - "Podstaw $x = 1$, aby wyeliminować składnik z $B$."
+    solution_mdx: "Z tożsamości $5x + 1 = A(x + 2) + B(x - 1)$ po podstawieniu $x = 1$ otrzymujemy:\n\n$$5(1) + 1 = A(1 + 2) + 0 \\implies 6 = 3A \\implies A = 2.$$\n\n(Analogicznie dla $x = -2$ mamy $B = 3$.)"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "6/3"]
+      fail_cases: ["3", "1", "-2"]
+
+  - id: poly-05
+    title: Suma kwadratów pierwiastków ze wzorów Viète'a
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [wzory-viete, wielomiany-symetryczne]
+    prompt_mdx: "Niech $x_1, x_2, x_3$ będą pierwiastkami wielomianu $P(x) = x^3 - 6x^2 + 11x - 6$. Wykorzystując wzory Viète'a, oblicz wartość wyrażenia $x_1^2 + x_2^2 + x_3^2$."
+    hints:
+      - "Skorzystaj z tożsamości algebraicznej: $x_1^2 + x_2^2 + x_3^2 = (x_1 + x_2 + x_3)^2 - 2(x_1 x_2 + x_2 x_3 + x_3 x_1)$."
+      - "Ze wzorów Viète'a odczytaj $x_1 + x_2 + x_3 = 6$ oraz $x_1 x_2 + x_2 x_3 + x_3 x_1 = 11$."
+    solution_mdx: "Ze wzorów Viète'a dla $P(x) = x^3 - 6x^2 + 11x - 6$ mamy $s_1 = x_1 + x_2 + x_3 = 6$ oraz $s_2 = x_1 x_2 + x_2 x_3 + x_3 x_1 = 11$. Zatem:\n\n$$x_1^2 + x_2^2 + x_3^2 = s_1^2 - 2s_2 = 6^2 - 2 \\cdot 11 = 36 - 22 = 14.$$"
+    expected:
+      expression: "14"
+    regression:
+      pass_cases: ["14", "36 - 22"]
+      fail_cases: ["25", "36", "22"]
+
+  - id: poly-06
+    title: Równanie wymierne z analizą dziedziny
+    difficulty: 3
+    mode: equation_set
+    estimated_minutes: 7
+    concepts: [funkcje-wymierne, dziedzina, rownania-wymierne]
+    prompt_mdx: "Rozwiąż równanie wymierne w zbiorze liczb rzeczywistych: $\\frac{x^2 - 9}{x - 3} + \\frac{2}{x + 1} = 5$. Podaj wszystkie rozwiązania oddzielone przecinkiem."
+    hints:
+      - "Wyznacz dziedzinę przed skracaniem: $x \\neq 3$ oraz $x \\neq -1$."
+      - "W dziedzinie ułamek $\\frac{x^2 - 9}{x - 3}$ upraszcza się do $x + 3$, co prowadzi do równania $x - 2 + \\frac{2}{x + 1} = 0$."
+      - "Pomnóż przez $(x + 1)$ i sprawdź, czy otrzymane pierwiastki należą do dziedziny."
+    solution_mdx: "Dziedzina: $D = \\mathbb{R} \\setminus \\{-1, 3\\}$. Dla $x \\in D$ skracamy pierwszy ułamek:\n\n$$(x + 3) + \\frac{2}{x + 1} = 5 \\iff (x - 2) + \\frac{2}{x + 1} = 0.$$\n\nPo pomnożeniu przez $(x + 1)$:\n\n$$(x - 2)(x + 1) + 2 = 0 \\iff x^2 - x - 2 + 2 = 0 \\iff x(x - 1) = 0.$$\n\nOba rozwiązania $x = 0$ oraz $x = 1$ należą do dziedziny $D$."
+    expected:
+      solutions: ["0", "1"]
+    regression:
+      pass_cases: ["0, 1", "1, 0"]
+      fail_cases: ["0, 1, 3", "1", "-1, 0"]
+
+  - id: poly-07
+    title: Reszta z dzielenia przez trójmian kwadratowy
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [dzielenie-z-reszta, twierdzenie-bezouta, uklad-rownan]
+    prompt_mdx: "Wielomian $P(x)$ daje resztę $5$ przy dzieleniu przez $(x - 1)$ oraz resztę $-4$ przy dzieleniu przez $(x + 2)$. Wyznacz wielomian reszty $R(x)$ z dzielenia $P(x)$ przez trójmian $(x - 1)(x + 2)$."
+    hints:
+      - "Dzielnik $(x - 1)(x + 2)$ ma stopień $2$, więc reszta $R(x)$ ma stopień co najwyżej $1$: $R(x) = ax + b$."
+      - "Z zapisu $P(x) = (x - 1)(x + 2)Q(x) + ax + b$ oraz twierdzenia Bézouta wynikają dwa równania: $R(1) = P(1) = 5$ oraz $R(-2) = P(-2) = -4$."
+      - "Rozwiąż układ $\\begin{cases} a + b = 5 \\\\ -2a + b = -4 \\end{cases}$."
+    solution_mdx: "Z dzielenia z resztą $P(x) = (x - 1)(x + 2)Q(x) + ax + b$. Podstawiając $x = 1$ oraz $x = -2$:\n\n$$\\begin{cases} a + b = 5 \\\\ -2a + b = -4 \\end{cases}$$\n\nOdejmując równania stronami: $3a = 9 \\implies a = 3$, skąd $b = 5 - 3 = 2$. Zatem $R(x) = 3x + 2$."
+    expected:
+      expression: "3*x + 2"
+    regression:
+      pass_cases: ["3x + 2", "2 + 3*x"]
+      fail_cases: ["3x - 2", "2x + 3", "3x"]

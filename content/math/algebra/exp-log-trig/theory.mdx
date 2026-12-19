@@ -1,0 +1,88 @@
+<Motivation title="Wzrost wykładniczy, skala decybelowa i drgania harmoniczne">
+Funkcje **elementarne przestępne (Elementary Transcendental Functions)** — wykładnicze, logarytmiczne i trygonometryczne — opisują trzy fundamentalne zjawiska przyrody i techniki:
+
+- **Funkcja wykładnicza ($a^x$, $e^x$):** modeluje procesy, w których szybkość zmiany jest proporcjonalna do aktualnego stanu — rozpad promieniotwórczy, procent składany, rozprzestrzenianie się epidemii i złożoność algorytmów wykładniczych.
+- **Logarytm ($\log_a x$, $\ln x$):** zamienia mnożenie na dodawanie; pojawia się w złożoności wyszukiwania binarnego $O(\log n)$, entropii Shannona w teorii informacji oraz ludzkiej percepcji dźwięku (decybele) i trzęsień ziemi (skala Richtera).
+- **Funkcje trygonometryczne ($\sin x$, $\cos x$, $\tan x$):** stanowią język zjawisk okresowych — fal elektromagnetycznych, obwodów prądu zmiennego, obrotów w grafice 3D i analizy Fouriera.
+</Motivation>
+
+<Intuition title="Odwrotność wykładniczo-logarytmiczna i geometria drgań harmonicznych">
+Funkcja wykładnicza $f(x) = a^x$ ($a > 0, a \neq 1$) jest bijekcją z $\mathbb{R}$ na $(0, +\infty)$, a jej funkcją odwrotną jest $f^{-1}(x) = \log_a x$ (odbicie wykresu względem prostej $y = x$). Podczas gdy $2^x$ rośnie szybciej niż jakikolwiek wielomian, $\log_2 x$ rośnie niezwykle wolno — dla $x = 10^9$ mamy $\log_2(10^9) \approx 30$.
+
+Funkcje $\sin x$ i $\cos x$ definiujemy geometrycznie jako współrzędne $( \cos\theta, \sin\theta )$ punktu na **okręgu jednostkowym (Unit Circle)** obróconego o kąt $\theta$ w **miarze łukowej (Radians)**. Ogólna fala harmoniczna $y(x) = A\sin(\omega x + \varphi)$ jest sterowana przez trzy parametry: **amplitudę (Amplitude)** $A$, **częstość kołową (Angular Frequency)** $\omega$ (okres $T = \frac{2\pi}{|\omega|}$) oraz **przesunięcie fazowe (Phase Shift)** $\varphi$.
+
+<MafsPlot
+  title="Fala harmoniczna y(x) = A·sin(ω·x + φ)"
+  fn="A * sin(w * x + phi)"
+  xDomain={[-6.5, 6.5]}
+  yDomain={[-4, 4]}
+  interactivePoint={true}
+  sliders={[
+    { name: "A", label: "amplituda A", min: 0.5, max: 3.0, step: 0.25, initial: 1.5 },
+    { name: "w", label: "częstość ω", min: 0.5, max: 3.0, step: 0.25, initial: 1.0 },
+    { name: "phi", label: "faza φ", min: -3.14, max: 3.14, step: 0.314, initial: 0.0 }
+  ]}
+  caption="Zwiększanie ω zagęszcza drgania (skraca okres T = 2π/ω). Przesunięcie φ = π/2 ≈ 1.57 zamienia sinus w cosinus: sin(x + π/2) = cos(x)."
+/>
+</Intuition>
+
+<FormalDef title="Funkcja wykładnicza, logarytm oraz funkcje trygonometryczne">
+1. **Funkcja wykładnicza (Exponential Function):** dla podstawy $a \in (0, 1) \cup (1, +\infty)$ określamy $f \colon \mathbb{R} \to (0, +\infty)$, $f(x) = a^x$. Spełnia równanie funkcyjne $a^{x+y} = a^x \cdot a^y$ oraz $a^0 = 1$.
+2. **Funkcja logarytmiczna (Logarithmic Function):** dla $a \in (0, 1) \cup (1, +\infty)$ i $x > 0$:
+   $$y = \log_a x \iff a^y = x.$$
+   Szczególne oznaczenia: $\ln x = \log_e x$ (**logarytm naturalny — Natural Logarithm**), $\lg x = \log_{10} x$.
+3. **Funkcje trygonometryczne (Trigonometric Functions):** dla $\theta \in \mathbb{R}$ niech $P(\theta) = (x, y)$ będzie punktem na okręgu $x^2 + y^2 = 1$ wyznaczonym przez łuk skierowany długości $\theta$ od punktu $(1, 0)$. Wówczas:
+   $$\cos \theta = x, \qquad \sin \theta = y, \qquad \tan \theta = \frac{\sin\theta}{\cos\theta} \quad \left(\theta \neq \frac{\pi}{2} + k\pi,\; k \in \mathbb{Z}\right).$$
+</FormalDef>
+
+<Theorem title="Podstawowe prawa logarytmów oraz tożsamości trygonometryczne">
+Dla $a, b \in (0, 1) \cup (1, +\infty)$, $x, y > 0$ oraz $r \in \mathbb{R}$ zachodzą prawa:
+$$\log_a(xy) = \log_a x + \log_a y, \qquad \log_a\!\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a(x^r) = r\log_a x,$$
+oraz **wzór na zmianę podstawy logarytmu (Change of Base Formula)**:
+$$\log_a x = \frac{\log_b x}{\log_b a}.$$
+
+Dla dowolnych $\alpha, \beta \in \mathbb{R}$ zachodzą tożsamości trygonometryczne:
+- **Jedynka trygonometryczna (Pythagorean Identity):** $\sin^2 \alpha + \cos^2 \alpha = 1$.
+- **Wzory na sumę kątów (Angle Addition Formulas):**
+  $$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta, \qquad \cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta.$$
+- **Wzory na kąt podwojony (Double-Angle Formulas):**
+  $$\sin(2\alpha) = 2\sin\alpha\cos\alpha, \qquad \cos(2\alpha) = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha.$$
+</Theorem>
+
+<Proof collapsible title="Dowód wzoru na zmianę podstawy logarytmu oraz wzoru na cos(2α)">
+**Część 1 (Zmiana podstawy logarytmu):** Niech $y = \log_a x$. Z definicji logarytmu zachodzi $a^y = x$. Ponieważ funkcja $\log_b$ jest dobrze określona na $(0, +\infty)$, logarytmujemy obie strony przy podstawie $b$:
+
+$$\log_b(a^y) = \log_b x \implies y \log_b a = \log_b x.$$
+
+Ponieważ $a \neq 1$, mamy $\log_b a \neq 0$, możemy więc podzielić obie strony przez $\log_b a$:
+
+$$\log_a x = y = \frac{\log_b x}{\log_b a}.$$
+
+**Część 2 (Kąt podwojony):** Podstawiając $\beta = \alpha$ do wzoru $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$, otrzymujemy $\cos(2\alpha) = \cos^2\alpha - \sin^2\alpha$. Korzystając z jedynki trygonometrycznej $\sin^2\alpha = 1 - \cos^2\alpha$, dostajemy $\cos(2\alpha) = 2\cos^2\alpha - 1$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki z dziedziną logarytmów, monotonicznością i utratą rozwiązań trygonometrycznych">
+1. **Rozszerzenie dziedziny przy łączeniu logarytmów:** równanie $\log_2(x) + \log_2(x - 2) = 3$ ma dziedzinę $x > 2$, natomiast po przekształceniu do $\log_2(x(x - 2)) = 3$ pojawia się fałszywe rozwiązanie $x = -2$ (dla którego $x(x-2) = 8 > 0$, ale osobne logarytmy nie istnieją!). Zawsze sprawdzaj dziedzinę **równania wyjściowego**.
+2. **Podstawa z przedziału $(0, 1)$ odwraca nierówności:** funkcja $f(x) = \log_{1/2} x$ jest **malejąca**, więc $\log_{1/2} x > 2 \iff 0 < x < \left(\frac{1}{2}\right)^2 = \frac{1}{4}$, a nie $x > \frac{1}{4}$.
+3. **Dzielenie równania trygonometrycznego przez $\sin x$ lub $\cos x$:** dzieląc równanie $\sin x \cos x = \sin x$ przez $\sin x$, gubisz całą serię rozwiązań $\sin x = 0$ ($x = k\pi$). Zawsze przenoś wszystko na jedną stronę i wyciągaj wspólny czynnik przed nawias: $\sin x (\cos x - 1) = 0$.
+</Pitfall>
+
+<WorkedExample title="Równanie trygonometryczne z podstawieniem i logarytmowanie równania potęgowego">
+**Zadanie A:** Rozwiąż równanie $2\sin^2 x + 3\cos x - 3 = 0$ w przedziale $x \in [0, 2\pi)$.
+
+**Rozwiązanie A:**
+1. *Ujednolicenie funkcji:* korzystamy z jedynki trygonometrycznej $\sin^2 x = 1 - \cos^2 x$:
+   $$2(1 - \cos^2 x) + 3\cos x - 3 = 0 \iff 2\cos^2 x - 3\cos x + 1 = 0.$$
+2. *Podstawienie $t = \cos x \in [-1, 1]$:* rozwiązujemy $2t^2 - 3t + 1 = 0$, skąd $(2t - 1)(t - 1) = 0$, więc $t = 1$ lub $t = \frac{1}{2}$.
+3. *Powrót do zmiennej $x \in [0, 2\pi)$:*
+   - $\cos x = 1 \implies x = 0$,
+   - $\cos x = \frac{1}{2} \implies x = \frac{\pi}{3}$ lub $x = \frac{5\pi}{3}$.
+
+Zbiór rozwiązań: $\left\{0, \frac{\pi}{3}, \frac{5\pi}{3}\right\}$.
+
+**Zadanie B:** Rozwiąż równanie $x^{\log_2 x} = 8x^2$ dla $x > 0$.
+
+**Rozwiązanie B:** Obie strony są dodatnie, więc logarytmujemy je przy podstawie $2$:
+$$\log_2(x^{\log_2 x}) = \log_2(8x^2) \iff (\log_2 x)^2 = 3 + 2\log_2 x.$$
+Podstawiając $u = \log_2 x$, mamy $u^2 - 2u - 3 = 0 \iff (u - 3)(u + 1) = 0$, skąd $u = 3 \implies x = 8$ lub $u = -1 \implies x = \frac{1}{2}$.
+</WorkedExample>

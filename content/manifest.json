@@ -6,13 +6,13 @@
       "slug": "foundations",
       "title": "Podstawy i logika (Foundations)",
       "order": 1,
-      "topic_count": 1,
-      "exercise_count": 4,
+      "topic_count": 2,
+      "exercise_count": 11,
       "tiers": {
-        "1": 1,
-        "2": 1,
-        "3": 1,
-        "4": 1
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 2
       }
     },
     {
@@ -20,13 +20,13 @@
       "slug": "algebra",
       "title": "Algebra i funkcje (Algebra)",
       "order": 2,
-      "topic_count": 2,
-      "exercise_count": 7,
+      "topic_count": 4,
+      "exercise_count": 21,
       "tiers": {
-        "1": 2,
-        "2": 2,
-        "3": 2,
-        "4": 1
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 3
       }
     },
     {
@@ -170,6 +170,34 @@
       "has_lean_proofs": true
     },
     {
+      "id": "math/foundations/sets-relations-induction",
+      "title": "Teoria mnogości, relacje równoważności i indukcja matematyczna (Set Theory, Equivalence Relations & Induction)",
+      "domain": "math",
+      "section": "foundations",
+      "order": 2,
+      "summary": "Algebra zbiorów, iloczyn kartezjański, relacje binarne, relacje równoważności i klasy abstrakcji, zbiór ilorazowy oraz zasada indukcji matematycznej (zwykłej i zupełnej) z formalnym dowodem w Core Lean 4.",
+      "prerequisites": [
+        "math/foundations/logic-lean4"
+      ],
+      "estimated_minutes": 55,
+      "tags": [
+        "teoria-mnogosci",
+        "relacje-rownowaznosci",
+        "klasy-abstrakcji",
+        "indukcja-matematyczna",
+        "lean4"
+      ],
+      "path": "math/foundations/sets-relations-induction",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
       "id": "math/algebra/functions-intro",
       "title": "Funkcje i odwzorowania (Functions & Mappings)",
       "domain": "math",
@@ -218,6 +246,65 @@
         "1": 1,
         "2": 1,
         "3": 1,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
+      "id": "math/algebra/polynomials-rational",
+      "title": "Wielomiany, twierdzenie Bézouta, schemat Hornera i funkcje wymierne (Polynomials & Rational Functions)",
+      "domain": "math",
+      "section": "algebra",
+      "order": 3,
+      "summary": "Pierścień wielomianów R[x], dzielenie z resztą, twierdzenie Bézouta, schemat Hornera, pierwiastki wymierne, wzory Viète'a, rozkład na czynniki oraz funkcje wymierne, asymptoty i ułamki proste.",
+      "prerequisites": [
+        "math/algebra/linear-nonlinear-functions"
+      ],
+      "estimated_minutes": 55,
+      "tags": [
+        "algebra",
+        "wielomiany",
+        "bezout",
+        "horner",
+        "funkcje-wymierne",
+        "ulamki-proste",
+        "viete"
+      ],
+      "path": "math/algebra/polynomials-rational",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
+      "id": "math/algebra/exp-log-trig",
+      "title": "Funkcje wykładnicze, logarytmiczne i trygonometryczne (Exponential, Logarithmic & Trigonometric Functions)",
+      "domain": "math",
+      "section": "algebra",
+      "order": 4,
+      "summary": "Funkcja wykładnicza i logarytmiczna jako odwrotności, prawa działań i zmiana podstawy logarytmu, miara łukowa, funkcje trygonometryczne na okręgu jednostkowym, tożsamości oraz równania trygonometryczne.",
+      "prerequisites": [
+        "math/algebra/linear-nonlinear-functions"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "algebra",
+        "funkcja-wykladnicza",
+        "logarytm",
+        "trygonometria",
+        "tozsamosci",
+        "okresowosc"
+      ],
+      "path": "math/algebra/exp-log-trig",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
         "4": 1
       },
       "has_lean_proofs": false
@@ -568,13 +655,13 @@
     }
   ],
   "stats": {
-    "total_topics": 15,
-    "total_exercises": 75,
+    "total_topics": 18,
+    "total_exercises": 96,
     "tier_totals": {
-      "1": 21,
-      "2": 22,
-      "3": 19,
-      "4": 13
+      "1": 27,
+      "2": 28,
+      "3": 25,
+      "4": 16
     }
   }
 }
