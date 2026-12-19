@@ -53,7 +53,25 @@ def load_raw_topic_exercises(
     return meta, list(raw.get("exercises", []))
 
 
-def _to_workbench_exercise(meta: dict[str, Any], entry: dict[str, Any]) -> WorkbenchExercise:
+def _hydrate_workspace(
+    topic_dir: Path, raw_workspace: Any
+) -> dict[str, Any] | None:
+    """Copy workspace config and safely load optional `template_file` inside topic_dir."""
+    if not isinstance(raw_workspace, dict):
+        return None
+    workspace = dict(raw_workspace)
+    template_file = workspace.get("template_file")
+    if isinstance(template_file, str) and template_file.strip() and "template" not in workspace:
+        resolved_root = topic_dir.resolve()
+        candidate = (resolved_root / template_file).resolve()
+        if candidate.is_relative_to(resolved_root) and candidate.is_file():
+            workspace["template"] = candidate.read_text(encoding="utf-8")
+    return workspace
+
+
+def _to_workbench_exercise(
+    meta: dict[str, Any], entry: dict[str, Any], topic_dir: Path
+) -> WorkbenchExercise:
     return WorkbenchExercise(
         id=str(entry["id"]),
         topic_id=str(meta["id"]),
@@ -68,7 +86,7 @@ def _to_workbench_exercise(meta: dict[str, Any], entry: dict[str, Any]) -> Workb
         prompt_mdx=str(entry["prompt_mdx"]),
         hints=list(entry.get("hints", [])),
         solution_mdx=str(entry["solution_mdx"]),
-        workspace=dict(entry["workspace"]) if isinstance(entry.get("workspace"), dict) else None,
+        workspace=_hydrate_workspace(topic_dir, entry.get("workspace")),
     )
 
 
@@ -87,13 +105,15 @@ def list_exercises(
             continue
         if section and topic.get("section") != section:
             continue
+        topic_dir = resolve_safe_topic_dir(topic["id"], CONTENT_DIR)
         meta, raw_exercises = load_raw_topic_exercises(topic["id"], CONTENT_DIR)
-        results.extend(_to_workbench_exercise(meta, entry) for entry in raw_exercises)
+        results.extend(_to_workbench_exercise(meta, entry, topic_dir) for entry in raw_exercises)
     return results
 
 
 @router.get("/{topic_id:path}", response_model=list[WorkbenchExercise])
 def get_topic_exercises(topic_id: str) -> list[WorkbenchExercise]:
     """Return full workbench exercises for a single validated topic."""
+    topic_dir = resolve_safe_topic_dir(topic_id, CONTENT_DIR)
     meta, raw_exercises = load_raw_topic_exercises(topic_id, CONTENT_DIR)
-    return [_to_workbench_exercise(meta, entry) for entry in raw_exercises]
+    return [_to_workbench_exercise(meta, entry, topic_dir) for entry in raw_exercises]

@@ -6,13 +6,13 @@
       "slug": "foundations",
       "title": "Podstawy i logika (Foundations)",
       "order": 1,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 1,
+      "exercise_count": 4,
       "tiers": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
       }
     },
     {
@@ -144,6 +144,32 @@
   ],
   "topics": [
     {
+      "id": "math/foundations/logic-lean4",
+      "title": "Logika formalna i dowody w Lean 4 (Formal Logic & Lean 4)",
+      "domain": "math",
+      "section": "foundations",
+      "order": 1,
+      "summary": "Rachunek zdań, izomorfizm Curry'ego-Howarda oraz formalna weryfikacja dowodów i indukcji matematycznej w lekkim Core Lean 4.",
+      "prerequisites": [],
+      "estimated_minutes": 50,
+      "tags": [
+        "logika",
+        "dowody-formalne",
+        "lean4",
+        "indukcja",
+        "curry-howard"
+      ],
+      "path": "math/foundations/logic-lean4",
+      "exercise_count": 4,
+      "tiers": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
       "id": "math/algebra/functions-intro",
       "title": "Funkcje i odwzorowania (Functions & Mappings)",
       "domain": "math",
@@ -225,13 +251,13 @@
     }
   ],
   "stats": {
-    "total_topics": 3,
-    "total_exercises": 10,
+    "total_topics": 4,
+    "total_exercises": 14,
     "tier_totals": {
-      "1": 3,
-      "2": 3,
-      "3": 2,
-      "4": 2
+      "1": 4,
+      "2": 4,
+      "3": 3,
+      "4": 3
     }
   }
 }

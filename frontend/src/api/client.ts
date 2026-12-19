@@ -1,6 +1,7 @@
 import type {
   CurriculumManifest,
   GeometrySnapshot,
+  LeanStatusPayload,
   MathActionResponse,
   MathActionType,
   MathScratchpadContent,
@@ -96,6 +97,57 @@ export async function verifyGeometryExercise(
   });
   if (!response.ok) {
     throw new Error(`Błąd weryfikacji geometrii (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as VerificationResult;
+}
+
+export async function fetchLeanStatus(): Promise<LeanStatusPayload> {
+  const response = await fetch("/api/verify/lean/status");
+  if (!response.ok) {
+    throw new Error(`Nie udało się sprawdzić statusu Lean 4 (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as LeanStatusPayload;
+}
+
+export async function verifyLeanExercise(
+  topicId: string,
+  exerciseId: string,
+  code: string,
+  inspectOnly = false,
+): Promise<VerificationResult> {
+  const response = await fetch("/api/verify/lean", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      topic_id: topicId,
+      exercise_id: exerciseId,
+      code,
+      inspect_only: inspectOnly,
+      record_attempt: !inspectOnly,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Błąd weryfikacji Lean 4 (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as VerificationResult;
+}
+
+export async function verifyLeanSandbox(
+  code: string,
+  inspectOnly = false,
+): Promise<VerificationResult> {
+  const response = await fetch("/api/verify/lean", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      mode: "lean_sandbox",
+      code,
+      inspect_only: inspectOnly,
+      record_attempt: false,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Błąd piaskownicy Lean 4 (HTTP ${response.status}).`);
   }
   return (await response.json()) as VerificationResult;
 }

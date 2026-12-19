@@ -15,6 +15,7 @@ export default defineConfig({
           mafs: ["mafs"],
           jsxgraph: ["jsxgraph"],
           three: ["three", "@react-three/fiber"],
+          monaco: ["monaco-editor", "@monaco-editor/react"],
         },
       },
     },
