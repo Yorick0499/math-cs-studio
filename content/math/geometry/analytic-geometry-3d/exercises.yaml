@@ -1,0 +1,160 @@
+exercises:
+  - id: geom3d-01
+    title: Odległość punktu od płaszczyzny w R³
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [plaszczyzna, odleglosc-punktu-od-plaszczyzny]
+    prompt_mdx: "Oblicz odległość punktu $P = (2, -1, 3)$ od płaszczyzny $\\pi \\colon 2x - 2y + z - 3 = 0$."
+    hints:
+      - "Zastosuj wzór $d(P, \\pi) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}$."
+      - "Długość wektora normalnego wynosi $\\|\\mathbf{n}\\| = \\sqrt{2^2 + (-2)^2 + 1^2} = 3$."
+    solution_mdx: "Podstawiamy współrzędne punktu $P(2, -1, 3)$:\n\n$$d(P, \\pi) = \\frac{|2(2) - 2(-1) + 1(3) - 3|}{\\sqrt{2^2 + (-2)^2 + 1^2}} = \\frac{|4 + 2 + 3 - 3|}{3} = \\frac{6}{3} = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "6/3"]
+      fail_cases: ["6", "3", "4/3"]
+
+  - id: geom3d-02
+    title: Parametr przecięcia prostej z płaszczyzną
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [prosta-w-r3, przeciecie-prostej-z-plaszczyzna]
+    prompt_mdx: "Prosta $l$ dana jest parametrycznie: $x = 1 + t$, $y = 2 - t$, $z = 3 + 2t$ ($t \\in \\mathbb{R}$). Wyznacz wartość parametru $t$, dla której prosta $l$ przebija płaszczyznę $x + y + z = 10$."
+    hints:
+      - "Podstaw $x(t), y(t), z(t)$ bezpośrednio do równania płaszczyzny $x + y + z = 10$."
+      - "Zauważ, że składniki $+t$ i $-t$ z $x$ oraz $y$ wzajemnie się znoszą."
+    solution_mdx: "Podstawiając równania parametryczne do równania płaszczyzny:\n\n$$(1 + t) + (2 - t) + (3 + 2t) = 10 \\iff 6 + 2t = 10 \\iff 2t = 4 \\iff t = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["4", "1", "3"]
+
+  - id: geom3d-03
+    title: Konstrukcja wektora normalnego płaszczyzny w R³ (3D)
+    difficulty: 2
+    mode: geometry_3d
+    estimated_minutes: 6
+    concepts: [wektor-normalny, prostopadlosc-3d, iloczyn-wektorowy]
+    prompt_mdx: "Płaszczyzna $\\pi$ przechodząca przez początek układu $O = (0, 0, 0)$ jest rozpięta przez wektory $\\overrightarrow{OA} = (1, 0, 0)$ oraz $\\overrightarrow{OB} = (0, 1, 1)$. Wyznacz dowolny niezerowy wektor normalny $\\overrightarrow{ON}$ prostopadły jednocześnie do $\\overrightarrow{OA}$ i $\\overrightarrow{OB}$."
+    hints:
+      - "Wektor $\\overrightarrow{ON} = (x, y, z)$ musi spełniać $\\overrightarrow{ON} \\cdot (1, 0, 0) = 0$ oraz $\\overrightarrow{ON} \\cdot (0, 1, 1) = 0$."
+      - "Z pierwszego warunku $x = 0$, z drugiego $y + z = 0$, czyli np. $N = (0, 1, -1)$ lub $N = (0, -1, 1)$."
+    solution_mdx: "Iloczyn wektorowy $\\overrightarrow{OA} \\times \\overrightarrow{OB} = (1, 0, 0) \\times (0, 1, 1) = (0, -1, 1)$ wyznacza kierunek normalny. Każda niezerowa wielokrotność $(0, -1, 1)$, np. $N = (0, 1, -1)$, jest poprawnym wektorem normalnym."
+    workspace:
+      fixed_points:
+        - { name: "O", coords: [0, 0, 0] }
+        - { name: "A", coords: [1, 0, 0] }
+        - { name: "B", coords: [0, 1, 1] }
+      draggable_points:
+        - { name: "N", initial: [1, 1, 1] }
+    expected:
+      tolerance: 0.08
+      checks:
+        - type: perpendicular
+          a: ["O", "N"]
+          b: ["O", "A"]
+          label: "Wektor normalny ON prostopadły do OA"
+        - type: perpendicular
+          a: ["O", "N"]
+          b: ["O", "B"]
+          label: "Wektor normalny ON prostopadły do OB"
+    regression:
+      pass_cases:
+        - points: { O: [0, 0, 0], A: [1, 0, 0], B: [0, 1, 1], N: [0, -1, 1] }
+        - points: { O: [0, 0, 0], A: [1, 0, 0], B: [0, 1, 1], N: [0, 2, -2] }
+      fail_cases:
+        - points: { O: [0, 0, 0], A: [1, 0, 0], B: [0, 1, 1], N: [1, 1, 1] }
+        - points: { O: [0, 0, 0], A: [1, 0, 0], B: [0, 1, 1], N: [0, 1, 1] }
+
+  - id: geom3d-04
+    title: Cosinus kąta ostrego między dwiema płaszczyznami
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [kat-dwuscienny, iloczyn-skalarny, wektor-normalny]
+    prompt_mdx: "Oblicz $\\cos\\theta$ dla kąta ostrego $\\theta$ między płaszczyznami $\\pi_1 \\colon x + 2y + 2z = 5$ oraz $\\pi_2 \\colon 2x - y + 2z = 1$."
+    hints:
+      - "Odczytaj wektory normalne $\\mathbf{n}_1 = (1, 2, 2)$ oraz $\\mathbf{n}_2 = (2, -1, 2)$."
+      - "Oblicz $\\|\\mathbf{n}_1\\| = 3$, $\\|\\mathbf{n}_2\\| = 3$ oraz $\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = 1\\cdot 2 + 2(-1) + 2\\cdot 2$."
+    solution_mdx: "Mamy $\\mathbf{n}_1 = (1, 2, 2)$ i $\\mathbf{n}_2 = (2, -1, 2)$, obie o długości $\\sqrt{1 + 4 + 4} = 3$. Iloczyn skalarny wynosi $\\mathbf{n}_1 \\cdot \\mathbf{n}_2 = 2 - 2 + 4 = 4$, skąd:\n\n$$\\cos\\theta = \\frac{|\\mathbf{n}_1 \\cdot \\mathbf{n}_2|}{\\|\\mathbf{n}_1\\|\\|\\mathbf{n}_2\\|} = \\frac{4}{3 \\cdot 3} = \\frac{4}{9}.$$"
+    expected:
+      expression: "4/9"
+    regression:
+      pass_cases: ["4/9"]
+      fail_cases: ["8/9", "4/3", "2/9"]
+
+  - id: geom3d-05
+    title: Kierunek prostej krawędziowej dwóch płaszczyzn (3D)
+    difficulty: 3
+    mode: geometry_3d
+    estimated_minutes: 7
+    concepts: [przeciecie-plaszczyzn, iloczyn-wektorowy, geometria-3d]
+    prompt_mdx: "Dwie płaszczyzny przecinają się wzdłuż prostej krawędziowej $l$. Ich wektory normalne to $\\overrightarrow{ON_1} = (1, 1, 0)$ oraz $\\overrightarrow{ON_2} = (0, 1, 1)$ (gdzie $O = (0, 0, 0)$). Wyznacz niezerowy wektor kierunkowy $\\overrightarrow{OD}$ prostej $l$ (prostopadły do obu normalnych)."
+    hints:
+      - "Prosta leży jednocześnie w obu płaszczyznach, więc jej wektor kierunkowy $\\mathbf{d}$ musi być prostopadły zarówno do $\\mathbf{n}_1$, jak i do $\\mathbf{n}_2$."
+      - "Oblicz iloczyn wektorowy $(1, 1, 0) \\times (0, 1, 1) = (1, -1, 1)$."
+    solution_mdx: "Kierunek prostej krawędziowej wyznacza iloczyn wektorowy normalnych:\n\n$$\\mathbf{d} = (1, 1, 0) \\times (0, 1, 1) = (1, -1, 1).$$\n\nKażda niezerowa wielokrotność $(1, -1, 1)$, np. $D = (1, -1, 1)$ lub $D = (-2, 2, -2)$, jest poprawna."
+    workspace:
+      fixed_points:
+        - { name: "O", coords: [0, 0, 0] }
+        - { name: "N1", coords: [1, 1, 0] }
+        - { name: "N2", coords: [0, 1, 1] }
+      draggable_points:
+        - { name: "D", initial: [1, 1, 1] }
+    expected:
+      tolerance: 0.08
+      checks:
+        - type: perpendicular
+          a: ["O", "D"]
+          b: ["O", "N1"]
+          label: "Kierunek prostej OD prostopadły do normalnej ON1"
+        - type: perpendicular
+          a: ["O", "D"]
+          b: ["O", "N2"]
+          label: "Kierunek prostej OD prostopadły do normalnej ON2"
+    regression:
+      pass_cases:
+        - points: { O: [0, 0, 0], N1: [1, 1, 0], N2: [0, 1, 1], D: [1, -1, 1] }
+        - points: { O: [0, 0, 0], N1: [1, 1, 0], N2: [0, 1, 1], D: [-2, 2, -2] }
+      fail_cases:
+        - points: { O: [0, 0, 0], N1: [1, 1, 0], N2: [0, 1, 1], D: [1, 1, 1] }
+        - points: { O: [0, 0, 0], N1: [1, 1, 0], N2: [0, 1, 1], D: [1, 0, 1] }
+
+  - id: geom3d-06
+    title: Odległość między płaszczyznami równoległymi
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [plaszczyzny-rownolegle, odleglosc-3d]
+    prompt_mdx: "Oblicz odległość między dwiema płaszczyznami równoległymi $\\pi_1 \\colon 2x - y + 2z = 4$ oraz $\\pi_2 \\colon 4x - 2y + 4z = -10$."
+    hints:
+      - "Podziel drugie równanie przez $2$, aby obie płaszczyzny miały identyczny wektor normalny $(2, -1, 2)$."
+      - "Dla równoległych płaszczyzn $Ax + By + Cz + D_1 = 0$ i $Ax + By + Cz + D_2 = 0$ odległość wynosi $\\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}}$."
+    solution_mdx: "Dzieląc równanie $\\pi_2$ przez $2$, dostajemy $2x - y + 2z = -5$. Zatem $\\pi_1 \\colon 2x - y + 2z - 4 = 0$ oraz $\\pi_2 \\colon 2x - y + 2z + 5 = 0$. Odległość wynosi:\n\n$$d(\\pi_1, \\pi_2) = \\frac{|-4 - 5|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{9}{3} = 3.$$"
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3", "9/3"]
+      fail_cases: ["14/3", "9", "6"]
+
+  - id: geom3d-07
+    title: Odległość między prostymi skośnymi w R³
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [proste-skosne, iloczyn-mieszany, odleglosc-3d]
+    prompt_mdx: "Oblicz dokładną odległość między prostymi skośnymi $l_1 \\colon (1 + t, t, 0)$ oraz $l_2 \\colon (0, 1 + s, 5 + s)$ ($t, s \\in \\mathbb{R}$)."
+    hints:
+      - "Odczytaj punkty $P_1 = (1, 0, 0)$, $P_2 = (0, 1, 5)$ oraz wektory kierunkowe $\\mathbf{d}_1 = (1, 1, 0)$ i $\\mathbf{d}_2 = (0, 1, 1)$."
+      - "Wyznacz wspólny wektor normalny $\\mathbf{n} = \\mathbf{d}_1 \\times \\mathbf{d}_2 = (1, -1, 1)$ o długości $\\sqrt{3}$."
+      - "Oblicz $d(l_1, l_2) = \\frac{|\\overrightarrow{P_1 P_2} \\cdot \\mathbf{n}|}{\\|\\mathbf{n}\\|}$ dla $\\overrightarrow{P_1 P_2} = (-1, 1, 5)$."
+    solution_mdx: "Mamy $\\overrightarrow{P_1 P_2} = (-1, 1, 5)$ oraz $\\mathbf{n} = \\mathbf{d}_1 \\times \\mathbf{d}_2 = (1, 1, 0) \\times (0, 1, 1) = (1, -1, 1)$, gdzie $\\|\\mathbf{n}\\| = \\sqrt{3}$. Iloczyn mieszany wynosi:\n\n$$\\overrightarrow{P_1 P_2} \\cdot \\mathbf{n} = (-1)(1) + (1)(-1) + (5)(1) = 3.$$\n\nStąd odległość prostych skośnych wynosi:\n\n$$d(l_1, l_2) = \\frac{3}{\\sqrt{3}} = \\sqrt{3}.$$"
+    expected:
+      expression: "sqrt(3)"
+    regression:
+      pass_cases: ["sqrt(3)", "3/sqrt(3)"]
+      fail_cases: ["3", "sqrt(3)/3", "5/sqrt(3)"]

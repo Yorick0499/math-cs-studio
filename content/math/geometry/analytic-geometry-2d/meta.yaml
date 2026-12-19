@@ -1,0 +1,11 @@
+id: math/geometry/analytic-geometry-2d
+title: "Geometria analityczna 2D: proste, okręgi i krzywe stożkowe (2D Analytic Geometry & Conics)"
+domain: math
+section: geometry
+order: 2
+summary: Równanie ogólne i kierunkowe prostej, wektor normalny, odległość punktu od prostej, równanie okręgu i stycznej, oraz krzywe stożkowe — elipsa, parabola i hiperbola wraz z mimośrodem.
+prerequisites:
+  - math/geometry/vectors-2d-3d
+  - math/algebra/linear-nonlinear-functions
+estimated_minutes: 60
+tags: [geometria, geometria-analityczna, prosta, okrag, stozkowe, elipsa, hiperbola, jsxgraph]

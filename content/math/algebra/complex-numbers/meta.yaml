@@ -1,0 +1,11 @@
+id: math/algebra/complex-numbers
+title: Liczby zespolone, postać trygonometryczna, wzór de Moivre'a i pierwiastki (Complex Numbers)
+domain: math
+section: algebra
+order: 5
+summary: Ciało liczb zespolonych C, postać algebraiczna, sprzężenie i moduł, płaszczyzna Gaussa, postać trygonometryczna i wykładnicza Eulera, wzór de Moivre'a, pierwiastki n-tego stopnia oraz zasadnicze twierdzenie algebry.
+prerequisites:
+  - math/algebra/exp-log-trig
+  - math/geometry/vectors-2d-3d
+estimated_minutes: 60
+tags: [algebra, liczby-zespolone, de-moivre, wzor-eulera, pierwiastki-zespolone, plaszczyzna-gaussa]
