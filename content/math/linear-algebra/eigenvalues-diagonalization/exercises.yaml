@@ -1,0 +1,149 @@
+exercises:
+  - id: linalg-eig-01
+    title: Wielomian charakterystyczny macierzy 2×2
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [wielomian-charakterystyczny, slad, wyznacznik]
+    prompt_mdx: "Wyznacz wielomian charakterystyczny $p_A(t) = \\det(t I_2 - A)$ dla macierzy $A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$ jako wyrażenie zmiennej $t$."
+    hints:
+      - "Dla macierzy $2 \\times 2$ wielomian charakterystyczny ma postać $p_A(t) = t^2 - \\operatorname{tr}(A)\\,t + \\det(A)$."
+      - "Oblicz ślad $\\operatorname{tr}(A) = 3 + 4$ oraz wyznacznik $\\det(A) = 3\\cdot 4 - 2\\cdot 1$."
+    solution_mdx: "Mamy $\\operatorname{tr}(A) = 3 + 4 = 7$ oraz $\\det(A) = 3\\cdot 4 - 2\\cdot 1 = 10$, zatem:\n\n$$p_A(t) = \\det\\begin{pmatrix} t - 3 & -2 \\\\ -1 & t - 4 \\end{pmatrix} = (t - 3)(t - 4) - 2 = t^2 - 7t + 10.$$"
+    expected:
+      expression: "t**2 - 7*t + 10"
+    regression:
+      pass_cases: ["t^2 - 7*t + 10", "(t - 2)*(t - 5)"]
+      fail_cases: ["t^2 + 7*t + 10", "t^2 - 7*t + 12"]
+
+  - id: linalg-eig-02
+    title: Wartości własne macierzy symetrycznej 2×2
+    difficulty: 1
+    mode: equation_set
+    estimated_minutes: 5
+    concepts: [wartosci-wlasne, macierz-symetryczna, wielomian-charakterystyczny]
+    prompt_mdx: "Wyznacz wszystkie wartości własne macierzy symetrycznej $A = \\begin{pmatrix} 5 & 2 \\\\ 2 & 2 \\end{pmatrix}$. Podaj odpowiedzi oddzielone przecinkiem."
+    hints:
+      - "Zapisz równanie charakterystyczne $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$."
+      - "Ponieważ $\\operatorname{tr}(A) = 7$ oraz $\\det(A) = 5\\cdot 2 - 2\\cdot 2 = 6$, rozwiąż $\\lambda^2 - 7\\lambda + 6 = 0$."
+    solution_mdx: "Równanie charakterystyczne ma postać:\n\n$$\\lambda^2 - (5 + 2)\\lambda + (10 - 4) = \\lambda^2 - 7\\lambda + 6 = (\\lambda - 1)(\\lambda - 6) = 0.$$\n\nWartości własne to $\\lambda_1 = 1$ oraz $\\lambda_2 = 6$ (obie rzeczywiste zgodnie z twierdzeniem spektralnym)."
+    expected:
+      solutions: ["1", "6"]
+    regression:
+      pass_cases: ["1, 6", "6, 1"]
+      fail_cases: ["1, 5", "2, 5", "6"]
+
+  - id: linalg-eig-03
+    title: Wartości własne macierzy blokowo-trójkątnej 3×3
+    difficulty: 2
+    mode: equation_set
+    estimated_minutes: 6
+    concepts: [wartosci-wlasne, macierz-blokowa, rozwiniecie-laplacea]
+    prompt_mdx: "Wyznacz wszystkie wartości własne macierzy $B = \\begin{pmatrix} 3 & 1 & 4 \\\\ 1 & 3 & -2 \\\\ 0 & 0 & -1 \\end{pmatrix}$. Podaj wyniki oddzielone przecinkiem."
+    hints:
+      - "Macierz $B$ jest blokowo górnotrójkątna — rozwiń wyznacznik $\\det(\\lambda I_3 - B)$ względem trzeciego wiersza."
+      - "Otrzymasz iloczyn $(\\lambda + 1)\\det\\begin{pmatrix} \\lambda - 3 & -1 \\\\ -1 & \\lambda - 3 \\end{pmatrix} = 0$."
+      - "Użyj wzoru na różnicę kwadratów: $(\\lambda - 3)^2 - 1 = (\\lambda - 4)(\\lambda - 2)$."
+    solution_mdx: "Rozwijając $\\det(\\lambda I_3 - B)$ względem trzeciego wiersza (dwa zera):\n\n$$p_B(\\lambda) = (\\lambda + 1)\\big((\\lambda - 3)^2 - 1\\big) = (\\lambda + 1)(\\lambda - 2)(\\lambda - 4).$$\n\nZbiór wartości własnych to $\\{-1, 2, 4\\}$. Sprawdzenie śladu: $3 + 3 + (-1) = 5 = -1 + 2 + 4$."
+    expected:
+      solutions: ["-1", "2", "4"]
+    regression:
+      pass_cases: ["-1, 2, 4", "4, -1, 2"]
+      fail_cases: ["-1, 3, 3", "1, 2, 4", "-1, 2"]
+
+  - id: linalg-eig-04
+    title: Kierunek przestrzeni własnej macierzy symetrycznej (JSXGraph 2D)
+    difficulty: 2
+    mode: geometry_2d
+    estimated_minutes: 6
+    concepts: [przestrzen-wlasna, wektor-wlasny, interpretacja-geometryczna]
+    prompt_mdx: "Macierz symetryczna $A = \\begin{pmatrix} 3 & -1 \\\\ -1 & 3 \\end{pmatrix}$ ma wartość własną $\\lambda = 2$, której przestrzeń własna $E_2 = \\operatorname{span}\\{(1, 1)\\}$ pokrywa się z kierunkiem wektora $\\overrightarrow{OB}$ (gdzie $O = (0,0)$, $B = (2,2)$). Przesuń czerwony punkt $Q$ tak, aby prosta $PQ$ (przechodząca przez $P = (-2, 0)$) była **równoległa** do przestrzeni własnej $E_2$."
+    hints:
+      - "Sprawdź, że dla $\\mathbf{v} = (1, 1)$ zachodzi $A\\mathbf{v} = (3 - 1, -1 + 3) = (2, 2) = 2\\mathbf{v}$, więc kierunek $E_2$ ma nachylenie $1$."
+      - "Aby prosta $PQ$ była równoległa do $OB$, ustaw punkt $Q$ na prostej $y = x + 2$ w dowolnym punkcie różnym od $P = (-2, 0)$, np. $Q = (0, 2)$ lub $Q = (-1, 1)$."
+    solution_mdx: "Wektor kierunkowy przestrzeni własnej $E_2$ to $(1, 1)$ (równoległy do $\\overrightarrow{OB} = (2, 2)$). Przesunięcie tej prostej do punktu $P = (-2, 0)$ daje $Q = (-2, 0) + t(1, 1)$ dla $t \\neq 0$, np. $Q = (0, 2)$ lub $Q = (-1, 1)$."
+    workspace:
+      bounding_box: [-4, 4, 4, -4]
+      snap_size: 0.5
+      fixed_points:
+        - { name: "O", coords: [0, 0] }
+        - { name: "B", coords: [2, 2] }
+        - { name: "P", coords: [-2, 0] }
+      draggable_points:
+        - { name: "Q", initial: [1, 0] }
+      lines:
+        - { name: "eigenspace_E2", points: ["O", "B"] }
+        - { name: "parallel_line", points: ["P", "Q"] }
+    expected:
+      tolerance: 0.08
+      checks:
+        - type: parallel
+          a: ["P", "Q"]
+          b: ["O", "B"]
+          label: "Prosta PQ równoległa do przestrzeni własnej E_2 (kierunek OB)"
+    regression:
+      pass_cases:
+        - points: { O: [0, 0], B: [2, 2], P: [-2, 0], Q: [0, 2] }
+        - points: { O: [0, 0], B: [2, 2], P: [-2, 0], Q: [-1, 1] }
+      fail_cases:
+        - points: { O: [0, 0], B: [2, 2], P: [-2, 0], Q: [1, 0] }
+        - points: { O: [0, 0], B: [2, 2], P: [-2, 0], Q: [-2, 0] }
+
+  - id: linalg-eig-05
+    title: Potęgowanie macierzy A^n metodą diagonalizacji
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [diagonalizacja, potegowanie-macierzy, baza-wlasna]
+    prompt_mdx: "Rozważ macierz górnotrójkątną $A = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}$. Korzystając z rozkładu $A^n = P D^n P^{-1}$, wyznacz zamknięty wzór na wyraz $(A^n)_{1,2}$ (pierwszy wiersz, druga kolumna) jako funkcję naturalnego wykładnika $n$."
+    hints:
+      - "Wartości własne stoją na przekątnej: $\\lambda_1 = 3$ oraz $\\lambda_2 = 2$. Wyznacz odpowiadające im wektory własne $\\mathbf{v}_1 = (1, 0)^T$ oraz $\\mathbf{v}_2 = (1, -1)^T$."
+      - "Zbuduj $P = \\begin{pmatrix} 1 & 1 \\\\ 0 & -1 \\end{pmatrix}$. Zauważ, że $P^2 = I_2$, więc $P^{-1} = P$!"
+      - "Wymnóż $P \\operatorname{diag}(3^n, 2^n) P^{-1}$ i sprawdź wynik dla $n = 0, 1, 2$."
+    solution_mdx: "Dla $\\lambda_1 = 3$ wektorem własnym jest $\\mathbf{v}_1 = (1, 0)^T$, a dla $\\lambda_2 = 2$ układ $(A - 2I)\\mathbf{v} = \\mathbf{0}$ daje $v_1 + v_2 = 0$, więc $\\mathbf{v}_2 = (1, -1)^T$. Ponieważ $P = \\begin{pmatrix} 1 & 1 \\\\ 0 & -1 \\end{pmatrix}$ spełnia $P^{-1} = P$, otrzymujemy:\n\n$$A^n = \\begin{pmatrix} 1 & 1 \\\\ 0 & -1 \\end{pmatrix}\\begin{pmatrix} 3^n & 0 \\\\ 0 & 2^n \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 0 & -1 \\end{pmatrix} = \\begin{pmatrix} 3^n & 3^n - 2^n \\\\ 0 & 2^n \\end{pmatrix}.$$\n\nSzukany wyraz to $(A^n)_{1,2} = 3^n - 2^n$ (dla $n=2$: $3^2 - 2^2 = 5$, zgodnie z $A^2 = \\begin{pmatrix} 9 & 5 \\\\ 0 & 4 \\end{pmatrix}$)."
+    expected:
+      expression: "3**n - 2**n"
+    regression:
+      pass_cases: ["3^n - 2^n", "3**n - 2**n"]
+      fail_cases: ["3^n + 2^n", "2^n - 3^n", "n * 3^(n-1)"]
+
+  - id: linalg-eig-06
+    title: Kryterium diagonalizowalności z parametrem (krotność geometryczna)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [diagonalizowalnosc, krotnosc-geometryczna, macierz-defektywna]
+    prompt_mdx: "Rozważ macierz $M(a) = \\begin{pmatrix} 2 & 2 & a \\\\ 0 & 3 & -3 \\\\ 0 & 0 & 2 \\end{pmatrix}$ z parametrem $a \\in \\mathbb{R}$. Wyznacz jedyną wartość parametru $a$, dla której macierz $M(a)$ jest **diagonalizowalna** nad $\\mathbb{R}$."
+    hints:
+      - "Macierz $M(a)$ jest górnotrójkątna, więc dla każdego $a \\in \\mathbb{R}$ jej wartości własne to $\\lambda = 2$ (o krotności algebraicznej $m_a(2) = 2$) oraz $\\lambda = 3$ ($m_a(3) = 1$)."
+      - "Aby $M(a)$ była diagonalizowalna, musi zachodzić $m_g(2) = \\dim \\ker(M(a) - 2I) = 2$, czyli $\\operatorname{rank}(M(a) - 2I) = 3 - 2 = 1$."
+      - "Zapisz $M(a) - 2I = \\begin{pmatrix} 0 & 2 & a \\\\ 0 & 1 & -3 \\\\ 0 & 0 & 0 \\end{pmatrix}$ i dobierz $a$ tak, by pierwszy wiersz był wielokrotnością drugiego."
+    solution_mdx: "Dla każdego $a \\in \\mathbb{R}$ wartości własne to $\\lambda = 2$ ($m_a = 2$) i $\\lambda = 3$ ($m_a = 1$). Z kryterium diagonalizowalności potrzebujemy $m_g(2) = 2$, co z twierdzenia o rzędzie oznacza $\\operatorname{rank}(M(a) - 2I) = 1$. W macierzy:\n\n$$M(a) - 2I = \\begin{pmatrix} 0 & 2 & a \\\\ 0 & 1 & -3 \\\\ 0 & 0 & 0 \\end{pmatrix}$$\n\ndwa niezerowe wiersze są liniowo zależne wtedy i tylko wtedy, gdy $(0, 2, a) = 2(0, 1, -3)$, czyli $a = -6$."
+    expected:
+      expression: "-6"
+    regression:
+      pass_cases: ["-6", "2 * (-3)"]
+      fail_cases: ["6", "0", "-3"]
+
+  - id: linalg-eig-07
+    title: Formalny dowód cykliczności śladu tr(AB) = tr(BA) (Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [slad-macierzy, podobienstwo-macierzy, dowod-formalny, lean4]
+    prompt_mdx: "Niezmienniczość śladu względem podobieństwa ($\\operatorname{tr}(P^{-1}AP) = \\operatorname{tr}(A)$) opiera się na tożsamości $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$. Udowodnij ją formalnie w **Core Lean 4** (bez `sorry`) dla macierzy $2 \\times 2$ o wyrazach całkowitych."
+    hints:
+      - "W lewej stronie występują iloczyny `a * e`, `b * g`, `c * f`, `d * h`, a w prawej te same iloczyny w odwrotnej kolejności czynników."
+      - "Zamień kolejność czynników w każdym iloczynie za pomocą `rw [Int.mul_comm a e, Int.mul_comm b g, Int.mul_comm c f, Int.mul_comm d h]`."
+      - "Po zamianie czynników obie strony są sumą identycznych składników — zamknij dowód taktyką `omega`."
+    solution_mdx: "W Core Lean 4 wystarczy zastosować przemienność mnożenia `Int.mul_comm` dla czterech iloczynów, a następnie zamknąć tożsamość addytywną taktyką `omega`:\n\n```lean\ntheorem trace2_comm (a b c d e f g h : Int) :\n    (a * e + b * g) + (c * f + d * h) = (e * a + f * c) + (g * b + h * d) := by\n  rw [Int.mul_comm a e, Int.mul_comm b g, Int.mul_comm c f, Int.mul_comm d h]\n  omega\n```"
+    workspace:
+      template_file: proofs/trace_comm.lean
+    expected:
+      theorem_name: trace2_comm
+      theorem_signature: "theorem trace2_comm (a b c d e f g h : Int) : (a * e + b * g) + (c * f + d * h) = (e * a + f * c) + (g * b + h * d)"
+    regression:
+      pass_cases:
+        - "theorem trace2_comm (a b c d e f g h : Int) :\n    (a * e + b * g) + (c * f + d * h) = (e * a + f * c) + (g * b + h * d) := by\n  rw [Int.mul_comm a e, Int.mul_comm b g, Int.mul_comm c f, Int.mul_comm d h]\n  omega\n"
+      fail_cases:
+        - "theorem trace2_comm (a b c d e f g h : Int) :\n    (a * e + b * g) + (c * f + d * h) = (e * a + f * c) + (g * b + h * d) := by\n  sorry\n"

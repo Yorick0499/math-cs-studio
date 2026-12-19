@@ -1,0 +1,93 @@
+<Motivation title="Od orbity Ceres do sieci neuronowych — dlaczego potrzebujemy macierzy?">
+Gdy na początku XIX wieku Carl Friedrich Gauss wyznaczał orbitę planetoidy Ceres na podstawie zaszumionych obserwacji astronomicznych, musiał rozwiązać układ wielu sprzężonych równań liniowych. Dziś dokładnie ta sama algebra stoi za prawami Kirchhoffa w obwodach elektrycznych, przekształceniami kamery i brył w grafice 3D oraz warstwami liniowymi w sieciach neuronowych ($\mathbf{y} = W\mathbf{x} + \mathbf{b}$).
+
+Zapis macierzowy $A\mathbf{x} = \mathbf{b}$ oddziela **operator liniowy (Linear Operator)** $A$ od danych wejściowych $\mathbf{x}$ i celu $\mathbf{b}$, pozwalając badać istnienie, jednoznaczność i stabilność rozwiązań metodami geometrycznymi i algebraicznymi.
+</Motivation>
+
+<Intuition title="Obraz wierszowy, obraz kolumnowy i funkcjonał energetyczny">
+Układ równań liniowych $A\mathbf{x} = \mathbf{b}$ dla $A \in \mathbb{R}^{m \times n}$ można interpretować na dwa komplementarne sposoby:
+
+- **Obraz wierszowy (Row Picture):** każde równanie wyznacza hiperpłaszczyznę w $\mathbb{R}^n$, a rozwiązaniem jest część wspólna wszystkich hiperpłaszczyzn.
+- **Obraz kolumnowy (Column Picture):** jeśli $\mathbf{a}_1, \dots, \mathbf{a}_n \in \mathbb{R}^m$ są kolumnami macierzy $A$, to $A\mathbf{x} = x_1 \mathbf{a}_1 + \dots + x_n \mathbf{a}_n = \mathbf{b}$. Układ ma rozwiązanie wtedy i tylko wtedy, gdy wektor $\mathbf{b}$ należy do **przestrzeni kolumnowej (Column Space)** $\operatorname{Col}(A) = \operatorname{span}\{\mathbf{a}_1, \dots, \mathbf{a}_n\}$.
+
+Dla symetrycznej, dodatnio określonej macierzy $A$ rozwiązanie układu $A\mathbf{x} = \mathbf{b}$ jest również dokładnie punktem minimum kwadratowego **funkcjonału energetycznego (Energy Functional)** $J(\mathbf{x}) = \frac{1}{2}\mathbf{x}^T A \mathbf{x} - \mathbf{b}^T \mathbf{x}$. W jednym wymiarze ($ax = b$) odpowiada to znalezieniu punktu, w którym styczna do paraboli $J(x) = \frac{1}{2}ax^2 - bx$ jest pozioma.
+
+<MafsPlot
+  title="Funkcjonał energetyczny J(x) = 0.5·a·x² - b·x dla równania ax = b"
+  fn="0.5 * a * x^2 - b * x"
+  xDomain={[-5, 5]}
+  yDomain={[-5, 5]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "a", min: -2, max: 3, step: 0.2, initial: 1.0 },
+    { name: "b", label: "b", min: -3, max: 3, step: 0.2, initial: 1.6 }
+  ]}
+  caption="Przesuwaj punkt po osi OX. Rozwiązanie x = b/a leży dokładnie tam, gdzie styczna jest pozioma (J'(x) = ax - b = 0). Ustaw a = 0, aby zobaczyć osobliwość układu."
+/>
+</Intuition>
+
+<FormalDef title="Mnożenie macierzy, jądro, rząd i macierz odwrotna">
+Niech $A = [a_{ij}] \in \mathbb{R}^{m \times p}$ oraz $B = [b_{jk}] \in \mathbb{R}^{p \times n}$. **Iloczyn macierzy (Matrix Product)** $C = AB \in \mathbb{R}^{m \times n}$ definiujemy wzorem:
+
+$$c_{ik} = \sum_{j=1}^{p} a_{ij} b_{jk}, \qquad \forall i \in \{1, \dots, m\},\; k \in \{1, \dots, n\}.$$
+
+Dla macierzy $A \in \mathbb{R}^{m \times n}$ definiujemy dwie fundamentalne podprzestrzenie:
+
+- **Jądro (Kernel / Null Space):** $\ker(A) = \{\mathbf{x} \in \mathbb{R}^n \colon A\mathbf{x} = \mathbf{0}\} \subseteq \mathbb{R}^n$,
+- **Obraz (Image / Column Space):** $\operatorname{Im}(A) = \{A\mathbf{x} \colon \mathbf{x} \in \mathbb{R}^n\} \subseteq \mathbb{R}^m$.
+
+**Rzędem macierzy (Rank)** nazywamy wymiar obrazu: $\operatorname{rank}(A) = \dim \operatorname{Im}(A)$, który jest równy liczbie niezerowych wierszy (elementów wiodących — *pivots*) w zredukowanej postaci schodkowej (**RREF — Reduced Row Echelon Form**).
+
+Macierz kwadratową $A \in \mathbb{R}^{n \times n}$ nazywamy **odwracalną / nieosobliwą (Invertible / Nonsingular)**, jeżeli istnieje macierz $A^{-1} \in \mathbb{R}^{n \times n}$ taka, że $A A^{-1} = A^{-1} A = I_n$. Zachodzi równoważność:
+
+$$A \text{ jest odwracalna} \iff \det(A) \neq 0 \iff \operatorname{rank}(A) = n \iff \ker(A) = \{\mathbf{0}\}.$$
+</FormalDef>
+
+<Theorem title="Twierdzenie Kroneckera–Capellego i struktura zbioru rozwiązań (Rouché–Capelli Theorem)">
+Układ równań liniowych $A\mathbf{x} = \mathbf{b}$ z macierzą $A \in \mathbb{R}^{m \times n}$ oraz macierzą rozszerzoną $[A \mid \mathbf{b}] \in \mathbb{R}^{m \times (n+1)}$ ma co najmniej jedno rozwiązanie wtedy i tylko wtedy, gdy:
+
+$$\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]).$$
+
+Ponadto, gdy układ jest niesprzeczny i $\mathbf{x}_p \in \mathbb{R}^n$ jest dowolnym rozwiązaniem szczególnym ($A\mathbf{x}_p = \mathbf{b}$), to pełny zbiór rozwiązań tworzy podprzestrzeń afiniczną:
+
+$$S = \mathbf{x}_p + \ker(A) = \{\mathbf{x}_p + \mathbf{x}_h \colon \mathbf{x}_h \in \ker(A)\},$$
+
+przy czym z **twierdzenia o rzędzie i wymiarze jądra (Rank–Nullity Theorem)** liczba parametrów swobodnych wynosi $\dim \ker(A) = n - \operatorname{rank}(A)$.
+</Theorem>
+
+<Proof collapsible title="Dowód struktury afinicznej S = x_p + ker(A)">
+Ustalmy rozwiązanie szczególne $\mathbf{x}_p \in \mathbb{R}^n$, tzn. $A\mathbf{x}_p = \mathbf{b}$. Pokażemy oba zawierania zbiorów:
+
+1. **($S \subseteq \mathbf{x}_p + \ker(A)$):** Niech $\mathbf{x} \in \mathbb{R}^n$ spełnia $A\mathbf{x} = \mathbf{b}$. Zdefiniujmy $\mathbf{x}_h = \mathbf{x} - \mathbf{x}_p$. Z liniowości mnożenia macierzy przez wektor otrzymujemy:
+   $$A\mathbf{x}_h = A(\mathbf{x} - \mathbf{x}_p) = A\mathbf{x} - A\mathbf{x}_p = \mathbf{b} - \mathbf{b} = \mathbf{0},$$
+   więc $\mathbf{x}_h \in \ker(A)$ oraz $\mathbf{x} = \mathbf{x}_p + \mathbf{x}_h$.
+2. **($\mathbf{x}_p + \ker(A) \subseteq S$):** Niech $\mathbf{x}_h \in \ker(A)$, czyli $A\mathbf{x}_h = \mathbf{0}$. Wówczas:
+   $$A(\mathbf{x}_p + \mathbf{x}_h) = A\mathbf{x}_p + A\mathbf{x}_h = \mathbf{b} + \mathbf{0} = \mathbf{b},$$
+   zatem $\mathbf{x}_p + \mathbf{x}_h \in S$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Nieprzemienność, dzielniki zera i pułapki z wyznacznikiem">
+Algebra macierzy łamie trzy intuicje znane z liczb rzeczywistych:
+
+1. **Mnożenie macierzy NIE jest przemienne ($AB \neq BA$):** dla $A = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$ i $B = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ mamy $AB = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, ale $BA = \begin{pmatrix} 0 & 0 \\ 1 & 1 \end{pmatrix}$. Skutkiem jest odwrócenie kolejności przy odwracaniu iloczynu: $(AB)^{-1} = B^{-1}A^{-1}$.
+2. **Istnieją dzielniki zera (Zero Divisors):** iloczyn dwóch niezerowych macierzy może być macierzą zerową, np. $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$. Dlatego z $AB = AC$ można skrócić $A$ tylko wtedy, gdy $A$ jest odwracalna ($\det A \neq 0$).
+3. **Wyznacznik NIE jest addytywny ani liniowy względem całej macierzy:** w ogólności $\det(A + B) \neq \det(A) + \det(B)$ oraz dla macierzy $n \times n$ zachodzi $\det(cA) = c^n \det(A)$, a nie $c \det(A)$.
+</Pitfall>
+
+<WorkedExample title="Eliminacja Gaussa–Jordana i opis zbioru rozwiązań układu nieoznaczonego">
+Rozwiąż układ równań liniowych i zapisz zbiór rozwiązań w postaci $\mathbf{x}_p + \ker(A)$:
+
+$$\begin{cases} x_1 + 2x_2 - x_3 = 3 \\ 2x_1 + 4x_2 + x_3 = 9 \\ -x_1 - 2x_2 + 4x_3 = 0 \end{cases}$$
+
+**Krok 1 (Macierz rozszerzona i eliminacja pod pierwszym elementem wiodącym):** Zapisujemy $[A \mid \mathbf{b}]$ i zerujemy elementy poniżej $a_{11} = 1$, wykonując $W_2 \leftarrow W_2 - 2W_1$ oraz $W_3 \leftarrow W_3 + W_1$:
+
+$$\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 9 \\ -1 & -2 & 4 & 0 \end{array}\right] \sim \left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & 3 \\ 0 & 0 & 3 & 3 \end{array}\right].$$
+
+**Krok 2 (Redukcja do postaci RREF):** Wykonujemy $W_3 \leftarrow W_3 - W_2$ (wykrywając zależność liniową), następnie $W_2 \leftarrow \frac{1}{3}W_2$ oraz $W_1 \leftarrow W_1 + W_2$, aby wyzerować kolumnę nad drugim elementem wiodącym:
+
+$$\left[\begin{array}{ccc|c} 1 & 2 & 0 & 4 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right].$$
+
+**Krok 3 (Odczyt rzędu i parametryzacja):** Mamy $\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]) = 2 < 3$, więc układ jest niesprzeczny i ma $3 - 2 = 1$ zmienną wolną $x_2 = t \in \mathbb{R}$. Z wierszy RREF odczytujemy $x_1 = 4 - 2t$ oraz $x_3 = 1$, czyli:
+
+$$\mathbf{x} = \begin{pmatrix} 4 \\ 0 \\ 1 \end{pmatrix} + t \begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}, \qquad t \in \mathbb{R}.$$
+</WorkedExample>

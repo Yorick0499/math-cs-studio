@@ -1,0 +1,10 @@
+id: math/linear-algebra/eigenvalues-diagonalization
+title: Wartości własne i diagonalizacja (Eigenvalues & Diagonalization)
+domain: math
+section: linear-algebra
+order: 2
+summary: Wektory i wartości własne, wielomian charakterystyczny, krotność algebraiczna i geometryczna, kryterium diagonalizowalności, potęgowanie macierzy oraz twierdzenie spektralne.
+prerequisites:
+  - math/linear-algebra/matrices-linear-systems
+estimated_minutes: 60
+tags: [algebra-liniowa, wartosci-wlasne, wektory-wlasne, diagonalizacja, wielomian-charakterystyczny, lean4]
