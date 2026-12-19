@@ -1,26 +1,53 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import {
   BookOpen,
   GitBranch,
   Menu,
   Moon,
+  NotebookPen,
   Sigma,
   Sun,
+  Wrench,
   X,
 } from "lucide-react";
-import { fetchManifest, fetchTopic } from "./api/client";
+import { fetchManifest, fetchProgress, fetchTopic } from "./api/client";
 import { SidebarTree } from "./components/SidebarTree";
 import { SyllabusDagGraph } from "./components/SyllabusDagGraph";
 import { TheoryReader } from "./components/TheoryReader";
 import { useTheme } from "./hooks/useTheme";
-import type { CurriculumManifest, TopicContentPayload } from "./types/curriculum";
+import type {
+  CurriculumManifest,
+  ProgressOverview,
+  TopicContentPayload,
+} from "./types/curriculum";
 
-type ViewMode = "reader" | "dag";
+// Strict lazy-loading guardrail: heavy MathLive / Mafs modules load only when opened
+const ExerciseWorkbench = lazy(() =>
+  import("./components/workbench/ExerciseWorkbench").then((mod) => ({
+    default: mod.ExerciseWorkbench,
+  })),
+);
+const MathScratchpadDrawer = lazy(() =>
+  import("./components/workbench/MathScratchpadDrawer").then((mod) => ({
+    default: mod.MathScratchpadDrawer,
+  })),
+);
+
+type ViewMode = "reader" | "workbench" | "dag";
 
 function parseHashRoute(): { view: ViewMode; topicId: string | null } {
   const hash = window.location.hash.replace(/^#/, "");
   if (hash === "dag") {
     return { view: "dag", topicId: null };
+  }
+  if (hash.startsWith("workbench/")) {
+    return {
+      view: "workbench",
+      topicId: decodeURIComponent(hash.slice("workbench/".length)),
+    };
+  }
+  if (hash === "workbench") {
+    return { view: "workbench", topicId: null };
   }
   if (hash.startsWith("topic/")) {
     return { view: "reader", topicId: decodeURIComponent(hash.slice("topic/".length)) };
@@ -32,6 +59,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const [manifest, setManifest] = useState<CurriculumManifest | null>(null);
   const [manifestError, setManifestError] = useState<string | null>(null);
+  const [progress, setProgress] = useState<ProgressOverview | null>(null);
 
   const initial = parseHashRoute();
   const [view, setView] = useState<ViewMode>(initial.view);
@@ -41,7 +69,23 @@ export function App() {
   const [topicError, setTopicError] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Load curriculum manifest on mount
+  // Slide-over Math Scratchpad state
+  const [scratchpadOpen, setScratchpadOpen] = useState(false);
+  const [scratchpadContext, setScratchpadContext] = useState<{
+    exerciseScopeId?: string | null;
+    topicScopeId?: string | null;
+    onTransfer?: (latex: string) => void;
+  }>({});
+
+  const refreshProgress = useCallback(() => {
+    fetchProgress()
+      .then((data) => setProgress(data))
+      .catch(() => {
+        // Non-blocking progress refresh
+      });
+  }, []);
+
+  // Load curriculum manifest & progress on mount
   useEffect(() => {
     let cancelled = false;
 
@@ -51,6 +95,7 @@ export function App() {
         if (cancelled) return;
         setManifest(data);
         setSelectedTopicId((prev) => prev ?? data.topics[0]?.id ?? null);
+        refreshProgress();
       } catch (err) {
         if (!cancelled) {
           setManifestError(
@@ -64,7 +109,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshProgress]);
 
   // Keep hash navigation synchronized with browser history
   useEffect(() => {
@@ -122,6 +167,18 @@ export function App() {
     window.location.hash = `topic/${encodeURIComponent(topicId)}`;
   };
 
+  const handleOpenWorkbench = (topicId?: string) => {
+    const target = topicId ?? selectedTopicId;
+    if (target) {
+      setSelectedTopicId(target);
+      window.location.hash = `workbench/${encodeURIComponent(target)}`;
+    } else {
+      window.location.hash = "workbench";
+    }
+    setView("workbench");
+    setMobileMenuOpen(false);
+  };
+
   const handleOpenDag = () => {
     setView("dag");
     setMobileMenuOpen(false);
@@ -133,6 +190,15 @@ export function App() {
     if (selectedTopicId) {
       window.location.hash = `topic/${encodeURIComponent(selectedTopicId)}`;
     }
+  };
+
+  const handleOpenGlobalScratchpad = () => {
+    setScratchpadContext({
+      exerciseScopeId: null,
+      topicScopeId: selectedTopicId,
+      onTransfer: undefined,
+    });
+    setScratchpadOpen(true);
   };
 
   return (
@@ -163,7 +229,7 @@ export function App() {
           </button>
 
           <nav
-            className="ml-3 hidden items-center gap-1 rounded-lg bg-slate-100 p-1 sm:flex dark:bg-slate-900"
+            className="ml-2 hidden items-center gap-1 rounded-lg bg-slate-100 p-1 sm:flex dark:bg-slate-900"
             aria-label="Tryb widoku"
           >
             <button
@@ -176,7 +242,19 @@ export function App() {
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
-              <span>Czytelnik teorii</span>
+              <span>Teoria</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenWorkbench()}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
+                view === "workbench"
+                  ? "bg-white text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+            >
+              <Wrench className="h-3.5 w-3.5" />
+              <span>Warsztat zadań</span>
             </button>
             <button
               type="button"
@@ -188,29 +266,40 @@ export function App() {
               }`}
             >
               <GitBranch className="h-3.5 w-3.5" />
-              <span>Graf zależności (DAG)</span>
+              <span>Graf DAG</span>
             </button>
           </nav>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={theme === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny"}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-        >
-          {theme === "dark" ? (
-            <>
-              <Sun className="h-3.5 w-3.5 text-amber-400" />
-              <span className="hidden sm:inline">Tryb jasny</span>
-            </>
-          ) : (
-            <>
-              <Moon className="h-3.5 w-3.5 text-indigo-600" />
-              <span className="hidden sm:inline">Tryb ciemny</span>
-            </>
-          )}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleOpenGlobalScratchpad}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/80 px-2.5 py-1.5 text-xs font-medium text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-200 dark:hover:bg-indigo-500/25"
+          >
+            <NotebookPen className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Brudnopis</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Przełącz na tryb jasny" : "Przełącz na tryb ciemny"}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            {theme === "dark" ? (
+              <>
+                <Sun className="h-3.5 w-3.5 text-amber-400" />
+                <span className="hidden sm:inline">Tryb jasny</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                <span className="hidden sm:inline">Tryb ciemny</span>
+              </>
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Main Content Area */}
@@ -234,6 +323,7 @@ export function App() {
           <div className="hidden w-72 shrink-0 lg:block">
             <SidebarTree
               manifest={manifest}
+              progress={progress}
               selectedTopicId={selectedTopicId}
               onSelectTopic={handleSelectTopic}
               onOpenDag={handleOpenDag}
@@ -246,6 +336,7 @@ export function App() {
               <div className="w-72 max-w-[82vw] shadow-xl">
                 <SidebarTree
                   manifest={manifest}
+                  progress={progress}
                   selectedTopicId={selectedTopicId}
                   onSelectTopic={handleSelectTopic}
                   onOpenDag={handleOpenDag}
@@ -268,18 +359,55 @@ export function App() {
                 selectedTopicId={selectedTopicId}
                 onSelectTopic={handleSelectTopic}
               />
+            ) : view === "workbench" ? (
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                    Ładowanie Warsztatu zadań i edytora MathLive...
+                  </div>
+                }
+              >
+                <ExerciseWorkbench
+                  manifest={manifest}
+                  selectedTopicId={selectedTopicId}
+                  progress={progress}
+                  onProgressRefresh={refreshProgress}
+                  onOpenTheory={handleSelectTopic}
+                  onOpenScratchpad={({ exerciseScopeId, topicScopeId, onTransfer }) => {
+                    setScratchpadContext({ exerciseScopeId, topicScopeId, onTransfer });
+                    setScratchpadOpen(true);
+                  }}
+                />
+              </Suspense>
             ) : (
               <TheoryReader
                 manifest={manifest}
                 topic={topicData}
+                topicProgress={
+                  selectedTopicId ? (progress?.topics[selectedTopicId] ?? null) : null
+                }
                 loading={topicLoading}
                 error={topicError}
                 onSelectTopic={handleSelectTopic}
+                onOpenWorkbench={(tid) => handleOpenWorkbench(tid)}
                 onOpenDag={handleOpenDag}
               />
             )}
           </main>
         </div>
+      )}
+
+      {/* Lazy-Loaded Slide-Over Math Scratchpad Drawer */}
+      {scratchpadOpen && (
+        <Suspense fallback={null}>
+          <MathScratchpadDrawer
+            open={scratchpadOpen}
+            onClose={() => setScratchpadOpen(false)}
+            exerciseScopeId={scratchpadContext.exerciseScopeId}
+            topicScopeId={scratchpadContext.topicScopeId}
+            onTransferToAnswer={scratchpadContext.onTransfer}
+          />
+        </Suspense>
       )}
     </div>
   );

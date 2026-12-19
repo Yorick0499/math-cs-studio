@@ -11,6 +11,8 @@ export default defineConfig({
           react: ["react", "react-dom"],
           katex: ["katex", "rehype-katex"],
           mdx: ["@mdx-js/mdx", "remark-gfm", "remark-math"],
+          mathlive: ["mathlive"],
+          mafs: ["mafs"],
         },
       },
     },
