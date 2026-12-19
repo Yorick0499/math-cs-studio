@@ -1,0 +1,52 @@
+# Local-only developer bootstrap prompts (NEVER commit or push)
+MASTER_PROMPT.md
+INIT_PROMPT.md
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases & runtime data
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Lean 4
+.lake/
+lean-workspace/.lake/
+*.olean
+*.ilean
+*.trace
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
