@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Milestone-M5%20Code%20Playground-38BDF8?style=flat-square&logo=github" alt="Milestone M5" />
+  <img src="https://img.shields.io/badge/Milestone-M6%20Complete%20(M0%E2%80%93M6)-10B981?style=flat-square&logo=github" alt="Milestone M6 Complete" />
   <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=white" alt="Frontend Stack" />
   <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.12-009688?style=flat-square&logo=fastapi&logoColor=white" alt="Backend Stack" />
   <img src="https://img.shields.io/badge/Storage-Local%20SQLite-FBBF24?style=flat-square&logo=sqlite&logoColor=black" alt="Local SQLite" />
@@ -109,7 +109,11 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 | **M3** | Interactive 2D/3D Geometry (`Mafs`, `JSXGraph`, `R3F` demand-mode), `geometry_verifier.py` & Sketchpad | **Done** |
 | **M4** | Lean 4 Proof Engine (`lean_verifier.py`, graceful degradation), Monaco + Tactic Infoview & Sandbox | **Done** |
 | **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | **Done** |
-| **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | Planned |
+| **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | **Done** |
+
+### Included Reference Curriculum (9 Topics · 33 Exercises · Tiers 1–4)
+- **Mathematics (`content/math/`):** *Logika formalna i dowody w Lean 4*, *Funkcje i odwzorowania*, *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* (with JSXGraph tangent + Core Lean 4 proof) → *Całka nieoznaczona i oznaczona*, *Granica funkcji*, and *Wektory i geometria w R² i R³*.
+- **Programming (`content/programming/`):** *NumPy i analiza wektorowa w praktyce* (Python + Matplotlib + Gram–Schmidt) and *Algorytmy, wejście stdin i zapytania SQL w piaskownicy* (Python, C++20, SQLite).
 
 ---
 
