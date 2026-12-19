@@ -1,0 +1,93 @@
+<Motivation title="Jak aktualizować wiedzę w obliczu niepewności — od testów medycznych po filtry spamu?">
+W XVII wieku Pierre de Fermat i Blaise Pascal sformalizowali gry losowe, a w 1933 roku Andriej Kołmogorow osadził teorię prawdopodobieństwa na ścisłym fundamencie teorii miary. Dziś **wnioskowanie bayesowskie (Bayesian Inference)** napędza diagnostykę medyczną, filtry antyspamowe, lokalizację robotów autonomicznych i klasyfikatory w uczeniu maszynowym.
+
+Ludzka intuicja zawodzi przy łączeniu rzadkich zdarzeń z niedoskonałymi testami (**błąd częstości bazowej — Base Rate Fallacy**): test o 95% czułości dla choroby dotykającej 1% populacji wciąż daje ponad 80% wyników fałszywie dodatnich! Ścisły aparat prawdopodobieństwa warunkowego i twierdzenia Bayesa eliminuje te złudzenia.
+</Motivation>
+
+<Intuition title="Warunkowanie jako zawężenie przestrzeni i aktualizacja a priori → a posteriori">
+Warunkowanie względem zdarzenia $B$ (przy $P(B) > 0$) oznacza zastąpienie całej przestrzeni zdarzeń $\Omega$ podzbiorem $B$ i przeskalowanie wszystkich pozostałych prawdopodobieństw przez $\frac{1}{P(B)}$, aby prawdopodobieństwo nowego „wszechświata” $B$ znów wynosiło $1$.
+
+W zadaniu diagnostycznym oznaczmy przez $x = P(C) \in [0, 1]$ **prawdopodobieństwo a priori (Prior Probability)** wystąpienia choroby, przez $s = P(+ \mid C)$ **czułość (Sensitivity)** testu, a przez $f = P(+ \mid C^c)$ odsetek wyników **fałszywie dodatnich (False Positive Rate)**. Wówczas **prawdopodobieństwo a posteriori (Posterior Probability)** po uzyskaniu wyniku dodatniego wynosi:
+
+$$P(C \mid +) = \frac{s \cdot x}{s \cdot x + f \cdot (1 - x)}.$$
+
+<MafsPlot
+  title="Prawdopodobieństwo a posteriori P(C | +) jako funkcja a priori x = P(C)"
+  fn="(s * x) / (s * x + f * (1 - x))"
+  xDomain={[0, 1]}
+  yDomain={[0, 1.1]}
+  interactivePoint={true}
+  sliders={[
+    { name: "s", label: "czułość s", min: 0.5, max: 1.0, step: 0.05, initial: 0.95 },
+    { name: "f", label: "fałsz. dod. f", min: 0.01, max: 0.3, step: 0.01, initial: 0.05 }
+  ]}
+  caption="Przesuwaj punkt po osi x = P(C). Zwróć uwagę na stromy spadek krzywej przy małych x (rzadka choroba) oraz jak silnie zmniejszenie odsetka fałszywie dodatnich f podnosi wiarygodność wyniku dodatniego."
+/>
+</Intuition>
+
+<FormalDef title="Aksjomatyka Kołmogorowa, prawdopodobieństwo warunkowe i niezależność">
+**Przestrzenią probabilistyczną (Probability Space)** nazywamy trójkę $(\Omega, \mathcal{F}, P)$, gdzie:
+
+- $\Omega \neq \emptyset$ jest **przestrzenią zdarzeń elementarnych (Sample Space)**,
+- $\mathcal{F} \subseteq 2^\Omega$ jest **$\sigma$-ciałem ($\sigma$-algebra)** zdarzeń (zawiera $\Omega$, jest zamknięte na dopełnienia i przeliczalne sumy),
+- $P \colon \mathcal{F} \to [0, 1]$ jest miarą spełniającą **aksjomaty Kołmogorowa (Kolmogorov Axioms)**:
+  1. $\forall A \in \mathcal{F},\; P(A) \ge 0$,
+  2. $P(\Omega) = 1$,
+  3. (**$\sigma$-addytywność / Countable Additivity**): dla dowolnego przeliczalnego ciągu parami rozłącznych zdarzeń $(A_n)_{n=1}^\infty \subseteq \mathcal{F}$ zachodzi $P\!\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty P(A_n)$.
+
+Bezpośrednim wnioskiem z aksjomatów są wzór na dopełnienie $P(A^c) = 1 - P(A)$ oraz **zasada włączania–wyłączania (Inclusion–Exclusion Principle)**: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
+
+Dla zdarzeń $A, B \in \mathcal{F}$ z $P(B) > 0$ definiujemy **prawdopodobieństwo warunkowe (Conditional Probability)**:
+
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}.$$
+
+Zdarzenia $A, B \in \mathcal{F}$ nazywamy **niezależnymi (Independent)**, jeśli $P(A \cap B) = P(A)\,P(B)$.
+</FormalDef>
+
+<Theorem title="Wzór na prawdopodobieństwo całkowite i twierdzenie Bayesa (Law of Total Probability & Bayes' Theorem)">
+Niech $\{H_1, \dots, H_n\} \subseteq \mathcal{F}$ będzie skończonym **rozbiciem (Partition)** przestrzeni $\Omega$, tzn. $H_i \cap H_j = \emptyset$ dla $i \neq j$, $\bigcup_{i=1}^n H_i = \Omega$ oraz $P(H_i) > 0$ dla każdego $i$. Wówczas dla dowolnego zdarzenia $A \in \mathcal{F}$:
+
+$$P(A) = \sum_{i=1}^{n} P(A \mid H_i)\, P(H_i).$$
+
+Ponadto, jeśli $P(A) > 0$, to dla każdego $k \in \{1, \dots, n\}$ zachodzi **twierdzenie Bayesa**:
+
+$$P(H_k \mid A) = \frac{P(A \mid H_k)\, P(H_k)}{\sum_{i=1}^{n} P(A \mid H_i)\, P(H_i)}.$$
+</Theorem>
+
+<Proof collapsible title="Dowód wzoru na prawdopodobieństwo całkowite i twierdzenia Bayesa">
+Ponieważ $\{H_1, \dots, H_n\}$ jest rozbiciem $\Omega$, zdarzenie $A$ rozkłada się na sumę parami rozłącznych zbiorów:
+
+$$A = A \cap \Omega = A \cap \left(\bigcup_{i=1}^{n} H_i\right) = \bigcup_{i=1}^{n} (A \cap H_i).$$
+
+Z addytywności miary probabilistycznej $P$ oraz definicji prawdopodobieństwa warunkowego $P(A \cap H_i) = P(A \mid H_i)\,P(H_i)$ otrzymujemy:
+
+$$P(A) = \sum_{i=1}^{n} P(A \cap H_i) = \sum_{i=1}^{n} P(A \mid H_i)\, P(H_i).$$
+
+Gdy $P(A) > 0$, wstawiamy ten wynik do mianownika definicji $P(H_k \mid A)$:
+
+$$P(H_k \mid A) = \frac{P(H_k \cap A)}{P(A)} = \frac{P(A \mid H_k)\, P(H_k)}{\sum_{i=1}^{n} P(A \mid H_i)\, P(H_i)}. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Rozłączność to NIE niezależność, a niezależność parami NIE gwarantuje niezależności zespołowej!">
+W rachunku prawdopodobieństwa najczęstsze są trzy błędy pojęciowe:
+
+1. **Zdarzenia rozłączne (Disjoint) vs niezależne (Independent):** Jeśli $P(A) > 0$, $P(B) > 0$ oraz $A \cap B = \emptyset$, to $P(A \cap B) = 0 \neq P(A)P(B) > 0$. Zdarzenia rozłączne o dodatnich prawdopodobieństwach są więc **maksymalnie zależne** (zajście jednego wyklucza drugie).
+2. **Przykład Bernsteina (Pairwise $\not\Rightarrow$ Mutual Independence):** W dwóch rzutach symetryczną monetą rozważmy $A$ = „orzeł w 1. rzucie”, $B$ = „orzeł w 2. rzucie” oraz $C$ = „oba rzuty dały ten sam wynik”. Każda para jest niezależna ($P(A\cap B) = P(A\cap C) = P(B\cap C) = \frac{1}{4} = \frac{1}{2}\cdot\frac{1}{2}$), lecz $P(A \cap B \cap C) = \frac{1}{4} \neq \frac{1}{8} = P(A)P(B)P(C)$.
+3. **Błąd prokuratora (Prosecutor's Fallacy):** Mylenie $P(A \mid B)$ z $P(B \mid A)$ — wysoka czułość testu $P(+ \mid C) = 0.95$ nie oznacza wysokiego $P(C \mid +)$, gdy zdarzenie $C$ jest rzadkie.
+</Pitfall>
+
+<WorkedExample title="Diagnostyka rzadkiej choroby — krok po kroku z twierdzenia Bayesa">
+Rzadka choroba dotyka $1\%$ populacji ($P(C) = 0.01$). Test przesiewowy wykrywa chorobę u $95\%$ chorych ($P(+ \mid C) = 0.95$), lecz daje wynik fałszywie dodatni u $5\%$ zdrowych ($P(+ \mid C^c) = 0.05$). Oblicz prawdopodobieństwo, że pacjent z dodatnim wynikiem testu jest rzeczywiście chory: $P(C \mid +)$.
+
+**Krok 1 (Rozbicie przestrzeni na hipotezy):** Zdarzenia $C$ (chory) oraz $C^c$ (zdrowy) tworzą rozbicie $\Omega$ o prawdopodobieństwach a priori $P(C) = 0.01$ oraz $P(C^c) = 0.99$.
+
+**Krok 2 (Prawdopodobieństwo całkowite wyniku dodatniego):**
+
+$$P(+) = P(+ \mid C)\,P(C) + P(+ \mid C^c)\,P(C^c) = 0.95 \cdot 0.01 + 0.05 \cdot 0.99 = 0.0095 + 0.0495 = 0.0590.$$
+
+**Krok 3 (Aktualizacja bayesowska):**
+
+$$P(C \mid +) = \frac{P(+ \mid C)\,P(C)}{P(+)} = \frac{0.0095}{0.0590} = \frac{19}{118} \approx 0.1610 \;(16.1\%).$$
+
+**Interpretacja strategiczna:** Ponieważ zdrowych jest $99$ razy więcej niż chorych, nawet niewielki odsetek $5\%$ fałszywych alarmów generuje ponad pięciokrotnie więcej dodatnich wyników niż prawdziwe przypadki choroby. Dlatego w medycynie po teście przesiewowym wykonuje się niezależny test potwierdzający (aktualizując a priori do $0.161$).
+</WorkedExample>

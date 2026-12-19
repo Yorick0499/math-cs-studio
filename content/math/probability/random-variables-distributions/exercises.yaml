@@ -1,0 +1,127 @@
+exercises:
+  - id: prob-rv-01
+    title: Wartość oczekiwana dyskretnej zmiennej losowej
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [wartosc-oczekiwana, zmienna-dyskretna]
+    prompt_mdx: "Dyskretna zmienna losowa $X$ przyjmuje wartości $-1, 2, 5$ z prawdopodobieństwami odpowiednio $P(X = -1) = \\frac{1}{4}$, $P(X = 2) = \\frac{1}{2}$ oraz $P(X = 5) = \\frac{1}{4}$. Oblicz wartość oczekiwaną $\\mathbb{E}[X]$."
+    hints:
+      - "Zastosuj definicję $\\mathbb{E}[X] = \\sum_k x_k P(X = x_k)$."
+      - "Policz sumę $(-1)\\cdot\\frac{1}{4} + 2\\cdot\\frac{1}{2} + 5\\cdot\\frac{1}{4}$."
+    solution_mdx: "Z definicji wartości oczekiwanej (zauważmy też symetrię rozkładu względem $2$):\n\n$$\\mathbb{E}[X] = (-1)\\cdot\\frac{1}{4} + 2\\cdot\\frac{1}{2} + 5\\cdot\\frac{1}{4} = -\\frac{1}{4} + 1 + \\frac{5}{4} = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "8/4"]
+      fail_cases: ["3", "1", "6"]
+
+  - id: prob-rv-02
+    title: Stała normalizacyjna funkcji gęstości (PDF)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [gestosc-prawdopodobienstwa, normalizacja, calka-oznaczona]
+    prompt_mdx: "Funkcja $f(x) = c(1 - x^2)$ dla $x \\in [-1, 1]$ oraz $f(x) = 0$ poza tym przedziałem jest gęstością prawdopodobieństwa ciągłej zmiennej losowej $X$. Wyznacz stałą normalizacyjną $c$."
+    hints:
+      - "Każda gęstość musi spełniać warunek normalizacji $\\int_{-1}^{1} c(1 - x^2)\\,dx = 1$."
+      - "Funkcja $1 - x^2$ jest parzysta, więc $\\int_{-1}^{1}(1 - x^2)\\,dx = 2\\int_{0}^{1}(1 - x^2)\\,dx = 2\\left(1 - \\frac{1}{3}\\right) = \\frac{4}{3}$."
+    solution_mdx: "Z warunku całkowania gęstości do jedności:\n\n$$1 = c \\int_{-1}^{1} (1 - x^2)\\,dx = c \\left[x - \\frac{x^3}{3}\\right]_{-1}^{1} = c \\cdot \\frac{4}{3} \\implies c = \\frac{3}{4}.$$"
+    expected:
+      expression: "3/4"
+    regression:
+      pass_cases: ["3/4", "0.75"]
+      fail_cases: ["4/3", "3/2", "1/2"]
+
+  - id: prob-rv-03
+    title: Wariancja transformacji afinicznej zmiennej dwumianowej
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [rozklad-dwumianowy, wariancja, skalowanie-wariancji]
+    prompt_mdx: "Zmienna losowa $X$ ma rozkład dwumianowy $X \\sim \\operatorname{Bin}\\!\\left(12, \\frac{1}{3}\\right)$. Niech $Y = 3X - 5$. Oblicz dokładną wariancję $\\operatorname{Var}(Y)$."
+    hints:
+      - "Dla rozkładu dwumianowego $\\operatorname{Bin}(n, p)$ wariancja wynosi $\\operatorname{Var}(X) = n p (1 - p)$."
+      - "Pamiętaj o kwadratowym skalowaniu wariancji: $\\operatorname{Var}(aX + b) = a^2 \\operatorname{Var}(X)$ (przesunięcie $-5$ nie zmienia wariancji!)."
+    solution_mdx: "Najpierw wyznaczamy wariancję $X$: $\\operatorname{Var}(X) = 12 \\cdot \\frac{1}{3} \\cdot \\left(1 - \\frac{1}{3}\\right) = \\frac{8}{3}$. Następnie korzystamy z własności $\\operatorname{Var}(3X - 5) = 3^2 \\operatorname{Var}(X)$:\n\n$$\\operatorname{Var}(Y) = 9 \\cdot \\frac{8}{3} = 24.$$"
+    expected:
+      expression: "24"
+    regression:
+      pass_cases: ["24", "9 * 8/3"]
+      fail_cases: ["8", "19", "8/3"]
+
+  - id: prob-rv-04
+    title: Funkcja przeżycia rozkładu wykładniczego Exp(a)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [rozklad-wykladniczy, dystrybuanta, calka-niewlasciwa]
+    prompt_mdx: "Czas bezawaryjnej pracy podzespołu ma rozkład wykładniczy $T \\sim \\operatorname{Exp}(a)$ o gęstości $f(u) = a e^{-au}$ dla $u \\ge 0$ (gdzie $a > 0$). Wyznacz prawdopodobieństwo przeżycia $P(T > t)$ dla $t \\ge 0$ jako wyrażenie zmiennych $a$ i $t$ (użyj zapisu `exp(...)`)."
+    hints:
+      - "Skorzystaj z definicji $P(T > t) = 1 - F_T(t) = \\int_{t}^{\\infty} a e^{-au}\\,du$."
+      - "Funkcją pierwotną dla $a e^{-au}$ względem $u$ jest $-e^{-au}$."
+    solution_mdx: "Całkując gęstość na przedziale $[t, \\infty)$ (przy $a > 0$ zachodzi $\\lim_{u \\to \\infty} e^{-au} = 0$):\n\n$$P(T > t) = \\int_{t}^{\\infty} a e^{-au}\\,du = \\Big[-e^{-au}\\Big]_{t}^{\\infty} = 0 - (-e^{-at}) = e^{-at}.$$\n\n(Stąd wynika słynna własność braku pamięci rozkładu wykładniczego: $P(T > t + s \\mid T > t) = P(T > s)$.)"
+    expected:
+      expression: "exp(-a*t)"
+    regression:
+      pass_cases: ["exp(-a*t)", "exp(-t*a)"]
+      fail_cases: ["1 - exp(-a*t)", "a*exp(-a*t)", "exp(a*t)"]
+
+  - id: prob-rv-05
+    title: Wariancja ciągłej zmiennej losowej f(x) = 2x na [0, 1]
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [wariancja, drugi-moment, wzor-koeniga-huygensa]
+    prompt_mdx: "Ciągła zmienna losowa $X$ ma gęstość $f(x) = 2x$ dla $x \\in [0, 1]$ oraz $f(x) = 0$ poza tym przedziałem. Oblicz dokładną wariancję $\\operatorname{Var}(X)$."
+    hints:
+      - "Zastosuj wzór Koeniga–Huygensa: $\\operatorname{Var}(X) = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$."
+      - "Oblicz oba momenty przez całkowanie: $\\mathbb{E}[X] = \\int_0^1 2x^2\\,dx$ oraz $\\mathbb{E}[X^2] = \\int_0^1 2x^3\\,dx$."
+      - "Otrzymasz $\\mathbb{E}[X] = \\frac{2}{3}$ i $\\mathbb{E}[X^2] = \\frac{1}{2}$ — sprowadź różnicę $\\frac{1}{2} - \\frac{4}{9}$ do mianownika $18$."
+    solution_mdx: "Liczymy pierwszy i drugi moment zwykły:\n\n$$\\mathbb{E}[X] = \\int_0^1 2x^2\\,dx = \\frac{2}{3}, \\qquad \\mathbb{E}[X^2] = \\int_0^1 2x^3\\,dx = \\frac{1}{2}.$$\n\nZe wzoru Koeniga–Huygensa:\n\n$$\\operatorname{Var}(X) = \\frac{1}{2} - \\left(\\frac{2}{3}\\right)^2 = \\frac{1}{2} - \\frac{4}{9} = \\frac{9 - 8}{18} = \\frac{1}{18}.$$"
+    expected:
+      expression: "1/18"
+    regression:
+      pass_cases: ["1/18", "1/2 - 4/9"]
+      fail_cases: ["1/12", "2/3", "1/2"]
+
+  - id: prob-rv-06
+    title: Minimalna liczność próby z nierówności Czebyszewa
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [nierownosc-czebyszewa, srednia-z-proby, koncentracja-miary]
+    prompt_mdx: "Niech $X_1, \\dots, X_n$ będą niezależnymi zmiennymi losowymi o tym samym rozkładzie ze średnią $\\mu$ i wariancją $\\sigma^2 = 9$, a $\\bar{X}_n = \\frac{1}{n}\\sum_{i=1}^n X_i$ oznacza średnią z próby. Wyznacz minimalną liczbę obserwacji $n \\in \\mathbb{N}$, dla której **nierówność Czebyszewa** gwarantuje $P(|\\bar{X}_n - \\mu| \\ge 0.5) \\le 0.04$."
+    hints:
+      - "Z niezależności zmiennych wariancja średniej z próby wynosi $\\operatorname{Var}(\\bar{X}_n) = \\frac{\\sigma^2}{n} = \\frac{9}{n}$."
+      - "Wstaw $\\operatorname{Var}(\\bar{X}_n) = \\frac{9}{n}$ oraz $\\varepsilon = 0.5 = \\frac{1}{2}$ do nierówności Czebyszewa: $P(|\\bar{X}_n - \\mu| \\ge \\varepsilon) \\le \\frac{\\operatorname{Var}(\\bar{X}_n)}{\\varepsilon^2}$."
+      - "Rozwiąż nierówność $\\frac{9/n}{1/4} = \\frac{36}{n} \\le 0.04 = \\frac{1}{25}$."
+    solution_mdx: "Ponieważ $X_1, \\dots, X_n$ są niezależne, mamy $\\mathbb{E}[\\bar{X}_n] = \\mu$ oraz $\\operatorname{Var}(\\bar{X}_n) = \\frac{1}{n^2}\\sum_{i=1}^n \\sigma^2 = \\frac{9}{n}$. Nierówność Czebyszewa dla $\\varepsilon = \\frac{1}{2}$ daje:\n\n$$P\\!\\left(|\\bar{X}_n - \\mu| \\ge \\frac{1}{2}\\right) \\le \\frac{9/n}{(1/2)^2} = \\frac{36}{n}.$$\n\nŻądamy $\\frac{36}{n} \\le 0.04 = \\frac{1}{25} \\iff n \\ge 36 \\cdot 25 = 900$. Minimalna liczność próby to $n = 900$."
+    expected:
+      expression: "900"
+    regression:
+      pass_cases: ["900", "36 * 25"]
+      fail_cases: ["225", "450", "3600"]
+
+  - id: prob-rv-07
+    title: Formalny dowód tożsamości Koeniga–Huygensa dla wariancji (Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [wariancja, wzor-koeniga-huygensa, dowod-formalny, lean4]
+    prompt_mdx: "Dla symetrycznej zmiennej losowej przyjmującej dwie wartości $x, y \\in \\mathbb{Z}$ (z prawdopodobieństwem $\\frac{1}{2}$ każda) średnia wynosi $m = \\frac{x+y}{2}$, a wariancja spełnia przeskalowaną tożsamość Koeniga–Huygensa: $(x - y)^2 + (x + y)^2 = 2(x^2 + y^2)$ (równoważnie $4\\operatorname{Var}(X) = 4\\mathbb{E}[X^2] - 4(\\mathbb{E}[X])^2$). Udowodnij tę tożsamość formalnie w **Core Lean 4** bez `sorry`."
+    hints:
+      - "Rozwiń iloczyn `(x - y) * (x - y)` za pomocą `Int.sub_mul` oraz `Int.mul_sub`."
+      - "Rozwiń iloczyn `(x + y) * (x + y)` za pomocą `Int.add_mul` oraz `Int.mul_add`."
+      - "Po pełnym rozwinięciu (`rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_add]`) wyrazy mieszane `x * y` i `y * x` znoszą się liniowo — zamknij dowód taktyką `omega`."
+    solution_mdx: "W Core Lean 4 rozbicie rozdzielności w obu kwadratach odsłania liniowe kasowanie wyrazów mieszanych `x * y` oraz `y * x`, co zamyka taktyka `omega`:\n\n```lean\ntheorem variance_koenig_huygens_two_point (x y : Int) :\n    (x - y) * (x - y) + (x + y) * (x + y) = 2 * (x * x + y * y) := by\n  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_add]\n  omega\n```"
+    workspace:
+      template_file: proofs/variance_identity.lean
+    expected:
+      theorem_name: variance_koenig_huygens_two_point
+      theorem_signature: "theorem variance_koenig_huygens_two_point (x y : Int) : (x - y) * (x - y) + (x + y) * (x + y) = 2 * (x * x + y * y)"
+    regression:
+      pass_cases:
+        - "theorem variance_koenig_huygens_two_point (x y : Int) :\n    (x - y) * (x - y) + (x + y) * (x + y) = 2 * (x * x + y * y) := by\n  rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_add]\n  omega\n"
+      fail_cases:
+        - "theorem variance_koenig_huygens_two_point (x y : Int) :\n    (x - y) * (x - y) + (x + y) * (x + y) = 2 * (x * x + y * y) := by\n  sorry\n"

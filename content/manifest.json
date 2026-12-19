@@ -76,13 +76,13 @@
       "slug": "probability",
       "title": "Rachunek prawdopodobieństwa (Probability)",
       "order": 6,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 2,
+      "exercise_count": 14,
       "tiers": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 2
       }
     },
     {
@@ -393,6 +393,66 @@
       "has_lean_proofs": false
     },
     {
+      "id": "math/probability/probability-spaces-bayes",
+      "title": "Przestrzeń probabilistyczna, prawdopodobieństwo warunkowe i twierdzenie Bayesa (Probability Spaces & Bayes' Theorem)",
+      "domain": "math",
+      "section": "probability",
+      "order": 1,
+      "summary": "Aksjomatyka Kołmogorowa, własności miary probabilistycznej, zasada włączania–wyłączania, prawdopodobieństwo warunkowe, niezależność zdarzeń, wzór na prawdopodobieństwo całkowite oraz twierdzenie Bayesa.",
+      "prerequisites": [
+        "math/algebra/functions-intro"
+      ],
+      "estimated_minutes": 55,
+      "tags": [
+        "prawdopodobienstwo",
+        "kolmogorow",
+        "bayes",
+        "niezaleznosc",
+        "warunkowe",
+        "lean4"
+      ],
+      "path": "math/probability/probability-spaces-bayes",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
+      "id": "math/probability/random-variables-distributions",
+      "title": "Zmienne losowe, wartość oczekiwana i rozkłady (Random Variables & Distributions)",
+      "domain": "math",
+      "section": "probability",
+      "order": 2,
+      "summary": "Zmienne losowe dyskretne i ciągłe, dystrybuanta (CDF), gęstość prawdopodobieństwa (PDF), wartość oczekiwana, wariancja, rozkład dwumianowy, wykładniczy i normalny oraz nierówności Markowa i Czebyszewa.",
+      "prerequisites": [
+        "math/probability/probability-spaces-bayes",
+        "math/calculus/integrals"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "prawdopodobienstwo",
+        "zmienne-losowe",
+        "wartosc-oczekiwana",
+        "wariancja",
+        "rozklad-normalny",
+        "czebyszew",
+        "lean4"
+      ],
+      "path": "math/probability/random-variables-distributions",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
       "id": "programming/python/numpy-vector-analysis",
       "title": "NumPy i analiza wektorowa w praktyce (NumPy & Vector Analysis)",
       "domain": "programming",
@@ -449,13 +509,13 @@
     }
   ],
   "stats": {
-    "total_topics": 11,
-    "total_exercises": 47,
+    "total_topics": 13,
+    "total_exercises": 61,
     "tier_totals": {
-      "1": 13,
-      "2": 14,
-      "3": 11,
-      "4": 9
+      "1": 17,
+      "2": 18,
+      "3": 15,
+      "4": 11
     }
   }
 }

@@ -1,0 +1,127 @@
+exercises:
+  - id: prob-sp-01
+    title: Zasada włączania–wyłączania dla dwóch zdarzeń
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [aksjomaty-kolmogorowa, wlaczanie-wylaczanie]
+    prompt_mdx: "Dla zdarzeń $A, B \\in \\mathcal{F}$ wiadomo, że $P(A) = \\frac{3}{5}$, $P(B) = \\frac{1}{2}$ oraz $P(A \\cap B) = \\frac{1}{5}$. Oblicz $P(A \\cup B)$."
+    hints:
+      - "Zastosuj zasadę włączania–wyłączania: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$."
+      - "Sprowadź ułamki $\\frac{3}{5} + \\frac{1}{2} - \\frac{1}{5}$ do wspólnego mianownika $10$."
+    solution_mdx: "Z zasady włączania–wyłączania odejmujemy część wspólną policzoną dwukrotnie:\n\n$$P(A \\cup B) = \\frac{3}{5} + \\frac{1}{2} - \\frac{1}{5} = \\frac{2}{5} + \\frac{1}{2} = \\frac{9}{10}.$$"
+    expected:
+      expression: "9/10"
+    regression:
+      pass_cases: ["9/10", "0.9", "3/5 + 1/2 - 1/5"]
+      fail_cases: ["11/10", "4/5", "7/10"]
+
+  - id: prob-sp-02
+    title: Prawdopodobieństwo warunkowe w rzucie dwiema kostkami
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [prawdopodobienstwo-warunkowe, przestrzen-klasyczna]
+    prompt_mdx: "Rzucamy dwiema uczciwymi kostkami sześciennymi. Niech $B$ oznacza zdarzenie „suma oczek wynosi $8$”, a $A$ zdarzenie „na co najmniej jednej kostce wypadło $6$”. Oblicz $P(A \\mid B)$."
+    hints:
+      - "Wypisz wszystkie pary uporządkowane $(k_1, k_2)$ należące do zdarzenia warunkującego $B$ (suma równa $8$)."
+      - "W zbiorze $B = \\{(2,6), (3,5), (4,4), (5,3), (6,2)\\}$ policz, ile par spełnia warunek $A$."
+    solution_mdx: "Zdarzenie $B$ składa się z $5$ jednakowo prawdopodobnych wyników: $(2,6), (3,5), (4,4), (5,3), (6,2)$. Spośród nich dokładnie $2$ zawierają szóstkę: $(2,6)$ oraz $(6,2)$. Stąd:\n\n$$P(A \\mid B) = \\frac{|A \\cap B|}{|B|} = \\frac{2}{5}.$$"
+    expected:
+      expression: "2/5"
+    regression:
+      pass_cases: ["2/5", "0.4"]
+      fail_cases: ["1/18", "1/5", "2/36"]
+
+  - id: prob-sp-03
+    title: Niezawodność układu równoległego niezależnych serwerów
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [niezaleznosc-zdarzen, zdarzenie-przeciwne]
+    prompt_mdx: "Trzy niezależnie działające serwery zapasowe są sprawne odpowiednio z prawdopodobieństwami $p_1 = \\frac{1}{2}$, $p_2 = \\frac{2}{3}$ oraz $p_3 = \\frac{3}{4}$. Usługa działa, gdy sprawny jest **co najmniej jeden** serwer. Oblicz prawdopodobieństwo, że usługa działa."
+    hints:
+      - "Przejdź do zdarzenia przeciwnego: usługa nie działa wtedy i tylko wtedy, gdy zawodzą **wszystkie trzy** serwery jednocześnie."
+      - "Z niezależności zdarzeń $P(\\text{wszystkie zawiodą}) = (1 - p_1)(1 - p_2)(1 - p_3)$."
+    solution_mdx: "Prawdopodobieństwa awarii poszczególnych serwerów wynoszą $1 - \\frac{1}{2} = \\frac{1}{2}$, $1 - \\frac{2}{3} = \\frac{1}{3}$ oraz $1 - \\frac{3}{4} = \\frac{1}{4}$. Z niezależności:\n\n$$P(\\text{usługa działa}) = 1 - \\frac{1}{2}\\cdot\\frac{1}{3}\\cdot\\frac{1}{4} = 1 - \\frac{1}{24} = \\frac{23}{24}.$$"
+    expected:
+      expression: "23/24"
+    regression:
+      pass_cases: ["23/24", "1 - 1/24"]
+      fail_cases: ["1/24", "1/4", "11/12"]
+
+  - id: prob-sp-04
+    title: Twierdzenie Bayesa dla dwóch linii produkcyjnych
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [twierdzenie-bayesa, prawdopodobienstwo-calkowite]
+    prompt_mdx: "Fabryka $F_1$ dostarcza $60\\%$ układów scalonych (z czego $2\\%$ jest wadliwych), a fabryka $F_2$ pozostałe $40\\%$ (z czego $5\\%$ jest wadliwych). Losowo wybrany układ okazał się wadliwy ($W$). Oblicz dokładne prawdopodobieństwo a posteriori $P(F_1 \\mid W)$."
+    hints:
+      - "Oblicz najpierw prawdopodobieństwo całkowite wadliwości: $P(W) = P(W \\mid F_1)P(F_1) + P(W \\mid F_2)P(F_2)$."
+      - "Wstaw wynik do wzoru Bayesa: $P(F_1 \\mid W) = \\frac{0.02 \\cdot 0.60}{P(W)}$ i skróć ułamek."
+    solution_mdx: "Ze wzoru na prawdopodobieństwo całkowite:\n\n$$P(W) = 0.02 \\cdot 0.60 + 0.05 \\cdot 0.40 = 0.012 + 0.020 = 0.032.$$\n\nStąd na mocy twierdzenia Bayesa:\n\n$$P(F_1 \\mid W) = \\frac{0.012}{0.032} = \\frac{12}{32} = \\frac{3}{8}.$$"
+    expected:
+      expression: "3/8"
+    regression:
+      pass_cases: ["3/8", "0.375", "12/32"]
+      fail_cases: ["5/8", "2/7", "3/5"]
+
+  - id: prob-sp-05
+    title: Aktualizacja bayesowska po dwóch rzutach monetą (symbolicznie)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [twierdzenie-bayesa, niezaleznosc-warunkowa, model-parametryczny]
+    prompt_mdx: "W pudełku są dwie monety: uczciwa $M_1$ ($P(O \\mid M_1) = \\frac{1}{2}$) oraz obciążona $M_2$ o prawdopodobieństwie orła $P(O \\mid M_2) = p \\in (0, 1)$. Wybieramy losowo jedną monetę (z prawdopodobieństwem $\\frac{1}{2}$) i wykonujemy nią **dwa niezależne rzuty**, uzyskując dwa orły ($OO$). Wyznacz $P(M_2 \\mid OO)$ jako wyrażenie zmiennej $p$."
+    hints:
+      - "Przy ustalonej monecie rzuty są niezależne, więc $P(OO \\mid M_1) = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ oraz $P(OO \\mid M_2) = p^2$."
+      - "Zastosuj twierdzenie Bayesa: czynnik $\\frac{1}{2}$ (równe prawdopodobieństwa a priori wyboru monety) skraca się w liczniku i mianowniku."
+      - "Pomnóż licznik i mianownik wyrażenia $\\frac{p^2}{1/4 + p^2}$ przez $4$."
+    solution_mdx: "Z niezależności warunkowej rzutów $P(OO \\mid M_1) = \\frac{1}{4}$ oraz $P(OO \\mid M_2) = p^2$. Ponieważ $P(M_1) = P(M_2) = \\frac{1}{2}$, z twierdzenia Bayesa:\n\n$$P(M_2 \\mid OO) = \\frac{\\frac{1}{2} p^2}{\\frac{1}{2}\\cdot\\frac{1}{4} + \\frac{1}{2} p^2} = \\frac{p^2}{\\frac{1}{4} + p^2} = \\frac{4p^2}{1 + 4p^2}.$$\n\n(Sprawdzenie brzegowe: dla $p = \\frac{1}{2}$ dostajemy $\\frac{1}{2}$, zgodnie z symetrią dwóch identycznych monet.)"
+    expected:
+      expression: "4*p**2 / (1 + 4*p**2)"
+    regression:
+      pass_cases: ["4*p^2 / (4*p^2 + 1)", "p^2 / (p^2 + 1/4)"]
+      fail_cases: ["2*p / (1 + 2*p)", "p^2 / (1 + p^2)", "1 / (1 + 4*p^2)"]
+
+  - id: prob-sp-06
+    title: Parametr niezależności w zasadzie włączania–wyłączania
+    difficulty: 3
+    mode: equation_set
+    estimated_minutes: 7
+    concepts: [niezaleznosc-zdarzen, wlaczanie-wylaczanie, rownanie-kwadratowe]
+    prompt_mdx: "Dla zdarzeń $A, B \\in \\mathcal{F}$ zachodzą równości $P(A) = p$, $P(B) = 1 - p$ oraz $P(A \\cup B) = \\frac{13}{16}$, gdzie $p \\in (0, 1)$. Wyznacz wszystkie wartości parametru $p$, dla których zdarzenia $A$ i $B$ są **niezależne**. Podaj odpowiedzi oddzielone przecinkiem."
+    hints:
+      - "Jeśli $A$ i $B$ są niezależne, to $P(A \\cap B) = P(A)P(B) = p(1 - p)$."
+      - "Podstaw $P(A)$, $P(B)$ oraz $P(A \\cap B)$ do wzoru $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$."
+      - "Rozwiąż równanie kwadratowe $1 - p + p^2 = \\frac{13}{16}$, czyli $16p^2 - 16p + 3 = 0$."
+    solution_mdx: "Warunek niezależności daje $P(A \\cap B) = p(1 - p)$, więc z zasady włączania–wyłączania:\n\n$$\\frac{13}{16} = p + (1 - p) - p(1 - p) = 1 - p + p^2 \\iff 16p^2 - 16p + 3 = 0 \\iff (4p - 1)(4p - 3) = 0.$$\n\nObie wartości $p \\in \\left\\{\\frac{1}{4}, \\frac{3}{4}\\right\\}$ należą do przedziału $(0, 1)$ i spełniają warunki zadania."
+    expected:
+      solutions: ["1/4", "3/4"]
+    regression:
+      pass_cases: ["1/4, 3/4", "0.25, 0.75", "3/4, 1/4"]
+      fail_cases: ["1/4", "1/2, 3/4", "1/8, 7/8"]
+
+  - id: prob-sp-07
+    title: Formalny dowód zasady włączania–wyłączania i nierówności Boole'a (Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 9
+    concepts: [wlaczanie-wylaczanie, nierownosc-boolea, dowod-formalny, lean4]
+    prompt_mdx: "Dla skończonej przestrzeni zdarzeń rozbijmy $A \\cup B$ na trzy rozłączne składowe o licznościach `aOnly` $= |A \\setminus B|$, `ab` $= |A \\cap B|$ oraz `bOnly` $= |B \\setminus A|$. Udowodnij formalnie w **Core Lean 4** (bez `sorry`), że jednocześnie zachodzą tożsamość włączania–wyłączania `pUnion + ab = pA + pB` oraz nierówność Boole'a (podaddytywność) `pUnion ≤ pA + pB`."
+    hints:
+      - "Rozbij koniunkcję `∧` na dwa podcele za pomocą taktyki `constructor`."
+      - "Oba podcele wynikają bezpośrednio z liniowych założeń `hA`, `hB`, `hU` oraz nieujemności `ab : Nat`."
+      - "Możesz zamknąć oba podcele jedną linijką `constructor <;> omega` (lub dwoma wywołaniami `omega`)."
+    solution_mdx: "W Core Lean 4 rozbicie koniunkcji i liniowa arytmetyka na liczbach naturalnych (wykorzystująca `ab ≥ 0`) natychmiast zamykają dowód:\n\n```lean\ntheorem inclusion_exclusion_and_boole\n    (aOnly ab bOnly pA pB pUnion : Nat)\n    (hA : pA = aOnly + ab)\n    (hB : pB = bOnly + ab)\n    (hU : pUnion = aOnly + ab + bOnly) :\n    pUnion + ab = pA + pB ∧ pUnion ≤ pA + pB := by\n  constructor\n  · omega\n  · omega\n```"
+    workspace:
+      template_file: proofs/inclusion_exclusion.lean
+    expected:
+      theorem_name: inclusion_exclusion_and_boole
+      theorem_signature: "theorem inclusion_exclusion_and_boole (aOnly ab bOnly pA pB pUnion : Nat) (hA : pA = aOnly + ab) (hB : pB = bOnly + ab) (hU : pUnion = aOnly + ab + bOnly) : pUnion + ab = pA + pB ∧ pUnion ≤ pA + pB"
+    regression:
+      pass_cases:
+        - "theorem inclusion_exclusion_and_boole\n    (aOnly ab bOnly pA pB pUnion : Nat)\n    (hA : pA = aOnly + ab)\n    (hB : pB = bOnly + ab)\n    (hU : pUnion = aOnly + ab + bOnly) :\n    pUnion + ab = pA + pB ∧ pUnion ≤ pA + pB := by\n  constructor\n  · omega\n  · omega\n"
+      fail_cases:
+        - "theorem inclusion_exclusion_and_boole\n    (aOnly ab bOnly pA pB pUnion : Nat)\n    (hA : pA = aOnly + ab)\n    (hB : pB = bOnly + ab)\n    (hU : pUnion = aOnly + ab + bOnly) :\n    pUnion + ab = pA + pB ∧ pUnion ≤ pA + pB := by\n  sorry\n"

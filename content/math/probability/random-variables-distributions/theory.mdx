@@ -1,0 +1,92 @@
+<Motivation title="Jak zamienić losowy wynik doświadczenia w liczby, średnie i gwarancje ryzyka?">
+W inżynierii, finansach i informatyce rzadko interesuje nas abstrakcyjny opis zdarzenia $\omega \in \Omega$ — chcemy znać konkretne wielkości liczbowe: opóźnienie pakietu sieciowego, liczbę błędów bitowych, spodziewaną wypłatę polisy czy błąd metody Monte Carlo. **Zmienna losowa (Random Variable)** formalizuje to przejście od zdarzeń do liczb rzeczywistych.
+
+Aby opisać i kontrolować losowość bez analizy każdego pojedynczego wyniku, wprowadzamy **rozkład prawdopodobieństwa (Probability Distribution)**, jego środek ciężkości (**wartość oczekiwaną — Expectation**) oraz miarę rozproszenia (**wariancję — Variance**), które pozwalają dowodzić uniwersalnych gwarancji koncentracji.
+</Motivation>
+
+<Intuition title="Gęstość prawdopodobieństwa (PDF) i zachowanie pola pod krzywą Gaussa">
+Dla dyskretnej zmiennej losowej masa prawdopodobieństwa jest skupiona w pojedynczych punktach $p_k = P(X = x_k)$. Dla ciągłej zmiennej losowej prawdopodobieństwo pojedynczego punktu wynosi zawsze $P(X = x_0) = 0$, a prawdopodobieństwo trafienia w przedział $[a, b]$ jest **polem pod krzywą gęstości (Probability Density Function, PDF)**: $P(a \le X \le b) = \int_a^b f_X(x)\,dx$.
+
+Najważniejszym rozkładem ciągłym jest **rozkład normalny (Normal / Gaussian Distribution)** $\mathcal{N}(\mu, \sigma^2)$ o gęstości:
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right).$$
+
+Ponieważ całkowite pole pod wykresem musi zawsze wynosić $1$, zmniejszanie odchylenia standardowego $\sigma$ zwęża dzwon i jednocześnie wypycha jego szczyt w górę.
+
+<MafsPlot
+  title="Gęstość rozkładu normalnego N(m, s²) — wpływ średniej m i odchylenia s"
+  fn="2.718281828^(-(x - m)^2 / (2 * s^2)) / (s * 2.506628)"
+  xDomain={[-5, 5]}
+  yDomain={[-0.1, 1.0]}
+  interactivePoint={true}
+  sliders={[
+    { name: "m", label: "średnia m", min: -2.5, max: 2.5, step: 0.25, initial: 0 },
+    { name: "s", label: "odchylenie s", min: 0.5, max: 2.0, step: 0.1, initial: 1.0 }
+  ]}
+  caption="Zmieniaj m (przesunięcie środka ciężkości) i s (rozproszenie). Gdy s maleje do 0.5, maksimum gęstości rośnie niemal do 0.8, zachowując stałe pole całkowite równe 1."
+/>
+</Intuition>
+
+<FormalDef title="Zmienna losowa, dystrybuanta (CDF), gęstość (PDF), E[X] i Var(X)">
+Niech $(\Omega, \mathcal{F}, P)$ będzie przestrzenią probabilistyczną.
+
+1. **Zmienna losowa (Random Variable):** funkcja mierzalna $X \colon \Omega \to \mathbb{R}$ spełniająca $\forall x \in \mathbb{R},\; \{\omega \in \Omega \colon X(\omega) \le x\} \in \mathcal{F}$.
+2. **Dystrybuanta (Cumulative Distribution Function, CDF):** $F_X(x) = P(X \le x)$ dla $x \in \mathbb{R}$. Jest niemalejąca, prawostronnie ciągła oraz $\lim_{x \to -\infty} F_X(x) = 0$, $\lim_{x \to +\infty} F_X(x) = 1$.
+3. **Gęstość (PDF):** dla zmiennej absolutnie ciągłej funkcja $f_X \colon \mathbb{R} \to [0, \infty)$ taka, że $F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt$ oraz $\int_{-\infty}^{+\infty} f_X(t)\,dt = 1$.
+4. **Wartość oczekiwana (Expected Value / Mean):** przy założeniu $\mathbb{E}[|X|] < \infty$:
+   $$\mathbb{E}[X] = \sum_k x_k P(X = x_k) \quad (\text{dyskretna}), \qquad \mathbb{E}[X] = \int_{-\infty}^{+\infty} x\, f_X(x)\,dx \quad (\text{ciągła}).$$
+5. **Wariancja (Variance) i odchylenie standardowe (Standard Deviation):**
+   $$\operatorname{Var}(X) = \mathbb{E}\big[(X - \mathbb{E}[X])^2\big] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2, \qquad \sigma_X = \sqrt{\operatorname{Var}(X)}.$$
+
+Podstawowe rozkłady modelowe: **dwumianowy (Binomial)** $\operatorname{Bin}(n, p)$ ($\mathbb{E}[X] = np$, $\operatorname{Var}(X) = np(1 - p)$), **wykładniczy (Exponential)** $\operatorname{Exp}(a)$ ($f(t) = a e^{-at}$ dla $t \ge 0$, $\mathbb{E}[T] = \frac{1}{a}$, $\operatorname{Var}(T) = \frac{1}{a^2}$) oraz **normalny (Normal)** $\mathcal{N}(\mu, \sigma^2)$.
+</FormalDef>
+
+<Theorem title="Liniowość wartości oczekiwanej oraz nierówności Markowa i Czebyszewa">
+Dla całkowalnych zmiennych losowych $X, Y$ oraz stałych $a, b \in \mathbb{R}$ zachodzą:
+
+1. **Liniowość wartości oczekiwanej (Linearity of Expectation):** $\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]$ (bez założenia niezależności!). Jeśli ponadto $X, Y$ są niezależne, to $\operatorname{Var}(aX + bY) = a^2 \operatorname{Var}(X) + b^2 \operatorname{Var}(Y)$.
+2. **Nierówność Markowa (Markov's Inequality):** Jeśli $X \ge 0$ oraz $t > 0$, to:
+   $$P(X \ge t) \le \frac{\mathbb{E}[X]}{t}.$$
+3. **Nierówność Czebyszewa (Chebyshev's Inequality):** Jeśli $\mathbb{E}[X] = \mu$ oraz $\operatorname{Var}(X) = \sigma^2 < \infty$, to dla każdego $\varepsilon > 0$:
+   $$P(|X - \mu| \ge \varepsilon) \le \frac{\sigma^2}{\varepsilon^2}.$$
+</Theorem>
+
+<Proof collapsible title="Dowód nierówności Markowa i Czebyszewa">
+**Część 1 (Markow):** Niech $X \ge 0$ oraz $t > 0$. Oznaczmy przez $\mathbf{1}_{\{X \ge t\}}$ indykator zdarzenia $\{X \ge t\}$. Dla każdego $\omega \in \Omega$ zachodzi nierówność punktowa:
+
+$$X(\omega) \ge t \cdot \mathbf{1}_{\{X \ge t\}}(\omega)$$
+
+(gdy $X(\omega) \ge t$, prawa strona wynosi $t \le X(\omega)$; gdy $X(\omega) < t$, prawa strona wynosi $0 \le X(\omega)$). Biorąc wartość oczekiwaną obu stron i korzystając z monotoniczności $\mathbb{E}$ oraz $\mathbb{E}[\mathbf{1}_A] = P(A)$, otrzymujemy $\mathbb{E}[X] \ge t\, P(X \ge t)$, skąd $P(X \ge t) \le \frac{\mathbb{E}[X]}{t}$.
+
+**Część 2 (Czebyszew):** Stosujemy nierówność Markowa do nieujemnej zmiennej losowej $Y = (X - \mu)^2 \ge 0$ z progiem $t = \varepsilon^2 > 0$:
+
+$$P(|X - \mu| \ge \varepsilon) = P\big((X - \mu)^2 \ge \varepsilon^2\big) \le \frac{\mathbb{E}[(X - \mu)^2]}{\varepsilon^2} = \frac{\sigma^2}{\varepsilon^2}. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Gęstość może być większa od 1, wariancja nie jest liniowa, a E[X] może nie istnieć">
+Trzy najczęstsze pułapki w teorii zmiennych losowych:
+
+1. **Gęstość $f_X(x)$ NIE jest prawdopodobieństwem!** Dla rozkładu jednostajnego $U(0, \frac{1}{2})$ gęstość wynosi $f_X(x) = 2 > 1$ dla każdego $x \in (0, \frac{1}{2})$. Jedynymi warunkami są $f_X(x) \ge 0$ oraz $\int_{-\infty}^{+\infty} f_X(x)\,dx = 1$.
+2. **Skalowanie i dodawanie wariancji:** W przeciwieństwie do $\mathbb{E}[X]$, wariancja skaluje się **kwadratowo**: $\operatorname{Var}(aX + b) = a^2\operatorname{Var}(X)$ (przesunięcie $+b$ nie zmienia rozproszenia!). Dla zmiennych zależnych $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y)$ — dla $Y = -X$ mamy $\operatorname{Var}(X + Y) = 0$.
+3. **Nie każda zmienna ma wartość oczekiwaną:** Rozkład Cauchy'ego $f(x) = \frac{1}{\pi(1 + x^2)}$ jest symetryczny względem zera, ale całka $\int_{-\infty}^{+\infty} \frac{|x|}{\pi(1 + x^2)}\,dx = +\infty$ jest rozbieżna, więc $\mathbb{E}[X]$ nie istnieje!
+</Pitfall>
+
+<WorkedExample title="Normalizacja gęstości, dystrybuanta, E[X] i Var(X) dla rozkładu ciągłego">
+Zmienna losowa $X$ ma gęstość postaci $f(x) = c x^2$ dla $x \in [0, 2]$ oraz $f(x) = 0$ poza tym przedziałem. Wyznacz stałą $c$, dystrybuantę $F(x)$ na $[0, 2]$, wartość oczekiwaną $\mathbb{E}[X]$ oraz wariancję $\operatorname{Var}(X)$.
+
+**Krok 1 (Warunek normalizacji $\int_{-\infty}^{+\infty} f(x)\,dx = 1$):**
+
+$$1 = \int_0^2 c x^2\,dx = c \left[\frac{x^3}{3}\right]_0^2 = \frac{8}{3}c \implies c = \frac{3}{8}.$$
+
+**Krok 2 (Dystrybuanta na przedziale $[0, 2]$):**
+
+$$F(x) = \int_0^x \frac{3}{8} t^2\,dt = \frac{x^3}{8} \qquad (x \in [0, 2]).$$
+
+**Krok 3 (Wartość oczekiwana i drugi moment):**
+
+$$\mathbb{E}[X] = \int_0^2 x \cdot \frac{3}{8} x^2\,dx = \frac{3}{8}\left[\frac{x^4}{4}\right]_0^2 = \frac{3}{8}\cdot 4 = \frac{3}{2}, \qquad \mathbb{E}[X^2] = \int_0^2 x^2 \cdot \frac{3}{8} x^2\,dx = \frac{3}{8}\cdot\frac{32}{5} = \frac{12}{5}.$$
+
+**Krok 4 (Wariancja ze wzoru Koeniga–Huygensa):**
+
+$$\operatorname{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = \frac{12}{5} - \left(\frac{3}{2}\right)^2 = \frac{48 - 45}{20} = \frac{3}{20} = 0.15.$$
+</WorkedExample>
