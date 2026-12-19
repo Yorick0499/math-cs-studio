@@ -1,0 +1,137 @@
+exercises:
+  - id: tay-01
+    title: Granica z reguły de l'Hospitala (symbol 0/0)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [regula-de-lhospitala, granica-funkcji]
+    prompt_mdx: "Oblicz granicę $\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x}$."
+    hints:
+      - "Sprawdź, że dla $x \\to 0$ mamy symbol nieoznaczony $\\frac{0}{0}$."
+      - "Zastosuj regułę de l'Hospitala: zróżniczkuj osobno licznik $(e^{2x} - 1)' = 2e^{2x}$ i mianownik $(x)' = 1$."
+    solution_mdx: "Ponieważ jest to symbol nieoznaczony $\\frac{0}{0}$, stosujemy regułę de l'Hospitala:\n\n$$\\lim_{x \\to 0} \\frac{e^{2x} - 1}{x} = \\lim_{x \\to 0} \\frac{2e^{2x}}{1} = 2e^0 = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["1", "0", "exp(2)"]
+
+  - id: tay-02
+    title: Punkt z twierdzenia Lagrange'a o wartości średniej
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [twierdzenie-lagrangea, wartosc-srednia]
+    prompt_mdx: "Dla funkcji $f(x) = x^2$ na przedziale $[1, 5]$ wyznacz punkt $c \\in (1, 5)$ realizujący tezę twierdzenia Lagrange'a: $f'(c) = \\frac{f(5) - f(1)}{5 - 1}$."
+    hints:
+      - "Oblicz iloraz różnicowy $\\frac{5^2 - 1^2}{5 - 1} = \\frac{24}{4} = 6$."
+      - "Przyrównaj pochodną $f'(c) = 2c$ do wyznaczonego nachylenia siecznej."
+    solution_mdx: "Nachylenie siecznej wynosi $\\frac{25 - 1}{5 - 1} = 6$, a pochodna $f'(c) = 2c$. Z równania $2c = 6$ otrzymujemy $c = 3 \\in (1, 5)$."
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3"]
+      fail_cases: ["6", "2", "4"]
+
+  - id: tay-03
+    title: Dwukrotna reguła de l'Hospitala dla cos(2x)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [regula-de-lhospitala, trygonometria]
+    prompt_mdx: "Oblicz granicę $\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x^2}$."
+    hints:
+      - "Po pierwszym zastosowaniu reguły de l'Hospitala dostaniesz $\\lim_{x \\to 0} \\frac{2\\sin(2x)}{2x}$, co nadal ma postać $\\frac{0}{0}$."
+      - "Zastosuj regułę po raz drugi (lub skorzystaj z $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$)."
+    solution_mdx: "Stosując regułę de l'Hospitala dwukrotnie:\n\n$$\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x^2} = \\lim_{x \\to 0} \\frac{2\\sin(2x)}{2x} = \\lim_{x \\to 0} \\frac{4\\cos(2x)}{2} = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["1", "4", "1/2"]
+
+  - id: tay-04
+    title: Wielomian Maclaurina 2. stopnia dla e^(2x)
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [wielomian-maclaurina, wzor-taylora]
+    prompt_mdx: "Wyznacz wielomian Maclaurina drugiego stopnia $T_2(x)$ dla funkcji $f(x) = e^{2x}$ wokół punktu $x_0 = 0$."
+    hints:
+      - "Oblicz wartości w zerze: $f(0) = 1$, $f'(0) = 2$, $f''(0) = 4$."
+      - "Podstaw do wzoru $T_2(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2$."
+    solution_mdx: "Mamy $f(x) = e^{2x}$, $f'(x) = 2e^{2x}$, $f''(x) = 4e^{2x}$. W punkcie $x_0 = 0$ daje to $f(0) = 1$, $f'(0) = 2$, $f''(0) = 4$, skąd:\n\n$$T_2(x) = 1 + 2x + \\frac{4}{2}x^2 = 1 + 2x + 2x^2.$$"
+    expected:
+      expression: "1 + 2*x + 2*x**2"
+    regression:
+      pass_cases: ["1 + 2*x + 2*x^2", "2*x^2 + 2*x + 1"]
+      fail_cases: ["1 + 2*x + 4*x^2", "1 + x + x^2/2", "1 + 2*x + x^2"]
+
+  - id: tay-05
+    title: Punkty krytyczne wielomianu sześciennego
+    difficulty: 3
+    mode: equation_set
+    estimated_minutes: 6
+    concepts: [ekstrema-lokalne, punkty-krytyczne, monotonicznosc]
+    prompt_mdx: "Wyznacz wszystkie punkty krytyczne (stacjonarne, $f'(x) = 0$) funkcji $f(x) = x^3 - 3x^2 - 9x + 5$. Podaj rozwiązania oddzielone przecinkiem."
+    hints:
+      - "Oblicz pochodną $f'(x) = 3x^2 - 6x - 9$ i wyłącz $3$ przed nawias."
+      - "Rozwiąż równanie kwadratowe $x^2 - 2x - 3 = 0$."
+    solution_mdx: "Pochodna wynosi:\n\n$$f'(x) = 3x^2 - 6x - 9 = 3(x^2 - 2x - 3) = 3(x - 3)(x + 1).$$\n\nPunkty krytyczne to $x = -1$ (maksimum lokalne) oraz $x = 3$ (minimum lokalne)."
+    expected:
+      solutions: ["-1", "3"]
+    regression:
+      pass_cases: ["-1, 3", "3, -1"]
+      fail_cases: ["1, -3", "3", "-1"]
+
+  - id: tay-06
+    title: Wielomian Maclaurina 3. stopnia dla ln(1 + x)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [wielomian-maclaurina, wzor-taylora, logarytm]
+    prompt_mdx: "Wyznacz wielomian Maclaurina trzeciego stopnia $T_3(x)$ dla funkcji $f(x) = \\ln(1 + x)$ wokół punktu $x_0 = 0$."
+    hints:
+      - "Oblicz kolejne pochodne: $f'(x) = (1+x)^{-1}$, $f''(x) = -(1+x)^{-2}$, $f'''(x) = 2(1+x)^{-3}$."
+      - "Podstaw wartości w zerze $f(0) = 0, f'(0) = 1, f''(0) = -1, f'''(0) = 2$ do wzoru z silniami $1!, 2!, 3!$."
+    solution_mdx: "Z kolejnych pochodnych w $x_0 = 0$ mamy $f(0) = 0$, $f'(0) = 1$, $f''(0) = -1$, $f'''(0) = 2$. Zatem:\n\n$$T_3(x) = x - \\frac{1}{2}x^2 + \\frac{2}{6}x^3 = x - \\frac{x^2}{2} + \\frac{x^3}{3}.$$"
+    expected:
+      expression: "x - x**2/2 + x**3/3"
+    regression:
+      pass_cases: ["x - x^2/2 + x^3/3", "x - 0.5*x^2 + (1/3)*x^3"]
+      fail_cases: ["x + x^2/2 + x^3/3", "x - x^2/2 + x^3/6", "1 + x - x^2/2 + x^3/3"]
+
+  - id: tay-07
+    title: Granica z wykorzystaniem rozwinięcia Taylora dla sin(x)
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [wzor-taylora, granice-funkcji, reszta-peano]
+    prompt_mdx: "Oblicz dokładną granicę $\\lim_{x \\to 0} \\frac{\\sin(x) - x}{x^3}$."
+    hints:
+      - "Rozwiń $\\sin(x) = x - \\frac{x^3}{6} + o(x^3)$ wokół $x = 0$ (lub zastosuj trzykrotnie regułę de l'Hospitala)."
+      - "Po skróceniu $x - x$ w liczniku podziel przez $x^3$."
+    solution_mdx: "Korzystając z rozwinięcia Maclaurina $\\sin(x) = x - \\frac{x^3}{6} + o(x^3)$:\n\n$$\\lim_{x \\to 0} \\frac{\\left(x - \\frac{x^3}{6} + o(x^3)\\right) - x}{x^3} = \\lim_{x \\to 0} \\left(-\\frac{1}{6} + \\frac{o(x^3)}{x^3}\\right) = -\\frac{1}{6}.$$"
+    expected:
+      expression: "-1/6"
+    regression:
+      pass_cases: ["-1/6"]
+      fail_cases: ["1/6", "0", "-1/3"]
+
+  - id: tay-08
+    title: Optymalizacja objętości otwartego pudełka z arkusza 12×12
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [optymalizacja, ekstremum-globalne, zastosowania-pochodnych]
+    prompt_mdx: "Z kwadratowego arkusza kartonu o boku $12$ wycinamy w czterech narożnikach jednakowe kwadraty o boku $x \\in (0, 6)$ i zaginamy boki do góry, tworząc otwarte pudełko o objętości $V(x) = x(12 - 2x)^2$. Wyznacz **maksymalną możliwą objętość** tego pudełka."
+    hints:
+      - "Rozwiń $V(x) = 4x^3 - 48x^2 + 144x$ i oblicz pochodną $V'(x) = 12x^2 - 96x + 144$."
+      - "Wyznacz punkt krytyczny $x \\in (0, 6)$ z równania $12(x - 2)(x - 6) = 0$."
+      - "Oblicz wartość objętości $V(2) = 2 \\cdot (12 - 4)^2$."
+    solution_mdx: "Pochodna funkcji objętości $V(x) = 4x^3 - 48x^2 + 144x$ wynosi:\n\n$$V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6).$$\n\nW dziedzinie $x \\in (0, 6)$ jedynym punktem krytycznym jest $x = 2$ (ponieważ $V''(2) = 24(2) - 96 = -48 < 0$, jest to maksimum globalne). Maksymalna objętość to:\n\n$$V(2) = 2 \\cdot (12 - 4)^2 = 2 \\cdot 64 = 128.$$"
+    expected:
+      expression: "128"
+    regression:
+      pass_cases: ["128", "2*64"]
+      fail_cases: ["2", "64", "256"]

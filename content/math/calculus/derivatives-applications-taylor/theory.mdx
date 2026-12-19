@@ -1,0 +1,74 @@
+<Motivation title="Jak lokalna informacja o pochodnej steruje globalną optymalizacją i aproksymacją?">
+Sama umiejętność obliczania pochodnych to dopiero połowa historii — prawdziwa moc rachunku różniczkowego ujawnia się w **twierdzeniu Lagrange'a o wartości średniej (Mean Value Theorem)** i **wzorze Taylora (Taylor's Theorem)**. Pierwsze łączy znak pochodnej z globalną monotonicznością funkcji i pozwala optymalizować koszty, objętości czy funkcje straty. Drugie pokazuje, że każdą gładką funkcję ($\sin x, e^x, \ln(1+x)$) można lokalnie zastąpić prostym wielomianem o kontrolowanym błędzie.
+
+Na tych dwóch filarach opiera się analiza błędów metod numerycznych, przybliżenie małych kątów w fizyce ($\sin\theta \approx \theta$) oraz metoda Newtona–Raphsona.
+</Motivation>
+
+<Intuition title="Wielomian Taylora jako coraz dokładniejszy styczny wielomian oscylacyjny">
+Styczna w punkcie $x_0$, czyli $T_1(x) = f(x_0) + f'(x_0)(x - x_0)$, zgadza się z funkcją $f$ pod względem wartości i nachylenia. Dodając składnik kwadratowy $\frac{1}{2}f''(x_0)(x - x_0)^2$, dopasowujemy również **krzywiznę (Curvature)**; kolejne wyrazy dopasowują coraz wyższe pochodne, przyklejając wielomian do wykresu na coraz szerszym otoczeniu punktu $x_0$.
+
+Na poniższym wykresie widać przybliżenie funkcji $\cos(x)$ wielomianem Maclaurina z regulowanym współczynnikiem wyrazu czwartego rzędu (dla dokładnego wielomianu Maclaurina $c = \frac{1}{24} \approx 0{,}042$).
+
+<MafsPlot
+  title="Aproksymacja cos(x) wielomianem 1 - 0.5·x² + c·x⁴ (porównanie z dokładnym c = 1/24)"
+  fn="1 - 0.5 * x^2 + c * x^4"
+  xDomain={[-3.5, 3.5]}
+  yDomain={[-2, 2]}
+  interactivePoint={true}
+  sliders={[
+    { name: "c", label: "współczynnik c", min: 0.0, max: 0.1, step: 0.005, initial: 0.04 }
+  ]}
+  caption="Dla c = 0 mamy przybliżenie kwadratowe T₂(x) = 1 - x²/2 (odchyla się już przy |x| ≈ 1.5). Dla c ≈ 0.042 = 1/24 wielomian T₄(x) niemal pokrywa się z cos(x) aż do |x| ≈ 2.5."
+/>
+</Intuition>
+
+<FormalDef title="Punkty krytyczne, wypukłość i wielomian Taylora">
+Niech $f \colon (a, b) \to \mathbb{R}$ będzie funkcją różniczkowalną (odpowiednio $n$-krotnie różniczkowalną):
+1. **Punkt krytyczny / stacjonarny (Critical / Stationary Point):** punkt $c \in (a, b)$, w którym $f'(c) = 0$ lub $f'(c)$ nie istnieje.
+2. **Wypukłość (Convexity):** dwukrotnie różniczkowalna funkcja $f$ jest **wypukła (Convex)** na przedziale $I$, gdy $\forall x \in I,\; f''(x) \ge 0$, oraz **wklęsła (Concave)**, gdy $f''(x) \le 0$. Punkt, w którym $f$ zmienia kierunek wypukłości, nazywamy **punktem przegięcia (Inflection Point)**.
+3. **Wielomian Taylora stopnia $n$ (Taylor Polynomial)** funkcji $f$ w punkcie $x_0$:
+   $$T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k = f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \dots + \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n.$$
+   Dla $x_0 = 0$ mówimy o **wielomianie Maclaurina (Maclaurin Polynomial)**.
+</FormalDef>
+
+<Theorem title="Twierdzenie Lagrange'a (MVT), reguła de l'Hospitala i wzór Taylora">
+1. **Twierdzenie Lagrange'a o wartości średniej (Mean Value Theorem):** jeśli $f$ jest ciągła na $[a, b]$ i różniczkowalna na $(a, b)$, to istnieje $c \in (a, b)$ takie, że:
+   $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$
+2. **Reguła de l'Hospitala (L'Hôpital's Rule):** jeśli $\lim_{x \to x_0} f(x) = \lim_{x \to x_0} g(x) = 0$ (lub obie granice są $\pm\infty$), $g'(x) \neq 0$ w sąsiedztwie $x_0$ oraz istnieje granica $\lim_{x \to x_0} \frac{f'(x)}{g'(x)} = L$, to:
+   $$\lim_{x \to x_0} \frac{f(x)}{g(x)} = \lim_{x \to x_0} \frac{f'(x)}{g'(x)} = L.$$
+3. **Wzór Taylora z resztą Lagrange'a (Taylor's Theorem):** jeżeli $f \in C^{n+1}$ na przedziale zawierającym $x_0$ i $x$, to istnieje $\xi$ leżące między $x_0$ a $x$ takie, że:
+   $$f(x) = T_n(x) + R_n(x), \qquad R_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}.$$
+   W szczególności podstawowe rozwinięcia Maclaurina (z resztą Peano $o(x^n)$):
+   $$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + o(x^3), \qquad \sin x = x - \frac{x^3}{6} + o(x^4), \qquad \cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^5), \qquad \ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} + o(x^3).$$
+</Theorem>
+
+<Proof collapsible title="Dowód twierdzenia Lagrange'a z twierdzenia Rolle'a">
+Zdefiniujmy funkcję pomocniczą $h \colon [a, b] \to \mathbb{R}$, mierzącą pionową odległość wykresu $f$ od siecznej łączącej $(a, f(a))$ z $(b, f(b))$:
+
+$$h(x) = f(x) - f(a) - \frac{f(b) - f(a)}{b - a}(x - a).$$
+
+Funkcja $h$ jest ciągła na $[a, b]$, różniczkowalna na $(a, b)$ oraz spełnia $h(a) = 0$ i $h(b) = 0$. Na mocy **twierdzenia Rolle'a (Rolle's Theorem)** istnieje $c \in (a, b)$ takie, że $h'(c) = 0$. Obliczając pochodną:
+
+$$h'(c) = f'(c) - \frac{f(b) - f(a)}{b - a} = 0 \implies f'(c) = \frac{f(b) - f(a)}{b - a}. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Pułapki: nadużywanie reguły de l'Hospitala oraz mylenie punktu krytycznego z ekstremum">
+1. **Reguła de l'Hospitala działa TYLKO dla symboli $\frac{0}{0}$ i $\frac{\infty}{\infty}$:** dla granicy $\lim_{x \to 0} \frac{x + 1}{x + 2} = \frac{1}{2}$ ślepe zróżniczkowanie licznika i mianownika dałoby błędny wynik $\frac{1}{1} = 1$! Ponadto przed każdym kolejnym użyciem reguły trzeba ponownie zweryfikować, czy nadal mamy symbol nieoznaczony.
+2. **Warunek $f'(c) = 0$ nie wystarcza na ekstremum:** dla $f(x) = x^3$ mamy $f'(0) = 0$ i $f''(0) = 0$, ale w $x = 0$ funkcja jest ściśle rosnąca i ma punkt przegięcia, a nie ekstremum.
+3. **Ekstremum globalne na $[a, b]$ może leżeć na krańcach przedziału:** szukając maksimum i minimum funkcji ciągłej na przedziale domkniętym $[a, b]$, zawsze porównuj wartości w punktach krytycznych **oraz** w końcach $a$ i $b$.
+</Pitfall>
+
+<WorkedExample title="Obliczanie trudnej granicy metodą Taylora oraz zadanie optymalizacyjne">
+**Zadanie A:** Oblicz granicę $L = \lim_{x \to 0} \frac{\sin x - x + \frac{x^3}{6}}{x^5}$.
+
+**Rozwiązanie A:** Zamiast stosować regułę de l'Hospitala pięciokrotnie, rozwijamy $\sin x$ wzorem Maclaurina do rzędu $5$:
+$$\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} + o(x^5) = x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5).$$
+Po podstawieniu do licznika:
+$$L = \lim_{x \to 0} \frac{\frac{x^5}{120} + o(x^5)}{x^5} = \frac{1}{120}.$$
+
+**Zadanie B:** Z kwadratowego arkusza blachy o boku $6$ wycinamy w czterech rogach jednakowe kwadraty o boku $x \in (0, 3)$ i zaginamy boki, tworząc otwarte pudełko. Wyznacz $x$ maksymalizujące objętość.
+
+**Rozwiązanie B:** Objętość wynosi $V(x) = x(6 - 2x)^2 = 4x^3 - 24x^2 + 36x$. Różniczkujemy:
+$$V'(x) = 12x^2 - 48x + 36 = 12(x - 1)(x - 3).$$
+W przedziale $(0, 3)$ jedynym punktem krytycznym jest $x = 1$. Ponieważ $V''(1) = 24(1) - 48 = -24 < 0$, w punkcie $x = 1$ funkcja osiąga maksimum równe $V(1) = 1 \cdot 4^2 = 16$.
+</WorkedExample>

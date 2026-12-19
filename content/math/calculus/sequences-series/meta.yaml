@@ -1,0 +1,10 @@
+id: math/calculus/sequences-series
+title: Ciągi liczbowe, szeregi i kryteria zbieżności (Sequences & Series)
+domain: math
+section: calculus
+order: 4
+summary: Granica ciągu liczbowego, ciągi monotoniczne i ograniczone, liczba Eulera e, szeregi liczbowe i sumy częściowe, szereg geometryczny i harmoniczny, kryteria zbieżności (porównawcze, d'Alemberta, Cauchy'ego, Leibniza) oraz promień zbieżności szeregu potęgowego.
+prerequisites:
+  - math/calculus/limits-intro
+estimated_minutes: 60
+tags: [analiza, ciagi, szeregi, zbieznosc, kryterium-dalemberta, szeregi-potegowe]

@@ -1,0 +1,120 @@
+exercises:
+  - id: seq-01
+    title: Granica ciągu wymiernego przy n → ∞
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [granica-ciagu, ciagi-wymierne]
+    prompt_mdx: "Oblicz granicę ciągu $\\lim_{n \\to \\infty} \\frac{4n^2 - 3n + 1}{2n^2 + 5n - 7}$."
+    hints:
+      - "Podziel licznik i mianownik przez najwyższą potęgę mianownika, czyli $n^2$."
+      - "Wyrazy postaci $\\frac{c}{n}$ oraz $\\frac{c}{n^2}$ zbiegają do $0$ przy $n \\to \\infty$."
+    solution_mdx: "Dzieląc licznik i mianownik przez $n^2$:\n\n$$\\lim_{n \\to \\infty} \\frac{4 - \\frac{3}{n} + \\frac{1}{n^2}}{2 + \\frac{5}{n} - \\frac{7}{n^2}} = \\frac{4}{2} = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "4/2"]
+      fail_cases: ["4", "-1/7", "0"]
+
+  - id: seq-02
+    title: Suma zbieżnego szeregu geometrycznego
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [szereg-geometryczny, zbieznosc]
+    prompt_mdx: "Oblicz dokładną sumę szeregu geometrycznego $\\sum_{n=0}^{\\infty} 3 \\cdot \\left(\\frac{1}{4}\\right)^n$."
+    hints:
+      - "Sprawdź warunek zbieżności $|q| = \\frac{1}{4} < 1$."
+      - "Zastosuj wzór na sumę szeregu geometrycznego $S = \\frac{a_0}{1 - q}$ dla $a_0 = 3$ i $q = \\frac{1}{4}$."
+    solution_mdx: "Ponieważ $|q| = \\frac{1}{4} < 1$, szereg jest zbieżny do:\n\n$$S = \\frac{3}{1 - \\frac{1}{4}} = \\frac{3}{\\frac{3}{4}} = 4.$$"
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4", "3/(1 - 1/4)"]
+      fail_cases: ["3", "12", "4/3"]
+
+  - id: seq-03
+    title: Granica ciągu z liczbą Eulera e
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [liczba-eulera, granica-ciagu]
+    prompt_mdx: "Oblicz granicę $\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n}$. Wynik zapisz z użyciem `exp(...)` lub `e^...`."
+    hints:
+      - "Skorzystaj ze standardowej granicy $\\lim_{n \\to \\infty} \\left(1 + \\frac{a}{n}\\right)^n = e^a$."
+      - "Zapisz $\\left(1 + \\frac{3}{n}\\right)^{2n} = \\left[\\left(1 + \\frac{3}{n}\\right)^n\\right]^2$."
+    solution_mdx: "Korzystając z $\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^n = e^3$ oraz ciągłości funkcji kwadratowej:\n\n$$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n} = (e^3)^2 = e^6.$$"
+    expected:
+      expression: "exp(6)"
+    regression:
+      pass_cases: ["exp(6)", "E**6"]
+      fail_cases: ["exp(3)", "exp(5)", "6"]
+
+  - id: seq-04
+    title: Suma szeregu teleskopowego
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [szereg-teleskopowy, sumy-czesciowe]
+    prompt_mdx: "Oblicz dokładną sumę szeregu $\\sum_{n=1}^{\\infty} \\frac{2}{n(n + 1)}$."
+    hints:
+      - "Rozłóż wyraz ogólny: $\\frac{2}{n(n + 1)} = 2\\left(\\frac{1}{n} - \\frac{1}{n + 1}\\right)$."
+      - "Wyznacz $N$-tą sumę częściową $S_N = 2\\left(1 - \\frac{1}{N + 1}\\right)$ i przejdź do granicy $N \\to \\infty$."
+    solution_mdx: "Suma częściowa upraszcza się teleskopowo:\n\n$$S_N = 2\\sum_{n=1}^{N} \\left(\\frac{1}{n} - \\frac{1}{n + 1}\\right) = 2\\left(1 - \\frac{1}{N + 1}\\right) \\xrightarrow{N \\to \\infty} 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2"]
+      fail_cases: ["1", "4", "1/2"]
+
+  - id: seq-05
+    title: Granica z różnicą pierwiastków (symbol ∞ − ∞)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [granica-ciagu, sprzezenie, symbol-nieoznaczony]
+    prompt_mdx: "Oblicz granicę ciągu $\\lim_{n \\to \\infty} \\left(\\sqrt{n^2 + 6n} - n\\right)$."
+    hints:
+      - "Pomnóż i podziel wyrażenie przez sprzężenie $\\sqrt{n^2 + 6n} + n$."
+      - "Po uproszczeniu licznika otrzymasz $\\frac{6n}{\\sqrt{n^2 + 6n} + n}$ — podziel licznik i mianownik przez $n$."
+    solution_mdx: "Mnożąc przez sprzężenie:\n\n$$\\sqrt{n^2 + 6n} - n = \\frac{(n^2 + 6n) - n^2}{\\sqrt{n^2 + 6n} + n} = \\frac{6n}{n\\left(\\sqrt{1 + \\frac{6}{n}} + 1\\right)} = \\frac{6}{\\sqrt{1 + \\frac{6}{n}} + 1} \\xrightarrow{n \\to \\infty} \\frac{6}{2} = 3.$$"
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3", "6/2"]
+      fail_cases: ["6", "0", "1"]
+
+  - id: seq-06
+    title: Promień zbieżności szeregu potęgowego
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [szereg-potegowy, promien-zbieznosci, kryterium-dalemberta]
+    prompt_mdx: "Wyznacz promień zbieżności $R$ szeregu potęgowego $\\sum_{n=1}^{\\infty} \\frac{x^n}{n \\cdot 3^n}$."
+    hints:
+      - "Zastosuj kryterium d'Alemberta dla wyrazów $|u_n| = \\frac{|x|^n}{n \\cdot 3^n}$ lub wzór $R = \\lim_{n \\to \\infty} \\left|\\frac{c_n}{c_{n+1}}\\right|$."
+      - "Zauważ, że $\\lim_{n \\to \\infty} \\frac{n + 1}{n} = 1$, więc o promieniu decyduje czynnik $3^n$."
+    solution_mdx: "Dla $c_n = \\frac{1}{n \\cdot 3^n}$ obliczamy granicę ilorazu kolejnych współczynników:\n\n$$R = \\lim_{n \\to \\infty} \\left|\\frac{c_n}{c_{n+1}}\\right| = \\lim_{n \\to \\infty} \\frac{(n + 1) \\cdot 3^{n+1}}{n \\cdot 3^n} = 3 \\lim_{n \\to \\infty} \\frac{n + 1}{n} = 3.$$"
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3"]
+      fail_cases: ["1/3", "1", "9"]
+
+  - id: seq-07
+    title: Granica ciągu rekurencyjnego monotonicznego
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [ciag-rekurencyjny, ciag-monotoniczny, granica-ciagu]
+    prompt_mdx: "Ciąg $(a_n)$ jest zdefiniowany rekurencyjnie: $a_1 = 1$ oraz $a_{n+1} = \\sqrt{6 + a_n}$ dla $n \\ge 1$. Wiadomo, że ciąg ten jest rosnący i ograniczony z góry przez $3$. Oblicz jego dokładną granicę $L = \\lim_{n \\to \\infty} a_n$."
+    hints:
+      - "Z twierdzenia o ciągu monotonicznym i ograniczonym istnieje skończona granica $L \\ge 1$."
+      - "Przejdź do granicy po obu stronach rekurencji $a_{n+1} = \\sqrt{6 + a_n}$, otrzymując równanie $L = \\sqrt{6 + L}$."
+      - "Podnieś do kwadratu i wybierz pierwiastek dodatni ($L > 0$)."
+    solution_mdx: "Ponieważ $a_n \\to L \\ge 1$, przejście do granicy w $a_{n+1} = \\sqrt{6 + a_n}$ daje:\n\n$$L = \\sqrt{6 + L} \\implies L^2 - L - 6 = 0 \\iff (L - 3)(L + 2) = 0.$$\n\nPonieważ wszystkie wyrazy są dodatnie ($L > 0$), odrzucamy $L = -2$ i otrzymujemy $L = 3$."
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3"]
+      fail_cases: ["-2", "6", "2"]

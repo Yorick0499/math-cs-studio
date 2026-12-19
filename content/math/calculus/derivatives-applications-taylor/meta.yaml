@@ -1,0 +1,11 @@
+id: math/calculus/derivatives-applications-taylor
+title: Zastosowania pochodnych, twierdzenie Lagrange'a, reguła de l'Hospitala i wzór Taylora (Applications of Derivatives & Taylor)
+domain: math
+section: calculus
+order: 5
+summary: Twierdzenie Rolle'a i Lagrange'a o wartości średniej, reguła de l'Hospitala, monotoniczność, ekstrema lokalne i globalne, wypukłość, punkty przegięcia oraz wielomiany i wzór Taylora z resztą Lagrange'a.
+prerequisites:
+  - math/calculus/derivatives
+  - math/calculus/sequences-series
+estimated_minutes: 65
+tags: [analiza, zastosowania-pochodnych, lagrange, lhospital, taylor, maclaurin, optymalizacja]
