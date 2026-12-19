@@ -1,0 +1,55 @@
+<Motivation title="Jak opisać kierunek, pole i objętość bez układu współrzędnych?">
+W grafice komputerowej (silniki 3D, ray tracing), robotyce i mechanice klasycznej musimy nieustannie wyznaczać kąty między promieniami, wektory normalne powierzchni oraz objętości brył. Zamiast żmudnego rozwiązywania układów równań trygonometrycznych, rachunek wektorowy sprowadza relacje geometryczne — **współliniowość (Collinearity)**, **równoległość (Parallelism)** i **prostopadłość (Perpendicularity)** — do elementarnych niezmienników algebraicznych.
+</Motivation>
+
+<Intuition title="Równoległobok w R² i iloczyn wektorowy w R³">
+Dwa wektory $\vec{u}, \vec{v} \in \mathbb{R}^2$ rozpinają równoległobok, którego pole równe jest wartości bezwzględnej ich wyznacznika $|\det(\vec{u}, \vec{v})|$. Gdy wektory stają się równoległe, równoległobok spłaszcza się do odcinka o polu równym zeru.
+
+<MafsPlot
+  preset="vector-addition"
+  title="Dodawanie wektorów i pole równoległoboku w R²"
+  caption="Przeciągaj końce wektorów u oraz v. Obserwuj zmianę iloczynu skalarnego u·v (zero dla kąta prostego) oraz pola |det(u, v)|."
+/>
+
+W przestrzeni trójwymiarowej $\mathbb{R}^3$ **iloczyn wektorowy (Cross Product)** $\vec{u} \times \vec{v}$ zwraca wektor prostopadły do płaszczyzny wyznaczonej przez $\vec{u}$ i $\vec{v}$, którego długość jest dokładnie równa polu rozpiętego na nich równoległoboku.
+
+<Scene3D
+  preset="vectors-cross"
+  title="Iloczyn wektorowy u × v w przestrzeni R³"
+  caption="Obracaj scenę myszą (tryb oszczędzania GPU: frameloop='demand') i zmieniaj składowe wektorów u oraz v."
+/>
+</Intuition>
+
+<FormalDef title="Iloczyn skalarny (Dot Product) i ortogonalność w Rⁿ">
+Dla dowolnych wektorów $\vec{u} = (u_1, \dots, u_n)$ oraz $\vec{v} = (v_1, \dots, v_n)$ w przestrzeni euklidesowej $\mathbb{R}^n$ **iloczyn skalarny** definiujemy wzorem:
+
+$$\vec{u} \cdot \vec{v} = \sum_{i=1}^{n} u_i v_i = \|\vec{u}\|\,\|\vec{v}\| \cos\theta,$$
+
+gdzie $\|\vec{u}\| = \sqrt{\vec{u} \cdot \vec{u}}$ jest normą euklidesową, a $\theta \in [0, \pi]$ kątem między wektorami. Niezerowe wektory $\vec{u}, \vec{v}$ są **ortogonalne (prostopadłe)** wtedy i tylko wtedy, gdy $\vec{u} \cdot \vec{v} = 0$.
+</FormalDef>
+
+<Theorem title="Interpretacja objętościowa iloczynu mieszanego w R³">
+Objętość równoległościanu (Parallelepiped) rozpiętego na wektorach $\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^3$ wynosi:
+
+$$V_{\text{równ}} = \big|\vec{u} \cdot (\vec{v} \times \vec{w})\big| = \big|\det[\vec{u}, \vec{v}, \vec{w}]\big|,$$
+
+natomiast objętość czworościanu (Tetrahedron) o wierzchołkach $O, A, B, C$ z krawędziami $\vec{u} = \overrightarrow{OA}$, $\vec{v} = \overrightarrow{OB}$, $\vec{w} = \overrightarrow{OC}$ spełnia $V_{\text{czw}} = \frac{1}{6} V_{\text{równ}}$.
+</Theorem>
+
+<Proof collapsible title="Dowód z geometrii pola podstawy i wysokości">
+Podstawą równoległościanu rozpiętą na $\vec{v}$ i $\vec{w}$ jest równoległobok o polu $P = \|\vec{v} \times \vec{w}\|$. Wektor $\vec{n} = \vec{v} \times \vec{w}$ jest prostopadły do podstawy, więc wysokość bryły wynosi $h = \|\vec{u}\|\,|\cos\varphi|$, gdzie $\varphi$ to kąt między $\vec{u}$ a $\vec{n}$. Stąd:
+
+$$V_{\text{równ}} = P \cdot h = \|\vec{v} \times \vec{w}\|\,\|\vec{u}\|\,|\cos\varphi| = \big|\vec{u} \cdot (\vec{v} \times \vec{w})\big|. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Wektor zerowy nie wyznacza kierunku ani prostopadłości!">
+Formalnie $\vec{0} \cdot \vec{v} = 0$ dla każdego wektora $\vec{v}$, jednak w konstrukcjach geometrycznych zdegenerowanie odcinka do punktu ($A = B$) lub zredukowanie wektora do zera **nie tworzy** poprawnej prostej prostopadłej ani trójkąta. Dlatego weryfikacja niezmienników zawsze wymaga niezerowych długości wektorów ($\|\vec{u}\| > 0$).
+</Pitfall>
+
+<WorkedExample title="Konstrukcja wektora prostopadłego i trójkąta o zadanym polu">
+Dane są punkty $A = (0, 0)$ oraz $B = (4, 0)$. Wyznacz punkt $C = (x, y)$ taki, aby odcinek $AC$ był prostopadły do $AB$, a pole trójkąta $\triangle ABC$ wynosiło $6$.
+
+**Krok 1 (Warunek prostopadłości):** Wektor $\overrightarrow{AB} = (4, 0)$ leży na osi $OX$, więc $\overrightarrow{AC} = (x, y)$ jest prostopadły do $\overrightarrow{AB}$ wtedy i tylko wtedy, gdy $4x + 0 \cdot y = 0 \iff x = 0$.
+
+**Krok 2 (Warunek pola):** Pole trójkąta prostokątnego wynosi $P = \frac{1}{2} |AB| \cdot |y| = \frac{1}{2} \cdot 4 \cdot |y| = 2|y|$. Z równania $2|y| = 6$ otrzymujemy $|y| = 3$, czyli $C = (0, 3)$ lub $C = (0, -3)$.
+</WorkedExample>

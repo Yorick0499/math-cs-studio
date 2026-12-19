@@ -1,0 +1,151 @@
+exercises:
+  - id: geom-01
+    title: Punkty współliniowe na płaszczyźnie
+    difficulty: 1
+    mode: geometry_2d
+    estimated_minutes: 4
+    concepts: [wspolliniowosc, prosta-2d]
+    prompt_mdx: "Przesuń czerwony punkt $C$ na planszy tak, aby punkty $A = (-2, -1)$, $B = (2, 1)$ oraz $C$ były **współliniowe (Collinear)** i parami różne."
+    hints:
+      - "Wektor $\\overrightarrow{AB} = (4, 2)$ ma współczynnik kierunkowy $m = \\frac{1}{2}$."
+      - "Wybierz dowolny punkt $C = (x, y)$ spełniający $y = \\frac{1}{2}x$, różny od $A$ i $B$, np. $(0, 0)$ lub $(4, 2)$."
+    solution_mdx: "Prosta przez $A(-2, -1)$ i $B(2, 1)$ ma równanie $y = \\frac{1}{2}x$. Każde położenie $C$ na tej prostej różne od $A$ i $B$ (np. $C = (0, 0)$ lub $C = (4, 2)$) spełnia warunek współliniowości."
+    workspace:
+      bounding_box: [-6, 6, 6, -6]
+      snap_size: 0.5
+      fixed_points:
+        - { name: "A", coords: [-2, -1] }
+        - { name: "B", coords: [2, 1] }
+      draggable_points:
+        - { name: "C", initial: [0, 3] }
+      lines:
+        - { name: "l1", points: ["A", "B"], dashed: true }
+    expected:
+      tolerance: 0.08
+      checks:
+        - type: collinear
+          points: ["A", "B", "C"]
+          require_distinct: true
+          label: "Współliniowość punktów A, B, C"
+    regression:
+      pass_cases:
+        - points: { A: [-2, -1], B: [2, 1], C: [0, 0] }
+        - points: { A: [-2, -1], B: [2, 1], C: [4, 2] }
+      fail_cases:
+        - points: { A: [-2, -1], B: [2, 1], C: [0, 3] }
+        - points: { A: [-2, -1], B: [2, 1], C: [2, 1] }
+
+  - id: geom-02
+    title: Trójkąt prostokątny o zadanym polu
+    difficulty: 2
+    mode: geometry_2d
+    estimated_minutes: 6
+    concepts: [prostopadlosc, pole-trojkata, iloczyn-skalarny]
+    prompt_mdx: "Dla ustalonych punktów $A = (0, 0)$ i $B = (4, 0)$ ustaw punkt $C$ tak, aby odcinek $AC$ był **prostopadły** do $AB$, a pole trójkąta $\\triangle ABC$ wynosiło dokładnie $P = 6$."
+    hints:
+      - "Aby $\\overrightarrow{AC} \\perp \\overrightarrow{AB}$, punkt $C$ musi leżeć na osi $OY$ ($x = 0$)."
+      - "Podstawa ma długość $|AB| = 4$, więc wysokość musi spełniać $\\frac{1}{2} \\cdot 4 \\cdot |y| = 6$, czyli $|y| = 3$."
+    solution_mdx: "Warunek prostopadłości $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$ daje $x = 0$. Z warunku pola $\\frac{1}{2} \\cdot 4 \\cdot |y| = 6$ otrzymujemy $C = (0, 3)$ lub $C = (0, -3)$."
+    workspace:
+      bounding_box: [-5, 6, 6, -5]
+      snap_size: 0.5
+      fixed_points:
+        - { name: "A", coords: [0, 0] }
+        - { name: "B", coords: [4, 0] }
+      draggable_points:
+        - { name: "C", initial: [2, 2] }
+      polygons:
+        - { name: "tri", points: ["A", "B", "C"] }
+    expected:
+      tolerance: 0.1
+      checks:
+        - type: perpendicular
+          a: ["A", "B"]
+          b: ["A", "C"]
+          label: "Prostopadłość AC ⊥ AB"
+        - type: area
+          points: ["A", "B", "C"]
+          target: 6.0
+          label: "Pole trójkąta P = 6"
+    regression:
+      pass_cases:
+        - points: { A: [0, 0], B: [4, 0], C: [0, 3] }
+        - points: { A: [0, 0], B: [4, 0], C: [0, -3] }
+      fail_cases:
+        - points: { A: [0, 0], B: [4, 0], C: [2, 3] }
+        - points: { A: [0, 0], B: [4, 0], C: [0, 4] }
+
+  - id: geom-03
+    title: Równoległościan 3D o zadanej objętości i ortogonalności
+    difficulty: 3
+    mode: geometry_3d
+    estimated_minutes: 8
+    concepts: [iloczyn-wektorowy, objetosc-3d, ortogonalnosc]
+    prompt_mdx: "W przestrzeni $\\mathbb{R}^3$ dane są wektory $\\vec{u} = (2, 0, 0)$ oraz $\\vec{v} = (0, 2, 0)$. Dobierz wektor $\\vec{w}$ za pomocą suwaków tak, aby $\\vec{w}$ był **prostopadły** jednocześnie do $\\vec{u}$ i $\\vec{v}$, a objętość równoległościanu rozpiętego na $(\\vec{u}, \\vec{v}, \\vec{w})$ wynosiła $V = 12$."
+    hints:
+      - "Wektor prostopadły do $\\vec{u} = (2, 0, 0)$ i $\\vec{v} = (0, 2, 0)$ musi mieć składowe $w_x = 0$ oraz $w_y = 0$."
+      - "Pole podstawy wynosi $\\|\\vec{u} \\times \\vec{v}\\| = 4$, więc wysokość $|w_z|$ musi spełniać $4|w_z| = 12$."
+    solution_mdx: "Z ortogonalności otrzymujemy $\\vec{w} = (0, 0, w_z)$. Objętość wynosi $V = |\\det(\\vec{u}, \\vec{v}, \\vec{w})| = 4|w_z| = 12$, skąd $w_z = 3$ lub $w_z = -3$, czyli $\\vec{w} = (0, 0, \\pm 3)$."
+    workspace:
+      shape: parallelepiped
+      fixed_vectors:
+        - { name: "u", coords: [2, 0, 0], color: "#6366f1" }
+        - { name: "v", coords: [0, 2, 0], color: "#10b981" }
+      draggable_vectors:
+        - { name: "w", initial: [1, 1, 1], min: -4, max: 4, step: 0.5, color: "#f43f5e" }
+    expected:
+      tolerance: 0.1
+      checks:
+        - type: perpendicular
+          a: "u"
+          b: "w"
+          label: "Ortogonalność u ⊥ w"
+        - type: perpendicular
+          a: "v"
+          b: "w"
+          label: "Ortogonalność v ⊥ w"
+        - type: volume
+          vectors: ["u", "v", "w"]
+          shape: parallelepiped
+          target: 12.0
+          label: "Objętość równoległościanu V = 12"
+    regression:
+      pass_cases:
+        - vectors: { u: [2, 0, 0], v: [0, 2, 0], w: [0, 0, 3] }
+        - vectors: { u: [2, 0, 0], v: [0, 2, 0], w: [0, 0, -3] }
+      fail_cases:
+        - vectors: { u: [2, 0, 0], v: [0, 2, 0], w: [1, 0, 3] }
+        - vectors: { u: [2, 0, 0], v: [0, 2, 0], w: [0, 0, 2] }
+
+  - id: geom-04
+    title: Równanie wektorowe w R³ (kombinacja liniowa)
+    difficulty: 4
+    mode: geometry_3d
+    estimated_minutes: 8
+    concepts: [kombinacja-liniowa, rownanie-wektorowe]
+    prompt_mdx: "Dane są wektory $\\vec{u} = (1, 2, 0)$ oraz $\\vec{v} = (-1, 1, 2)$. Ustaw wektor $\\vec{w}$ w scenie 3D tak, aby spełniał równanie wektorowe $\\vec{w} = 2\\vec{u} - \\vec{v}$."
+    hints:
+      - "Oblicz $2\\vec{u} = (2, 4, 0)$ po współrzędnych."
+      - "Odejmij wektor $\\vec{v} = (-1, 1, 2)$ od $2\\vec{u}$: pamiętaj o zmianie znaku pierwszej i trzeciej składowej."
+    solution_mdx: "Mamy $2\\vec{u} - \\vec{v} = (2, 4, 0) - (-1, 1, 2) = (3, 3, -2)$, zatem $\\vec{w} = (3, 3, -2)$."
+    workspace:
+      fixed_vectors:
+        - { name: "u", coords: [1, 2, 0], color: "#6366f1" }
+        - { name: "v", coords: [-1, 1, 2], color: "#10b981" }
+      draggable_vectors:
+        - { name: "w", initial: [0, 0, 1], min: -4, max: 4, step: 0.5, color: "#f43f5e" }
+    expected:
+      tolerance: 0.05
+      checks:
+        - type: vector_equation
+          lhs: "w"
+          rhs:
+            - { coef: 2, vector: "u" }
+            - { coef: -1, vector: "v" }
+          label: "Równanie w = 2u − v"
+    regression:
+      pass_cases:
+        - vectors: { u: [1, 2, 0], v: [-1, 1, 2], w: [3, 3, -2] }
+      fail_cases:
+        - vectors: { u: [1, 2, 0], v: [-1, 1, 2], w: [1, 3, 2] }
+        - vectors: { u: [1, 2, 0], v: [-1, 1, 2], w: [3, 3, 2] }
