@@ -1,0 +1,74 @@
+exercises:
+  - id: code-01
+    title: Suma kwadratów w Pythonie (stdin → stdout)
+    difficulty: 1
+    mode: code_python
+    estimated_minutes: 4
+    concepts: [python, stdin, petle]
+    prompt_mdx: "Wczytaj ze standardowego wejścia (`stdin`) liczbę całkowitą $n \\ge 1$ i wypisz na `stdout` sumę kwadratów $\\sum_{k=1}^{n} k^2$."
+    hints:
+      - "Użyj `n = int(input().strip())`, aby wczytać liczbę ze strumienia `stdin`."
+      - "Możesz policzyć wynik funkcją `sum(k * k for k in range(1, n + 1))` lub wzorem $n(n+1)(2n+1)/6$."
+    solution_mdx: "Przykładowe rozwiązanie w Pythonie:\n\n```python\nn = int(input().strip())\nprint(n * (n + 1) * (2 * n + 1) // 6)\n```"
+    workspace:
+      template: "n = int(input().strip())\n# Wypisz sumę kwadratów 1^2 + 2^2 + ... + n^2\nprint(0)\n"
+      stdin: "4\n"
+    expected:
+      data_science: false
+      test_cases:
+        - { stdin: "4\n", expected_stdout: "30" }
+        - { stdin: "10\n", expected_stdout: "385" }
+    regression:
+      pass_cases:
+        - "n = int(input().strip())\nprint(n * (n + 1) * (2 * n + 1) // 6)\n"
+      fail_cases:
+        - "n = int(input().strip())\nprint(n)\n"
+
+  - id: code-02
+    title: Suma ciągu liczb w C++20 (long long)
+    difficulty: 2
+    mode: code_cpp
+    estimated_minutes: 6
+    concepts: [cpp, stdin, long-long]
+    prompt_mdx: "Napisz program w C++20, który wczyta z `stdin` liczbę $n$ oraz $n$ liczb całkowitych, a następnie wypisze ich sumę (użyj typu 64-bitowego `long long`)."
+    hints:
+      - "Wczytaj `int n;` i w pętli `for` dodawaj kolejne wartości do zmiennej `long long total = 0;`."
+      - "Na końcu wypisz wyłącznie wynik: `std::cout << total << '\\n';`."
+    solution_mdx: "Używamy `long long`, aby uniknąć przepełnienia 32-bitowego `int`:\n\n```cpp\n#include <iostream>\nint main() {\n    int n; std::cin >> n;\n    long long s = 0, x;\n    for (int i = 0; i < n; ++i) { std::cin >> x; s += x; }\n    std::cout << s << '\\n';\n}\n```"
+    workspace:
+      template: "#include <iostream>\n\nint main() {\n    int n = 0;\n    std::cin >> n;\n    long long sum = 0;\n    // Wczytaj n liczb i wypisz ich sumę\n    std::cout << sum << \"\\n\";\n    return 0;\n}\n"
+      stdin: "4\n10 20 30 40\n"
+    expected:
+      test_cases:
+        - { stdin: "4\n10 20 30 40\n", expected_stdout: "100" }
+        - { stdin: "3\n1000000000 1000000000 1000000000\n", expected_stdout: "3000000000" }
+    regression:
+      pass_cases:
+        - "#include <iostream>\nint main(){int n; std::cin>>n; long long s=0,x; for(int i=0;i<n;++i){std::cin>>x; s+=x;} std::cout<<s<<\"\\n\";}\n"
+      fail_cases:
+        - "#include <iostream>\nint main(){std::cout<<0<<\"\\n\";}\n"
+
+  - id: code-03
+    title: Filtrowanie i sortowanie w SQL (SQLite)
+    difficulty: 2
+    mode: code_sql
+    estimated_minutes: 5
+    concepts: [sql, select, where, order-by]
+    prompt_mdx: "Dana jest tabela `wyniki(student TEXT, punkty INTEGER)`. Napisz zapytanie `SELECT`, które zwróci kolumny `student` oraz `punkty` dla osób z wynikiem co najmniej `80`, posortowane malejąco według `punkty`."
+    hints:
+      - "Użyj klauzuli `WHERE punkty >= 80`."
+      - "Posortuj wynik malejąco za pomocą `ORDER BY punkty DESC`."
+    solution_mdx: "Poprawne zapytanie SQL:\n\n```sql\nSELECT student, punkty\nFROM wyniki\nWHERE punkty >= 80\nORDER BY punkty DESC;\n```"
+    workspace:
+      template: "-- Tabela `wyniki(student, punkty)` jest już przygotowana w pamięci.\nSELECT student, punkty\nFROM wyniki;\n"
+      setup_sql: "CREATE TABLE wyniki (student TEXT, punkty INTEGER); INSERT INTO wyniki VALUES ('Anna', 92), ('Piotr', 74), ('Kasia', 85), ('Marek', 61);"
+    expected:
+      setup_sql: "CREATE TABLE wyniki (student TEXT, punkty INTEGER); INSERT INTO wyniki VALUES ('Anna', 92), ('Piotr', 74), ('Kasia', 85), ('Marek', 61);"
+      expected_rows:
+        - ["Anna", 92]
+        - ["Kasia", 85]
+    regression:
+      pass_cases:
+        - "SELECT student, punkty FROM wyniki WHERE punkty >= 80 ORDER BY punkty DESC;"
+      fail_cases:
+        - "SELECT student, punkty FROM wyniki ORDER BY punkty ASC;"

@@ -22,9 +22,9 @@ class DiagnosticItem(BaseModel):
 
 
 class VerificationResult(BaseModel):
-    """Unified verification response across SymPy, Lean 4, and Geometry engines."""
+    """Unified verification response across SymPy, Lean 4, Geometry, and Code engines."""
 
-    engine: Literal["sympy", "lean", "geometry"]
+    engine: Literal["sympy", "lean", "geometry", "code"]
     mode: str
     status: EngineStatus
     passed: bool = False

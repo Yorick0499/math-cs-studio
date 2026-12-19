@@ -112,13 +112,52 @@ export interface DiagnosticItem {
 }
 
 export interface VerificationResult {
-  engine: "sympy" | "lean" | "geometry";
+  engine: "sympy" | "lean" | "geometry" | "code";
   mode: string;
   status: "ok" | "failed" | "error" | "timeout" | "unavailable";
   passed: boolean;
   feedback: string;
   diagnostics: DiagnosticItem[];
   details: Record<string, unknown>;
+}
+
+export type RuntimeKey = "python" | "cpp" | "sql";
+
+export interface RuntimeInfo {
+  id: RuntimeKey;
+  label: string;
+  monaco_language: "python" | "cpp" | "sql";
+  available: boolean;
+  binary: string | null;
+  version: string | null;
+  capabilities: string[];
+  install_hint: string | null;
+}
+
+export interface ExecutionArtifact {
+  kind: "image/png" | "image/svg+xml" | "application/json" | "text/plain";
+  title?: string | null;
+  data: string;
+}
+
+export interface ExecutionResult {
+  runtime: string;
+  status: "ok" | "failed" | "error" | "timeout" | "unavailable";
+  exit_code: number | null;
+  stdout: string;
+  stderr: string;
+  truncated: boolean;
+  duration_ms: number;
+  diagnostics: DiagnosticItem[];
+  artifacts: ExecutionArtifact[];
+}
+
+export interface CodeScratchpadContent {
+  runtime?: RuntimeKey;
+  code?: string;
+  stdin?: string;
+  dataScience?: boolean;
+  plotFormat?: "svg" | "png";
 }
 
 export interface LeanStatusPayload {

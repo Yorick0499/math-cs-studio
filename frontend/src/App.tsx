@@ -1,12 +1,14 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import {
   BookOpen,
+  Code2,
   GitBranch,
   Menu,
   Moon,
   NotebookPen,
   Sigma,
   Sun,
+  Terminal,
   Wrench,
   X,
 } from "lucide-react";
@@ -21,7 +23,7 @@ import type {
   TopicContentPayload,
 } from "./types/curriculum";
 
-// Strict lazy-loading guardrail: heavy MathLive / Mafs modules load only when opened
+// Strict lazy-loading guardrail: heavy MathLive / Mafs / Monaco modules load only when opened
 const ExerciseWorkbench = lazy(() =>
   import("./components/workbench/ExerciseWorkbench").then((mod) => ({
     default: mod.ExerciseWorkbench,
@@ -32,13 +34,26 @@ const MathScratchpadDrawer = lazy(() =>
     default: mod.MathScratchpadDrawer,
   })),
 );
+const CodeLabView = lazy(() =>
+  import("./components/code/CodePlaygroundLab").then((mod) => ({
+    default: mod.CodeLabView,
+  })),
+);
+const CodePlaygroundDrawer = lazy(() =>
+  import("./components/code/CodePlaygroundDrawer").then((mod) => ({
+    default: mod.CodePlaygroundDrawer,
+  })),
+);
 
-type ViewMode = "reader" | "workbench" | "dag";
+type ViewMode = "reader" | "workbench" | "dag" | "lab";
 
 function parseHashRoute(): { view: ViewMode; topicId: string | null } {
   const hash = window.location.hash.replace(/^#/, "");
   if (hash === "dag") {
     return { view: "dag", topicId: null };
+  }
+  if (hash === "lab") {
+    return { view: "lab", topicId: null };
   }
   if (hash.startsWith("workbench/")) {
     return {
@@ -69,13 +84,14 @@ export function App() {
   const [topicError, setTopicError] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Slide-over Math Scratchpad state
+  // Slide-over Math Scratchpad & Code Playground Drawer state
   const [scratchpadOpen, setScratchpadOpen] = useState(false);
   const [scratchpadContext, setScratchpadContext] = useState<{
     exerciseScopeId?: string | null;
     topicScopeId?: string | null;
     onTransfer?: (latex: string) => void;
   }>({});
+  const [codeDrawerOpen, setCodeDrawerOpen] = useState(false);
 
   const refreshProgress = useCallback(() => {
     fetchProgress()
@@ -185,6 +201,12 @@ export function App() {
     window.location.hash = "dag";
   };
 
+  const handleOpenLab = () => {
+    setView("lab");
+    setMobileMenuOpen(false);
+    window.location.hash = "lab";
+  };
+
   const handleOpenReader = () => {
     setView("reader");
     if (selectedTopicId) {
@@ -268,6 +290,18 @@ export function App() {
               <GitBranch className="h-3.5 w-3.5" />
               <span>Graf DAG</span>
             </button>
+            <button
+              type="button"
+              onClick={handleOpenLab}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
+                view === "lab"
+                  ? "bg-white text-slate-950 shadow-xs dark:bg-slate-800 dark:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+              }`}
+            >
+              <Terminal className="h-3.5 w-3.5" />
+              <span>Lab kodu</span>
+            </button>
           </nav>
         </div>
 
@@ -279,6 +313,15 @@ export function App() {
           >
             <NotebookPen className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Brudnopis</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCodeDrawerOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/80 px-2.5 py-1.5 text-xs font-medium text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-200 dark:hover:bg-emerald-500/25"
+          >
+            <Code2 className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Kod</span>
           </button>
 
           <button
@@ -359,6 +402,16 @@ export function App() {
                 selectedTopicId={selectedTopicId}
                 onSelectTopic={handleSelectTopic}
               />
+            ) : view === "lab" ? (
+              <Suspense
+                fallback={
+                  <div className="flex h-full items-center justify-center text-sm text-slate-500">
+                    Ładowanie Labu kodu i edytora Monaco...
+                  </div>
+                }
+              >
+                <CodeLabView />
+              </Suspense>
             ) : view === "workbench" ? (
               <Suspense
                 fallback={
@@ -406,6 +459,18 @@ export function App() {
             exerciseScopeId={scratchpadContext.exerciseScopeId}
             topicScopeId={scratchpadContext.topicScopeId}
             onTransferToAnswer={scratchpadContext.onTransfer}
+          />
+        </Suspense>
+      )}
+
+      {/* Lazy-Loaded Slide-Over Code Playground Drawer */}
+      {codeDrawerOpen && (
+        <Suspense fallback={null}>
+          <CodePlaygroundDrawer
+            open={codeDrawerOpen}
+            onClose={() => setCodeDrawerOpen(false)}
+            exerciseScopeId={scratchpadContext.exerciseScopeId}
+            topicScopeId={selectedTopicId}
           />
         </Suspense>
       )}

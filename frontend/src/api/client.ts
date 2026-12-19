@@ -1,11 +1,15 @@
 import type {
+  CodeScratchpadContent,
   CurriculumManifest,
+  ExecutionResult,
   GeometrySnapshot,
   LeanStatusPayload,
   MathActionResponse,
   MathActionType,
   MathScratchpadContent,
   ProgressOverview,
+  RuntimeInfo,
+  RuntimeKey,
   ScratchpadPayload,
   ScratchpadScopeType,
   TopicContentPayload,
@@ -186,6 +190,100 @@ export async function runSympyAction(
     throw new Error(`Błąd akcji SymPy (HTTP ${response.status}).`);
   }
   return (await response.json()) as MathActionResponse;
+}
+
+export async function fetchRuntimes(): Promise<RuntimeInfo[]> {
+  const response = await fetch("/api/runtimes");
+  if (!response.ok) {
+    throw new Error(`Nie udało się wykryć środowisk uruchomieniowych (HTTP ${response.status}).`);
+  }
+  const data = (await response.json()) as { runtimes: RuntimeInfo[] };
+  return data.runtimes;
+}
+
+export async function runSandboxCode(params: {
+  runtime: RuntimeKey;
+  code: string;
+  stdin?: string;
+  timeout_seconds?: number;
+  memory_mb?: number;
+  data_science?: boolean;
+  plot_format?: "svg" | "png";
+  setup_sql?: string;
+}): Promise<ExecutionResult> {
+  const response = await fetch("/api/code/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  if (!response.ok) {
+    throw new Error(`Błąd uruchomienia kodu w piaskownicy (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as ExecutionResult;
+}
+
+export async function verifyCodeExercise(
+  topicId: string,
+  exerciseId: string,
+  code: string,
+  stdin = "",
+  plotFormat: "svg" | "png" = "svg",
+): Promise<VerificationResult> {
+  const response = await fetch("/api/code/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      topic_id: topicId,
+      exercise_id: exerciseId,
+      code,
+      stdin,
+      plot_format: plotFormat,
+      record_attempt: true,
+    }),
+  });
+  if (!response.ok) {
+    throw new Error(`Błąd weryfikacji zadania programistycznego (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as VerificationResult;
+}
+
+export async function fetchCodeScratchpad(
+  scopeType: ScratchpadScopeType,
+  scopeId: string,
+): Promise<{ content: CodeScratchpadContent; updated_at: string | null }> {
+  const response = await fetch(
+    `/api/scratchpads/${scopeType}/${encodePathSegments(scopeId)}?domain=code`,
+  );
+  if (!response.ok) {
+    throw new Error(`Nie udało się wczytać brudnopisu kodu (HTTP ${response.status}).`);
+  }
+  return (await response.json()) as {
+    content: CodeScratchpadContent;
+    updated_at: string | null;
+  };
+}
+
+export async function saveCodeScratchpad(
+  scopeType: ScratchpadScopeType,
+  scopeId: string,
+  language: RuntimeKey,
+  content: CodeScratchpadContent,
+): Promise<void> {
+  const response = await fetch(
+    `/api/scratchpads/${scopeType}/${encodePathSegments(scopeId)}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        domain: "code",
+        language,
+        content,
+      }),
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Nie udało się zapisać brudnopisu kodu (HTTP ${response.status}).`);
+  }
 }
 
 export async function fetchProgress(): Promise<ProgressOverview> {

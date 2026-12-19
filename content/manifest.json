@@ -132,11 +132,11 @@
       "slug": "algorithms",
       "title": "Algorytmy, C++ i SQL",
       "order": 3,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 1,
+      "exercise_count": 3,
       "tiers": {
-        "1": 0,
-        "2": 0,
+        "1": 1,
+        "2": 2,
         "3": 0,
         "4": 0
       }
@@ -248,14 +248,40 @@
         "4": 1
       },
       "has_lean_proofs": false
+    },
+    {
+      "id": "programming/algorithms/sandbox-basics",
+      "title": "Algorytmy, wejście stdin i zapytania SQL w piaskownicy (Code Playground)",
+      "domain": "programming",
+      "section": "algorithms",
+      "order": 1,
+      "summary": "Praktyczne wprowadzenie do uruchamiania i weryfikacji algorytmów w Pythonie, C++20 (g++) oraz relacyjnych zapytań SQL (SQLite in-memory).",
+      "prerequisites": [],
+      "estimated_minutes": 40,
+      "tags": [
+        "python",
+        "cpp",
+        "sql",
+        "algorytmy",
+        "piaskownica"
+      ],
+      "path": "programming/algorithms/sandbox-basics",
+      "exercise_count": 3,
+      "tiers": {
+        "1": 1,
+        "2": 2,
+        "3": 0,
+        "4": 0
+      },
+      "has_lean_proofs": false
     }
   ],
   "stats": {
-    "total_topics": 4,
-    "total_exercises": 14,
+    "total_topics": 5,
+    "total_exercises": 17,
     "tier_totals": {
-      "1": 4,
-      "2": 4,
+      "1": 5,
+      "2": 6,
       "3": 3,
       "4": 3
     }
