@@ -18,6 +18,7 @@ import {
 import {
   fetchSectionExercises,
   fetchTopicExercises,
+  verifyCodeExercise,
   verifyGeometryExercise,
   verifyLeanExercise,
   verifyMathExercise,
@@ -48,6 +49,11 @@ const Geometry3DWorkspace = lazy(() =>
 const LeanProofWorkspace = lazy(() =>
   import("../lean/LeanProofWorkspace").then((mod) => ({
     default: mod.LeanProofWorkspace,
+  })),
+);
+const CodeExerciseWorkspace = lazy(() =>
+  import("../code/CodeExerciseWorkspace").then((mod) => ({
+    default: mod.CodeExerciseWorkspace,
   })),
 );
 
@@ -113,6 +119,7 @@ export function ExerciseWorkbench({
   // Active exercise state
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [submission, setSubmission] = useState("");
+  const [codeStdin, setCodeStdin] = useState("");
   const [geometrySnapshot, setGeometrySnapshot] = useState<GeometrySnapshot | null>(null);
   const [rawLatexMode, setRawLatexMode] = useState(false);
   const [revealedHints, setRevealedHints] = useState(0);
@@ -200,6 +207,7 @@ export function ExerciseWorkbench({
 
   useEffect(() => {
     setSubmission("");
+    setCodeStdin("");
     setGeometrySnapshot(null);
     setRevealedHints(0);
     setShowSolution(false);
@@ -230,6 +238,10 @@ export function ExerciseWorkbench({
   const isGeometry3D = activeExercise?.mode === "geometry_3d";
   const isGeometryMode = isGeometry2D || isGeometry3D;
   const isLeanMode = activeExercise?.mode === "lean_proof";
+  const isCodeMode =
+    activeExercise?.mode === "code_python" ||
+    activeExercise?.mode === "code_cpp" ||
+    activeExercise?.mode === "code_sql";
 
   const handleVerify = async (inspectOnly = false) => {
     if (!activeExercise) return;
@@ -254,18 +266,31 @@ export function ExerciseWorkbench({
               submission,
               inspectOnly,
             )
-          : await verifyMathExercise(
-              activeExercise.topic_id,
-              activeExercise.id,
-              submission,
-            );
+          : isCodeMode
+            ? await verifyCodeExercise(
+                activeExercise.topic_id,
+                activeExercise.id,
+                submission,
+                codeStdin,
+              )
+            : await verifyMathExercise(
+                activeExercise.topic_id,
+                activeExercise.id,
+                submission,
+              );
       setResult(res);
       if (!inspectOnly) {
         onProgressRefresh();
       }
     } catch (err) {
       setResult({
-        engine: isGeometryMode ? "geometry" : isLeanMode ? "lean" : "sympy",
+        engine: isGeometryMode
+          ? "geometry"
+          : isLeanMode
+            ? "lean"
+            : isCodeMode
+              ? "code"
+              : "sympy",
         mode: activeExercise.mode,
         status: "error",
         passed: false,
@@ -573,10 +598,12 @@ export function ExerciseWorkbench({
                     ? "Konstrukcja przestrzenna 3D (React Three Fiber)"
                     : isLeanMode
                       ? "Dowód formalny (Lean 4 + Monaco)"
-                      : "Twoja odpowiedź (SymPy + MathLive)"}
+                      : isCodeMode
+                        ? "Piaskownica kodu (Monaco + Sandbox)"
+                        : "Twoja odpowiedź (SymPy + MathLive)"}
               </h2>
               <div className="flex items-center gap-2">
-                {!isGeometryMode && !isLeanMode && (
+                {!isGeometryMode && !isLeanMode && !isCodeMode && (
                   <button
                     type="button"
                     onClick={() => setRawLatexMode((prev) => !prev)}
@@ -592,9 +619,9 @@ export function ExerciseWorkbench({
                       exerciseScopeId: `${activeExercise.topic_id}::${activeExercise.id}`,
                       topicScopeId: activeExercise.topic_id,
                       onTransfer:
-                        isGeometryMode || isLeanMode
+                        isGeometryMode || isLeanMode || isCodeMode
                           ? () => {
-                              // Geometry and Lean modes use dedicated structured workspaces
+                              // Geometry, Lean, and Code modes use dedicated structured workspaces
                             }
                           : (latex) => setSubmission(latex),
                     })
@@ -657,6 +684,29 @@ export function ExerciseWorkbench({
                     verifying={verifying}
                     onVerify={() => void handleVerify(false)}
                     onInspectGoals={() => void handleVerify(true)}
+                  />
+                </Suspense>
+              </div>
+            ) : isCodeMode ? (
+              <div className="mt-4">
+                <Suspense
+                  fallback={
+                    <div className="flex h-[340px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100/70 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60">
+                      Ładowanie edytora Monaco i piaskownicy kodu...
+                    </div>
+                  }
+                >
+                  <CodeExerciseWorkspace
+                    exerciseKey={activeUniqueId ?? activeExercise.id}
+                    mode={activeExercise.mode}
+                    workspace={activeExercise.workspace}
+                    code={submission}
+                    onCodeChange={setSubmission}
+                    stdin={codeStdin}
+                    onStdinChange={setCodeStdin}
+                    verifyResult={result}
+                    verifying={verifying}
+                    onVerify={() => void handleVerify(false)}
                   />
                 </Suspense>
               </div>
@@ -748,15 +798,19 @@ export function ExerciseWorkbench({
                       ? "Weryfikacja niezmienników..."
                       : isLeanMode
                         ? "Weryfikacja (Lean 4)..."
-                        : "Sprawdzanie (SymPy)..."
+                        : isCodeMode
+                          ? "Uruchamianie testów..."
+                          : "Sprawdzanie (SymPy)..."
                     : isGeometryMode
                       ? "Sprawdź konstrukcję"
                       : isLeanMode
                         ? "Sprawdź dowód (Lean 4)"
-                        : "Sprawdź odpowiedź"}
+                        : isCodeMode
+                          ? "Sprawdź rozwiązanie (Testy)"
+                          : "Sprawdź odpowiedź"}
                 </span>
               </button>
-              {!isGeometryMode && !isLeanMode && submission && (
+              {!isGeometryMode && !isLeanMode && !isCodeMode && submission && (
                 <button
                   type="button"
                   onClick={() => {
