@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Milestone-M4%20Lean%204%20Proof%20Engine-38BDF8?style=flat-square&logo=github" alt="Milestone M4" />
+  <img src="https://img.shields.io/badge/Milestone-M5%20Code%20Playground-38BDF8?style=flat-square&logo=github" alt="Milestone M5" />
   <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=white" alt="Frontend Stack" />
   <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.12-009688?style=flat-square&logo=fastapi&logoColor=white" alt="Backend Stack" />
   <img src="https://img.shields.io/badge/Storage-Local%20SQLite-FBBF24?style=flat-square&logo=sqlite&logoColor=black" alt="Local SQLite" />
@@ -108,7 +108,7 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 | **M2** | Split-Screen Workbench (Tiers 1–4), SymPy Engine, SQLite Mastery Breakdown & Math Scratchpad | **Done** |
 | **M3** | Interactive 2D/3D Geometry (`Mafs`, `JSXGraph`, `R3F` demand-mode), `geometry_verifier.py` & Sketchpad | **Done** |
 | **M4** | Lean 4 Proof Engine (`lean_verifier.py`, graceful degradation), Monaco + Tactic Infoview & Sandbox | **Done** |
-| **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | Planned |
+| **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | **Done** |
 | **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | Planned |
 
 ---

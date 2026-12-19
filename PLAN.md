@@ -37,10 +37,10 @@ Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `m
 - [x] **DoD:** Works with Lean installed and degrades cleanly without Lean; `make verify` passes; PR merged.
 
 ## M5 — Code Playground (Interpreter & Compiler)
-- [ ] `code_runner/` (`registry.py` + `sandbox.py`: `TemporaryDirectory`, `asyncio.Semaphore(2)`, timeout 5–10s, RAM 512 MB–1 GB, stdout 64 KB cap).
-- [ ] `/api/runtimes` auto-detection; Python (`matplotlib` PNG/SVG + `pandas` table capture), C++ (`g++` diagnostics), SQL (SQLite in-memory), `stdin`.
-- [ ] Global Lab view + slide-over Code Playground drawer with lazy-loaded Monaco Editor.
-- [ ] **DoD:** Sandbox limit & runtime unit tests pass; `make verify` passes; PR merged.
+- [x] `code_runner/` (`registry.py` + `sandbox.py`: `TemporaryDirectory`, `asyncio.Semaphore(2)`, timeout 5–10s, RAM 512 MB–1 GB, stdout 64 KB cap).
+- [x] `/api/runtimes` auto-detection; Python (`matplotlib` PNG/SVG + `pandas` table capture), C++ (`g++` diagnostics), SQL (SQLite in-memory), `stdin`.
+- [x] Global Lab view + slide-over Code Playground drawer with lazy-loaded Monaco Editor.
+- [x] **DoD:** Sandbox limit & runtime unit tests pass; `make verify` passes; PR merged.
 
 ## M6 — Reference Vertical Slice (Gold Standard Polish Content)
 - [ ] Math (3 connected DAG topics in `content/math/`): *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* → *Całka nieoznaczona i oznaczona* with full pedagogical anatomy, Mafs/3D visuals, Tiers 1–4 exercises (≥1 JSXGraph 2D + ≥1 Lean 4 proof), and Section Problem Set.
