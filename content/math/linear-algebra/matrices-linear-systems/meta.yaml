@@ -1,0 +1,10 @@
+id: math/linear-algebra/matrices-linear-systems
+title: Macierze i układy równań liniowych (Matrices & Linear Systems)
+domain: math
+section: linear-algebra
+order: 1
+summary: Algebra macierzy, eliminacja Gaussa-Jordana, rząd macierzy, twierdzenie Kroneckera-Capellego, macierz odwrotna, wyznacznik oraz struktura afiniczna zbioru rozwiązań układu Ax = b.
+prerequisites:
+  - math/geometry/vectors-2d-3d
+estimated_minutes: 60
+tags: [algebra-liniowa, macierze, eliminacja-gaussa, wyznacznik, rzad-macierzy, lean4]

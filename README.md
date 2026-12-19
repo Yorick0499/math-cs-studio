@@ -111,8 +111,8 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 | **M5** | Sandboxed Code Playground (`Python` plots/tables, `C++`, `SQL`, `stdin`) + global & drawer UI | **Done** |
 | **M6** | Reference Polish Vertical Slice (3 DAG Math topics + 1 Python/NumPy topic + Section Problem Set) | **Done** |
 
-### Included Reference Curriculum (9 Topics · 33 Exercises · Tiers 1–4)
-- **Mathematics (`content/math/`):** *Logika formalna i dowody w Lean 4*, *Funkcje i odwzorowania*, *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* (with JSXGraph tangent + Core Lean 4 proof) → *Całka nieoznaczona i oznaczona*, *Granica funkcji*, and *Wektory i geometria w R² i R³*.
+### Included Reference Curriculum (11 Topics · 47 Exercises · Tiers 1–4)
+- **Mathematics (`content/math/`):** *Logika formalna i dowody w Lean 4*, *Funkcje i odwzorowania*, *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* (with JSXGraph tangent + Core Lean 4 proof) → *Całka nieoznaczona i oznaczona*, *Granica funkcji*, and *Wektory i geometria w R² i R³* → *Macierze i układy równań liniowych* → *Wartości własne i diagonalizacja* (with matrix/set verifiers, JSXGraph 2D & Core Lean 4 proofs).
 - **Programming (`content/programming/`):** *NumPy i analiza wektorowa w praktyce* (Python + Matplotlib + Gram–Schmidt) and *Algorytmy, wejście stdin i zapytania SQL w piaskownicy* (Python, C++20, SQLite).
 
 ---

@@ -34,13 +34,13 @@
       "slug": "linear-algebra",
       "title": "Algebra liniowa (Linear Algebra)",
       "order": 3,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 2,
+      "exercise_count": 14,
       "tiers": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 2
       }
     },
     {
@@ -223,6 +223,64 @@
       "has_lean_proofs": false
     },
     {
+      "id": "math/linear-algebra/matrices-linear-systems",
+      "title": "Macierze i układy równań liniowych (Matrices & Linear Systems)",
+      "domain": "math",
+      "section": "linear-algebra",
+      "order": 1,
+      "summary": "Algebra macierzy, eliminacja Gaussa-Jordana, rząd macierzy, twierdzenie Kroneckera-Capellego, macierz odwrotna, wyznacznik oraz struktura afiniczna zbioru rozwiązań układu Ax = b.",
+      "prerequisites": [
+        "math/geometry/vectors-2d-3d"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "algebra-liniowa",
+        "macierze",
+        "eliminacja-gaussa",
+        "wyznacznik",
+        "rzad-macierzy",
+        "lean4"
+      ],
+      "path": "math/linear-algebra/matrices-linear-systems",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
+      "id": "math/linear-algebra/eigenvalues-diagonalization",
+      "title": "Wartości własne i diagonalizacja (Eigenvalues & Diagonalization)",
+      "domain": "math",
+      "section": "linear-algebra",
+      "order": 2,
+      "summary": "Wektory i wartości własne, wielomian charakterystyczny, krotność algebraiczna i geometryczna, kryterium diagonalizowalności, potęgowanie macierzy oraz twierdzenie spektralne.",
+      "prerequisites": [
+        "math/linear-algebra/matrices-linear-systems"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "algebra-liniowa",
+        "wartosci-wlasne",
+        "wektory-wlasne",
+        "diagonalizacja",
+        "wielomian-charakterystyczny",
+        "lean4"
+      ],
+      "path": "math/linear-algebra/eigenvalues-diagonalization",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": true
+    },
+    {
       "id": "math/calculus/limits-intro",
       "title": "Granica funkcji (Limit of a Function)",
       "domain": "math",
@@ -391,13 +449,13 @@
     }
   ],
   "stats": {
-    "total_topics": 9,
-    "total_exercises": 33,
+    "total_topics": 11,
+    "total_exercises": 47,
     "tier_totals": {
-      "1": 9,
-      "2": 10,
-      "3": 7,
-      "4": 7
+      "1": 13,
+      "2": 14,
+      "3": 11,
+      "4": 9
     }
   }
 }
