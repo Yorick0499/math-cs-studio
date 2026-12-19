@@ -1,0 +1,68 @@
+<Motivation title="Od rewolucji Kartezjusza do orbit Keplera i reflektorów parabolicznych">
+W XVII wieku René Descartes połączył geometrię Euklidesa z algebrą, wprowadzając układ współrzędnych: punkty stały się parami liczb, a krzywe — zbiorami rozwiązań równań. Zaledwie dekady później Isaac Newton udowodnił, że każda trajektoria ciała w polu grawitacyjnym jest **krzywą stożkową (Conic Section)**: zamknięte orbity planet są **elipsami (Ellipses)**, a trajektorie przelotowe komet — **parabolami (Parabolas)** lub **hiperbolami (Hyperbolas)**.
+
+Współczesna grafika wektorowa, wykrywanie kolizji w silnikach gier (ray–circle intersection) oraz optyka anten satelitarnych opierają się na tych samych równaniach analitycznych w $\mathbb{R}^2$.
+</Motivation>
+
+<Intuition title="Wektor normalny prostej oraz rodzina krzywych stożkowych">
+Zamiast zapamiętywać oddzielne wzory dla prostych, warto patrzeć wektorowo: w równaniu ogólnym $Ax + By + C = 0$ wektor $\mathbf{n} = (A, B)$ jest **prostopadły (Normal Vector)** do prostej. Stąd natychmiast widać, kiedy dwie proste są równoległe ($\mathbf{n}_1 \parallel \mathbf{n}_2$) lub prostopadłe ($\mathbf{n}_1 \cdot \mathbf{n}_2 = 0$), a odległość punktu od prostej to długość rzutu wektora na kierunek $\mathbf{n}$.
+
+Z kolei równanie $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ opisuje elipsę o półosiach $a, b$: dla $a = b$ otrzymujemy okrąg, a dla dużego stosunku $a/b$ — silnie spłaszczoną orbitę o **mimośrodzie (Eccentricity)** bliskim $1$.
+
+<MafsPlot
+  title="Górna półelipsa y = b·√(1 - x²/a²) — wpływ półosi a i b"
+  fn="b * sqrt(max(0, 1 - (x/a)^2))"
+  xDomain={[-6, 6]}
+  yDomain={[-1, 5]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "półoś a", min: 1.0, max: 5.0, step: 0.5, initial: 4.0 },
+    { name: "b", label: "półoś b", min: 0.5, max: 4.0, step: 0.5, initial: 2.5 }
+  ]}
+  caption="Ustaw a = b, aby otrzymać półokrąg (mimośród e = 0). Gdy a > b, ogniska leżą na osi OX w punktach (±c, 0), gdzie c = √(a² - b²)."
+/>
+</Intuition>
+
+<FormalDef title="Prosta, okrąg i równania kanoniczne krzywych stożkowych w R²">
+1. **Prosta w postaci ogólnej (General Line Equation):** $Ax + By + C = 0$, gdzie $A^2 + B^2 > 0$. Wektor $\mathbf{n} = (A, B)$ jest wektorem normalnym prostej, a $\mathbf{v} = (-B, A)$ — wektorem kierunkowym.
+2. **Okrąg (Circle)** o środku $S = (x_0, y_0)$ i promieniu $r > 0$:
+   $$(x - x_0)^2 + (y - y_0)^2 = r^2.$$
+3. **Elipsa (Ellipse)** o środku $(0, 0)$ i półosiach $a \ge b > 0$:
+   $$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \qquad c = \sqrt{a^2 - b^2}, \qquad e = \frac{c}{a} \in [0, 1).$$
+   Jest to zbiór punktów $P$, dla których suma odległości od ognisk $F_1(-c, 0), F_2(c, 0)$ jest stała: $|PF_1| + |PF_2| = 2a$.
+4. **Hiperbola (Hyperbola)** o środku $(0, 0)$:
+   $$\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1, \qquad c = \sqrt{a^2 + b^2}, \qquad e = \frac{c}{a} > 1,$$
+   z asymptotami $y = \pm \frac{b}{a} x$ oraz własnością $\bigl||PF_1| - |PF_2|\bigr| = 2a$.
+5. **Parabola (Parabola)** o ognisku $F(0, p)$ i kierownicy $y = -p$: $x^2 = 4py$ ($e = 1$).
+</FormalDef>
+
+<Theorem title="Wzór na odległość punktu od prostej i warunek styczności prostej do okręgu">
+1. **Odległość punktu od prostej (Point-to-Line Distance):** odległość punktu $P = (x_0, y_0)$ od prostej $l \colon Ax + By + C = 0$ ($A^2 + B^2 > 0$) wyraża się wzorem:
+   $$d(P, l) = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}.$$
+2. **Wzajemne położenie prostych:** dwie proste $l_1 \colon A_1 x + B_1 y + C_1 = 0$ oraz $l_2 \colon A_2 x + B_2 y + C_2 = 0$ są równoległe wtedy i tylko wtedy, gdy $A_1 B_2 - A_2 B_1 = 0$, oraz prostopadłe wtedy i tylko wtedy, gdy $A_1 A_2 + B_1 B_2 = 0$.
+3. **Styczność prostej do okręgu (Tangency Condition):** prosta $l$ jest styczna do okręgu o środku $S$ i promieniu $r > 0$ wtedy i tylko wtedy, gdy $d(S, l) = r$.
+</Theorem>
+
+<Proof collapsible title="Wektorowy dowód wzoru na odległość punktu od prostej">
+Wybierzmy dowolny punkt $Q = (x_1, y_1) \in l$, tzn. $Ax_1 + By_1 + C = 0$, skąd $C = -(Ax_1 + By_1)$. Odległość $d(P, l)$ jest równa długości rzutu ortogonalnego wektora $\overrightarrow{QP} = (x_0 - x_1, y_0 - y_1)$ na kierunek wektora normalnego $\mathbf{n} = (A, B)$:
+
+$$d(P, l) = \frac{|\overrightarrow{QP} \cdot \mathbf{n}|}{\|\mathbf{n}\|} = \frac{|A(x_0 - x_1) + B(y_0 - y_1)|}{\sqrt{A^2 + B^2}} = \frac{|Ax_0 + By_0 - (Ax_1 + By_1)|}{\sqrt{A^2 + B^2}} = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Proste pionowe, „okręgi” o ujemnym promieniu i kolejność półosi">
+1. **Postać kierunkowa $y = mx + k$ pomija proste pionowe:** prosta $x = 3$ nie ma współczynnika kierunkowego $m$. Gdy szukasz stycznej do okręgu przechodzącej przez punkt zewnętrzny $P$, warunek $y - y_P = m(x - x_P)$ może dać tylko jedno rozwiązanie — drugą styczną bywa prosta pionowa $x = x_P$!
+2. **Równanie $x^2 + y^2 + Dx + Ey + F = 0$ nie zawsze opisuje okrąg:** po zwinięciu do postaci kanonicznej $(x + \frac{D}{2})^2 + (y + \frac{E}{2})^2 = \frac{D^2 + E^2 - 4F}{4}$ prawa strona musi być ściśle dodatnia. Gdy jest równa $0$, zbiór redukuje się do jednego punktu; gdy jest ujemna — jest zbiorem pustym.
+3. **W elipsie $c^2 = |a^2 - b^2|$, a w hiperboli $c^2 = a^2 + b^2$:** w elipsie ogniska leżą zawsze wewnątrz krzywej ($c < \max(a, b)$), natomiast w hiperboli na zewnątrz ($c > a$).
+</Pitfall>
+
+<WorkedExample title="Wyznaczanie stycznych do okręgu i parametrów elipsy">
+**Zadanie A:** Wyznacz wszystkie wartości parametru $k \in \mathbb{R}$, dla których prosta $l \colon 3x - 4y + k = 0$ jest styczna do okręgu $(x - 1)^2 + (y + 2)^2 = 4$.
+
+**Rozwiązanie A:** Środek okręgu to $S = (1, -2)$, a promień $r = 2$. Warunek styczności $d(S, l) = r$ daje:
+$$\frac{|3(1) - 4(-2) + k|}{\sqrt{3^2 + (-4)^2}} = 2 \iff \frac{|11 + k|}{5} = 2 \iff |11 + k| = 10.$$
+Stąd $11 + k = 10 \implies k = -1$ lub $11 + k = -10 \implies k = -21$.
+
+**Zadanie B:** Sprowadź równanie $9x^2 + 25y^2 = 225$ do postaci kanonicznej i wyznacz ogniska oraz mimośród.
+
+**Rozwiązanie B:** Dzieląc obie strony przez $225$, dostajemy $\frac{x^2}{25} + \frac{y^2}{9} = 1$, czyli elipsę o półosiach $a = 5$, $b = 3$. Ogniskowa wynosi $c = \sqrt{25 - 9} = 4$, ogniska leżą w $F_1(-4, 0)$ i $F_2(4, 0)$, a mimośród wynosi $e = \frac{c}{a} = \frac{4}{5} = 0{,}8$.
+</WorkedExample>

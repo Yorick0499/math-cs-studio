@@ -20,13 +20,13 @@
       "slug": "algebra",
       "title": "Algebra i funkcje (Algebra)",
       "order": 2,
-      "topic_count": 4,
-      "exercise_count": 21,
+      "topic_count": 5,
+      "exercise_count": 28,
       "tiers": {
-        "1": 6,
-        "2": 6,
-        "3": 6,
-        "4": 3
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 4
       }
     },
     {
@@ -62,13 +62,13 @@
       "slug": "geometry",
       "title": "Geometria 2D i 3D (Geometry)",
       "order": 5,
-      "topic_count": 1,
-      "exercise_count": 4,
+      "topic_count": 3,
+      "exercise_count": 18,
       "tiers": {
-        "1": 1,
-        "2": 1,
-        "3": 1,
-        "4": 1
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 3
       }
     },
     {
@@ -310,6 +310,36 @@
       "has_lean_proofs": false
     },
     {
+      "id": "math/algebra/complex-numbers",
+      "title": "Liczby zespolone, postać trygonometryczna, wzór de Moivre'a i pierwiastki (Complex Numbers)",
+      "domain": "math",
+      "section": "algebra",
+      "order": 5,
+      "summary": "Ciało liczb zespolonych C, postać algebraiczna, sprzężenie i moduł, płaszczyzna Gaussa, postać trygonometryczna i wykładnicza Eulera, wzór de Moivre'a, pierwiastki n-tego stopnia oraz zasadnicze twierdzenie algebry.",
+      "prerequisites": [
+        "math/algebra/exp-log-trig",
+        "math/geometry/vectors-2d-3d"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "algebra",
+        "liczby-zespolone",
+        "de-moivre",
+        "wzor-eulera",
+        "pierwiastki-zespolone",
+        "plaszczyzna-gaussa"
+      ],
+      "path": "math/algebra/complex-numbers",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
       "id": "math/linear-algebra/matrices-linear-systems",
       "title": "Macierze i układy równań liniowych (Matrices & Linear Systems)",
       "domain": "math",
@@ -475,6 +505,69 @@
         "1": 1,
         "2": 1,
         "3": 1,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
+      "id": "math/geometry/analytic-geometry-2d",
+      "title": "Geometria analityczna 2D: proste, okręgi i krzywe stożkowe (2D Analytic Geometry & Conics)",
+      "domain": "math",
+      "section": "geometry",
+      "order": 2,
+      "summary": "Równanie ogólne i kierunkowe prostej, wektor normalny, odległość punktu od prostej, równanie okręgu i stycznej, oraz krzywe stożkowe — elipsa, parabola i hiperbola wraz z mimośrodem.",
+      "prerequisites": [
+        "math/geometry/vectors-2d-3d",
+        "math/algebra/linear-nonlinear-functions"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "geometria",
+        "geometria-analityczna",
+        "prosta",
+        "okrag",
+        "stozkowe",
+        "elipsa",
+        "hiperbola",
+        "jsxgraph"
+      ],
+      "path": "math/geometry/analytic-geometry-2d",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    },
+    {
+      "id": "math/geometry/analytic-geometry-3d",
+      "title": "Geometria analityczna w R³: płaszczyzny, proste i odległości (3D Analytic Geometry)",
+      "domain": "math",
+      "section": "geometry",
+      "order": 3,
+      "summary": "Równanie ogólne i parametryczne płaszczyzny, wektor normalny, prosta w postaci parametrycznej i kanonicznej w R³, wzajemne położenie prostych i płaszczyzn (proste skośne), kąty dwuścienne oraz odległości.",
+      "prerequisites": [
+        "math/geometry/vectors-2d-3d",
+        "math/linear-algebra/matrices-linear-systems"
+      ],
+      "estimated_minutes": 60,
+      "tags": [
+        "geometria",
+        "geometria-3d",
+        "plaszczyzna",
+        "prosta-w-r3",
+        "proste-skosne",
+        "odleglosc",
+        "r3f"
+      ],
+      "path": "math/geometry/analytic-geometry-3d",
+      "exercise_count": 7,
+      "tiers": {
+        "1": 2,
+        "2": 2,
+        "3": 2,
         "4": 1
       },
       "has_lean_proofs": false
@@ -655,13 +748,13 @@
     }
   ],
   "stats": {
-    "total_topics": 18,
-    "total_exercises": 96,
+    "total_topics": 21,
+    "total_exercises": 117,
     "tier_totals": {
-      "1": 27,
-      "2": 28,
-      "3": 25,
-      "4": 16
+      "1": 33,
+      "2": 34,
+      "3": 31,
+      "4": 19
     }
   }
 }

@@ -1,0 +1,120 @@
+exercises:
+  - id: cplx-01
+    title: Moduł liczby zespolonej
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [liczby-zespolone, modul]
+    prompt_mdx: "Oblicz moduł $|z|$ liczby zespolonej $z = 3 - 4i$."
+    hints:
+      - "Dla $z = a + bi$ moduł wyraża się wzorem $|z| = \\sqrt{a^2 + b^2}$."
+      - "Podstaw $a = 3$ oraz $b = -4$ (pamiętaj, że $(-4)^2 = 16$)."
+    solution_mdx: "Ze wzoru na moduł liczby zespolonej:\n\n$$|3 - 4i| = \\sqrt{3^2 + (-4)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.$$"
+    expected:
+      expression: "5"
+    regression:
+      pass_cases: ["5", "sqrt(25)"]
+      fail_cases: ["25", "7", "-5"]
+
+  - id: cplx-02
+    title: Część rzeczywista iloczynu liczb zespolonych
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [mnozenie-zespolone, czesc-rzeczywista]
+    prompt_mdx: "Oblicz część rzeczywistą $\\operatorname{Re}(z)$ iloczynu $z = (2 + 3i)(1 - 4i)$."
+    hints:
+      - "Wymnóż nawiasy jak dwumiany i skorzystaj z $i^2 = -1$."
+      - "Część rzeczywista iloczynu $(a + bi)(c + di)$ to $ac - bd$."
+    solution_mdx: "Wymnażamy:\n\n$$(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2 = 2 - 5i + 12 = 14 - 5i.$$\n\nStąd $\\operatorname{Re}(z) = 14$."
+    expected:
+      expression: "14"
+    regression:
+      pass_cases: ["14", "2 + 12"]
+      fail_cases: ["-10", "-5", "2"]
+
+  - id: cplx-03
+    title: Część urojona ilorazu liczb zespolonych
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [dzielenie-zespolone, sprzezenie, czesc-urojona]
+    prompt_mdx: "Oblicz część urojoną $\\operatorname{Im}(w)$ ilorazu $w = \\frac{5 + i}{1 - i}$ (pamiętaj, że $\\operatorname{Im}(w) \\in \\mathbb{R}$)."
+    hints:
+      - "Pomnóż licznik i mianownik przez sprzężenie mianownika $(1 + i)$."
+      - "Mianownik wynosi $(1 - i)(1 + i) = 1^2 + 1^2 = 2$."
+    solution_mdx: "Rozszerzamy ułamek przez sprzężenie $(1 + i)$:\n\n$$w = \\frac{(5 + i)(1 + i)}{(1 - i)(1 + i)} = \\frac{5 + 5i + i + i^2}{2} = \\frac{4 + 6i}{2} = 2 + 3i.$$\n\nStąd $\\operatorname{Im}(w) = 3$."
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3", "6/2"]
+      fail_cases: ["2", "6", "-3"]
+
+  - id: cplx-04
+    title: Argument główny w drugiej ćwiartce
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [postac-trygonometryczna, argument-glowny]
+    prompt_mdx: "Wyznacz argument główny $\\operatorname{Arg}(z) \\in [0, 2\\pi)$ liczby zespolonej $z = -1 + i\\sqrt{3}$ (użyj symbolu `pi`)."
+    hints:
+      - "Oblicz moduł $r = \\sqrt{(-1)^2 + (\\sqrt{3})^2} = 2$, skąd $\\cos\\varphi = -\\frac{1}{2}$ oraz $\\sin\\varphi = \\frac{\\sqrt{3}}{2}$."
+      - "Punkt $(-1, \\sqrt{3})$ leży w II ćwiartce płaszczyzny Gaussa, czyli $\\varphi \\in (\\frac{\\pi}{2}, \\pi)$."
+    solution_mdx: "Mamy $|z| = 2$, zatem $\\cos\\varphi = -\\frac{1}{2}$ i $\\sin\\varphi = \\frac{\\sqrt{3}}{2}$. W przedziale $[0, 2\\pi)$ odpowiada to dokładnie kątowi:\n\n$$\\operatorname{Arg}(z) = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}.$$"
+    expected:
+      expression: "2*pi/3"
+    regression:
+      pass_cases: ["2*pi/3", "pi - pi/3"]
+      fail_cases: ["-pi/3", "pi/3", "4*pi/3"]
+
+  - id: cplx-05
+    title: Potęgowanie wzorem de Moivre'a
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [wzor-de-moivrea, potegowanie-zespolone]
+    prompt_mdx: "Oblicz dokładną wartość wyrażenia $(1 + i)^8$ za pomocą wzoru de Moivre'a."
+    hints:
+      - "Zapisz $1 + i$ w postaci trygonometrycznej: $|1 + i| = \\sqrt{2}$, $\\operatorname{Arg}(1 + i) = \\frac{\\pi}{4}$."
+      - "Zastosuj wzór de Moivre'a: $(\\sqrt{2})^8 \\bigl(\\cos(8 \\cdot \\frac{\\pi}{4}) + i\\sin(8 \\cdot \\frac{\\pi}{4})\\bigr)$."
+    solution_mdx: "Ponieważ $1 + i = \\sqrt{2}\\left(\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4}\\right)$, ze wzoru de Moivre'a:\n\n$$(1 + i)^8 = (\\sqrt{2})^8 (\\cos 2\\pi + i\\sin 2\\pi) = 2^4 \\cdot (1 + 0i) = 16.$$"
+    expected:
+      expression: "16"
+    regression:
+      pass_cases: ["16", "2^4"]
+      fail_cases: ["-16", "8", "32"]
+
+  - id: cplx-06
+    title: Parametr dla liczby czysto urojonej
+    difficulty: 3
+    mode: equation_set
+    estimated_minutes: 7
+    concepts: [liczba-czysto-urojona, czesc-rzeczywista]
+    prompt_mdx: "Wyznacz wszystkie liczby rzeczywiste $x \\in \\mathbb{R}$, dla których kwadrat liczby zespolonej $z = (x + 2i)^2$ jest liczbą **czysto urojoną** (tzn. $\\operatorname{Re}(z) = 0$). Podaj rozwiązania oddzielone przecinkiem."
+    hints:
+      - "Rozwiń kwadrat: $(x + 2i)^2 = x^2 + 4xi + 4i^2 = (x^2 - 4) + 4xi$."
+      - "Przyrównaj część rzeczywistą $x^2 - 4$ do zera."
+    solution_mdx: "Rozwijając wzór skróconego mnożenia:\n\n$$(x + 2i)^2 = (x^2 - 4) + 4xi.$$\n\nWarunek $\\operatorname{Re}(z) = 0$ daje $x^2 - 4 = 0 \\iff x \\in \\{-2, 2\\}$ (dla obu wartości część urojona $4x = \\pm 8 \\neq 0$)."
+    expected:
+      solutions: ["-2", "2"]
+    regression:
+      pass_cases: ["-2, 2", "2, -2"]
+      fail_cases: ["2", "-2", "-4, 4"]
+
+  - id: cplx-07
+    title: Pole wielokąta foremnego pierwiastków 6. stopnia z 64
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 9
+    concepts: [pierwiastki-zespolone, geometria-plaszczyzny-gaussa]
+    prompt_mdx: "Wszystkie sześć pierwiastków zespolonych równania $z^6 = 64$ tworzy na płaszczyźnie Gaussa wierzchołki sześciokąta foremnego. Oblicz dokładne pole tego sześciokąta."
+    hints:
+      - "Każdy pierwiastek równania $z^6 = 64$ ma ten sam moduł $r = \\sqrt[6]{64} = 2$, więc wierzchołki leżą na okręgu o promieniu $R = 2$."
+      - "Sześciokąt foremny wpisany w okrąg o promieniu $R$ dzieli się na $6$ trójkątów równobocznych o boku $R$."
+      - "Pole jednego trójkąta równobocznego o boku $2$ to $\\frac{2^2\\sqrt{3}}{4} = \\sqrt{3}$."
+    solution_mdx: "Rozwiązania równania $z^6 = 64$ mają moduł $R = \\sqrt[6]{64} = 2$ i argumenty $\\frac{k\\pi}{3}$ ($k = 0, \\dots, 5$), tworząc sześciokąt foremny o boku równym promieniowi $R = 2$. Jego pole wynosi:\n\n$$P = 6 \\cdot \\frac{R^2\\sqrt{3}}{4} = 6 \\cdot \\frac{4\\sqrt{3}}{4} = 6\\sqrt{3}.$$"
+    expected:
+      expression: "6*sqrt(3)"
+    regression:
+      pass_cases: ["6*sqrt(3)", "sqrt(108)"]
+      fail_cases: ["3*sqrt(3)", "12*sqrt(3)", "6"]
