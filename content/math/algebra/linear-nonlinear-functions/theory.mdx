@@ -1,0 +1,73 @@
+<Motivation title="Dlaczego rozróżnienie liniowości i nieliniowości jest fundamentem całej nauki?">
+Modele liniowe (prawo Hooke'a, prawo Ohma, regresja liniowa) są przewidywalne i analitycznie rozwiązywalne, lecz przyroda i algorytmika są pełne **zjawisk nieliniowych (Nonlinear Phenomena)**: rzut ukośny opisuje parabola, wzrost populacji — funkcja wykładnicza, a sieci neuronowe zawdzięczają swoją moc właśnie nieliniowym funkcjom aktywacji. Zrozumienie przejścia od prostej $y = ax + b$ do krzywych nieliniowych jest bezpośrednim wstępem do rachunku różniczkowego.
+</Motivation>
+
+<Intuition title="Stałe tempo zmian kontra zmienność krzywizny">
+Dla funkcji afinicznej $f(x) = ax + b$ przyrost wartości $\Delta f = f(x + h) - f(x) = a \cdot h$ zależy **wyłącznie** od długości kroku $h$, a nie od punktu startowego $x$. Dla paraboli $g(x) = ax^2 + bx + c$ nachylenie zmienia się w każdym punkcie — im dalej od wierzchołka $x_w = -\frac{b}{2a}$, tym bardziej stroma staje się krzywa.
+
+<MafsPlot
+  title="Eksplorator paraboli f(x) = ax² + bx + c z ruchomą styczną"
+  fn="a * x^2 + b * x + c"
+  xDomain={[-5, 5]}
+  yDomain={[-5, 6]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "a", min: -2, max: 2, step: 0.1, initial: 0.5 },
+    { name: "b", label: "b", min: -4, max: 4, step: 0.2, initial: -1 },
+    { name: "c", label: "c", min: -3, max: 3, step: 0.2, initial: 0 }
+  ]}
+  caption="Ustaw a = 0, aby zredukować parabolę do funkcji liniowej (stałe nachylenie stycznej). Dla a ≠ 0 przesuwaj punkt po osi OX i obserwuj zmianę nachylenia."
+/>
+
+W przestrzeni dwóch zmiennych nieliniowy odpowiednik paraboli to **paraboloida eliptyczna (Elliptic Paraboloid)** $z = \alpha(x^2 + y^2)$ — klasyczny model wypukłej funkcji kosztu w optymalizacji gradientowej.
+
+<Scene3D
+  preset="paraboloid"
+  title="Wypukła paraboloida w przestrzeni R³"
+  caption="Obracaj scenę myszą (tryb GPU demand). Każdy przekrój pionowy tej powierzchni jest parabolą, a punkt na samym dnie stanowi jedyne minimum globalne."
+/>
+</Intuition>
+
+<FormalDef title="Funkcja liniowa, afiniczna oraz kwadratowa">
+1. Odwzorowanie $L \colon \mathbb{R} \to \mathbb{R}$ nazywamy **liniowym w sensie algebry liniowej (Linear Map)**, jeśli spełnia zasadę superpozycji:
+$$\forall x, y \in \mathbb{R}\;\; \forall \alpha, \beta \in \mathbb{R} \quad L(\alpha x + \beta y) = \alpha L(x) + \beta L(y).$$
+W $\mathbb{R}$ ma ono postać $L(x) = ax$.
+2. Funkcję $f(x) = ax + b$ ($a, b \in \mathbb{R}$) nazywamy w analizie **funkcją afiniczną (Affine Function)** (w szkole nazywaną potocznie liniową); jej wykresem jest prosta o współczynniku kierunkowym $a$.
+3. Funkcję $q(x) = ax^2 + bx + c$ ($a \neq 0$, $b, c \in \mathbb{R}$) nazywamy **funkcją kwadratową (Quadratic Function)** z wyróżnikiem $\Delta = b^2 - 4ac$.
+</FormalDef>
+
+<Theorem title="Postać kanoniczna (Vertex Form) i wzory na miejsca zerowe">
+Każdą funkcję kwadratową $q(x) = ax^2 + bx + c$ ($a \neq 0$) można jednoznacznie zapisać w postaci kanonicznej:
+
+$$q(x) = a\left(x - p\right)^2 + r, \qquad p = -\frac{b}{2a}, \quad r = -\frac{\Delta}{4a}.$$
+
+Jeśli $\Delta \ge 0$, to równanie $q(x) = 0$ ma rozwiązania rzeczywiste $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$; dla $\Delta < 0$ zbiór miejsc zerowych rzeczywistych jest pusty.
+</Theorem>
+
+<Proof collapsible title="Dowód przez uzupełnianie do pełnego kwadratu (Completing the Square)">
+Wyłączamy $a \neq 0$ przed nawias:
+
+$$q(x) = a\left(x^2 + \frac{b}{a}x\right) + c = a\left[\left(x + \frac{b}{2a}\right)^2 - \frac{b^2}{4a^2}\right] + c = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a}.$$
+
+Przyrównując wyrażenie do zera otrzymujemy $\left(x + \frac{b}{2a}\right)^2 = \frac{\Delta}{4a^2}$. Ponieważ lewa strona jest nieujemna dla $x \in \mathbb{R}$, rozwiązania rzeczywiste istnieją dokładnie wtedy, gdy $\Delta \ge 0$, dając $x = \frac{-b \pm \sqrt{\Delta}}{2a}$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Funkcja f(x) = 2x + 3 nie jest liniowa w sensie algebry liniowej!">
+Sprawdźmy warunek addytywności dla $f(x) = 2x + 3$:
+
+$$f(1 + 1) = f(2) = 7 \neq 10 = 5 + 5 = f(1) + f(1).$$
+
+Każde przekształcenie liniowe spełnia $L(0) = 0$. Wyraz wolny $b \neq 0$ przesuwa prostą poza początek układu współrzędnych, czyniąc odwzorowanie **afinicznym**, a nie jednorodnie liniowym.
+</Pitfall>
+
+<WorkedExample title="Punkt przecięcia prostej z parabolą i warunek styczności">
+Dla jakich wartości parametru $k \in \mathbb{R}$ prosta $y = 2x + k$ jest **styczna** do paraboli $y = x^2$?
+
+**Krok 1 (Układ równań):** Przyrównujemy wzory obu funkcji: $x^2 = 2x + k \iff x^2 - 2x - k = 0$.
+
+**Krok 2 (Warunek pojedynczego punktu wspólnego):** Prosta nierównoległa do osi $OY$ jest styczna do paraboli dokładnie wtedy, gdy równanie kwadratowe ma jedno rozwiązanie podwójne, czyli $\Delta = 0$:
+
+$$\Delta = (-2)^2 - 4 \cdot 1 \cdot (-k) = 4 + 4k = 0 \iff k = -1.$$
+
+**Wniosek:** Prosta $y = 2x - 1$ jest styczna do paraboli $y = x^2$ w punkcie $(1, 1)$.
+</WorkedExample>

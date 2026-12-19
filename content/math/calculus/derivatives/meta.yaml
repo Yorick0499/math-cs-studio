@@ -1,0 +1,11 @@
+id: math/calculus/derivatives
+title: Pochodna funkcji (Derivative of a Function)
+domain: math
+section: calculus
+order: 2
+summary: Definicja pochodnej jako granicy ilorazu różnicowego, interpretacja geometryczna stycznej, reguły różniczkowania oraz formalny dowód liniowości w Lean 4.
+prerequisites:
+  - math/algebra/linear-nonlinear-functions
+  - math/calculus/limits-intro
+estimated_minutes: 55
+tags: [analiza, pochodna, styczna, regula-lancuchowa, lean4]

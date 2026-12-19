@@ -1,0 +1,10 @@
+id: math/algebra/linear-nonlinear-functions
+title: Funkcje liniowe i nieliniowe (Linear & Nonlinear Functions)
+domain: math
+section: algebra
+order: 2
+summary: Geometria funkcji liniowych, kwadratowych i wielomianowych, własność superpozycji, wyróżnik trójmianu oraz interpretacja powierzchniowa w R³.
+prerequisites:
+  - math/algebra/functions-intro
+estimated_minutes: 45
+tags: [algebra, funkcja-liniowa, funkcja-kwadratowa, nieliniowosc, parabola]

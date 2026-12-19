@@ -1,0 +1,68 @@
+<Motivation title="Jak zsumować nieskończenie wiele nieskończenie małych przyczynków?">
+Jeśli znamy zmienną w czasie prędkość $v(t)$, jak obliczyć przebytą drogę? Jeśli znamy gęstość zmiennego pola sił lub rozkład prawdopodobieństwa $p(x)$, jak wyznaczyć całkowitą pracę lub prawdopodobieństwo zdarzenia? **Całka (Integral)** uogólnia dyskretne sumowanie na obszary ciągłe, a **Podstawowe Twierdzenie Rachunku Różniczkowego i Całkowego** spina ją w jeden dualny mechanizm z pochodną.
+</Motivation>
+
+<Intuition title="Pole pod wykresem i objętość jako kumulacja przekrojów">
+Pole pod wykresem nieujemnej funkcji ciągłej $f \colon [a, b] \to \mathbb{R}$ przybliżamy sumą pól wąskich prostokątów $\sum_{i=1}^{n} f(\xi_i)\,\Delta x_i$. Gdy szerokość pasków $\Delta x_i \to 0$, granica tych sum staje się **całką oznaczoną Riemanna** $\int_a^b f(x)\,dx$.
+
+<MafsPlot
+  title="Funkcja podcałkowa f(x) = ax² + b i jej pierwotna F(x)"
+  functions={[
+    { expr: "a * x^2 + b", label: "f(x)" },
+    { expr: "(a / 3) * x^3 + b * x", label: "F(x)", dashed: true }
+  ]}
+  xDomain={[-4, 4]}
+  yDomain={[-5, 6]}
+  sliders={[
+    { name: "a", label: "a", min: -1.5, max: 1.5, step: 0.1, initial: 0.6 },
+    { name: "b", label: "b", min: -2, max: 3, step: 0.2, initial: 0.5 }
+  ]}
+  caption="Linia ciągła to funkcja podcałkowa f(x), a linia przerywana — jej funkcja pierwotna F(x) (z F(0) = 0). Tam gdzie f(x) > 0, pierwotna F(x) rośnie."
+/>
+
+W trzech wymiarach ta sama zasada pozwala obliczać objętości brył przez całkowanie pól przekrojów — tutaj możesz zbadać objętość czworościanu w przestrzeni $\mathbb{R}^3$.
+
+<Scene3D
+  preset="tetrahedron"
+  title="Objętość bryły w R³ jako trójwymiarowy analog całki"
+  caption="Zmieniaj wymiary czworościanu (tryb oszczędzania GPU: frameloop='demand') — jego objętość wynosi 1/3 pola podstawy razy wysokość, co wynika z całki ∫₀ʰ (z/h)² P dz."
+/>
+</Intuition>
+
+<FormalDef title="Funkcja pierwotna (Antiderivative) i całka nieoznaczona">
+Niech $I \subseteq \mathbb{R}$ będzie przedziałem, a $f \colon I \to \mathbb{R}$. Funkcję różniczkowalną $F \colon I \to \mathbb{R}$ nazywamy **funkcją pierwotną** funkcji $f$ na $I$, gdy:
+
+$$\forall x \in I \quad F'(x) = f(x).$$
+
+Rodzinę wszystkich funkcji pierwotnych funkcji $f$ na przedziale $I$ nazywamy **całką nieoznaczoną (Indefinite Integral)** i zapisujemy:
+
+$$\int f(x)\,dx = F(x) + C, \qquad C \in \mathbb{R}.$$
+</FormalDef>
+
+<Theorem title="Podstawowe twierdzenie rachunku różniczkowego i całkowego (Newtona–Leibniza)">
+Jeśli $f \colon [a, b] \to \mathbb{R}$ jest funkcją ciągłą, a $F \colon [a, b] \to \mathbb{R}$ jest dowolną jej funkcją pierwotną ($F' = f$), to:
+
+$$\int_{a}^{b} f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_{a}^{b}.$$
+</Theorem>
+
+<Proof collapsible title="Szkic dowodu przez funkcję górnej granicy całkowania">
+Zdefiniujmy $G(x) = \int_a^x f(t)\,dt$ dla $x \in [a, b]$. Z twierdzenia o wartości średniej dla całek dla małego $h$ mamy $\frac{G(x + h) - G(x)}{h} = \frac{1}{h}\int_x^{x+h} f(t)\,dt = f(c_h)$ dla pewnego $c_h$ między $x$ a $x + h$. Z ciągłości $f$ wynika $G'(x) = \lim_{h \to 0} f(c_h) = f(x)$. Skoro $G' = F'$, na przedziale $[a, b]$ zachodzi $G(x) = F(x) + C$. Podstawiając $x = a$ dostajemy $0 = G(a) = F(a) + C \implies C = -F(a)$, skąd dla $x = b$ mamy $\int_a^b f(t)\,dt = G(b) = F(b) - F(a)$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Nie wolno stosować wzoru Newtona–Leibniza przez osobliwość!">
+Rozważmy pozornie niewinną całkę $\int_{-1}^{1} \frac{1}{x^2}\,dx$. Mechaniczne podstawienie pierwotnej $F(x) = -\frac{1}{x}$ dałoby absurdalny wynik ujemny:
+
+$$\left[-\frac{1}{x}\right]_{-1}^{1} = -1 - 1 = -2 < 0,$$
+
+mimo że funkcja podcałkowa $\frac{1}{x^2} > 0$ jest ściśle dodatnia! Błąd wynika z faktu, że $\frac{1}{x^2}$ **nie jest ciągła ani ograniczona** w punkcie $x = 0 \in [-1, 1]$ — całka niewłaściwa jest w rzeczywistości rozbieżna do $+\infty$.
+</Pitfall>
+
+<WorkedExample title="Całkowanie przez części (Integration by Parts)">
+Oblicz całkę nieoznaczoną $\int x \ln(x)\,dx$ dla $x > 0$.
+
+**Krok 1 (Dobór czynników $u$ i $dv$ wg reguły LIATE):** Wybieramy $u = \ln(x)$ (prostsza pochodna $du = \frac{1}{x}\,dx$) oraz $dv = x\,dx$ (pierwotna $v = \frac{x^2}{2}$).
+
+**Krok 2 (Zastosowanie wzoru $\int u\,dv = uv - \int v\,du$):**
+
+$$\int x \ln(x)\,dx = \frac{x^2}{2}\ln(x) - \int \frac{x^2}{2} \cdot \frac{1}{x}\,dx = \frac{x^2}{2}\ln(x) - \frac{1}{2}\int x\,dx = \frac{x^2}{2}\ln(x) - \frac{x^2}{4} + C.$$
+</WorkedExample>

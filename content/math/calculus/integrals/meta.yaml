@@ -1,0 +1,10 @@
+id: math/calculus/integrals
+title: Całka nieoznaczona i oznaczona (Indefinite & Definite Integrals)
+domain: math
+section: calculus
+order: 3
+summary: Funkcja pierwotna, sumy Riemanna, podstawowe twierdzenie rachunku różniczkowego i całkowego (Newtona-Leibniza), podstawienie oraz całkowanie przez części.
+prerequisites:
+  - math/calculus/derivatives
+estimated_minutes: 55
+tags: [analiza, calka, pierwotna, riemann, newton-leibniz]

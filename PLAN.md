@@ -43,6 +43,6 @@ Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `m
 - [x] **DoD:** Sandbox limit & runtime unit tests pass; `make verify` passes; PR merged.
 
 ## M6 — Reference Vertical Slice (Gold Standard Polish Content)
-- [ ] Math (3 connected DAG topics in `content/math/`): *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* → *Całka nieoznaczona i oznaczona* with full pedagogical anatomy, Mafs/3D visuals, Tiers 1–4 exercises (≥1 JSXGraph 2D + ≥1 Lean 4 proof), and Section Problem Set.
-- [ ] Programming (1 topic in `content/programming/python/`): *NumPy i analiza wektorowa w praktyce* (Python + `matplotlib`).
-- [ ] **DoD:** Full math/code/content regression green via `make verify`; final `README.md` sync; PR merged.
+- [x] Math (3 connected DAG topics in `content/math/`): *Funkcje liniowe i nieliniowe* → *Pochodna funkcji* → *Całka nieoznaczona i oznaczona* with full pedagogical anatomy, Mafs/3D visuals, Tiers 1–4 exercises (≥1 JSXGraph 2D + ≥1 Lean 4 proof), and Section Problem Set.
+- [x] Programming (1 topic in `content/programming/python/`): *NumPy i analiza wektorowa w praktyce* (Python + `matplotlib`).
+- [x] **DoD:** Full math/code/content regression green via `make verify`; final `README.md` sync; PR merged.

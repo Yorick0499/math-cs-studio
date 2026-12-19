@@ -1,0 +1,63 @@
+<Motivation title="Jak zmierzyć prędkość chwilową i optymalny kierunek spadku?">
+Średnia prędkość na odcinku czasu $\Delta t$ to iloraz $\frac{\Delta s}{\Delta t}$, lecz prędkościomierz w samochodzie czy algorytm **spadku gradientowego (Gradient Descent)** w uczeniu maszynowym potrzebują **chwilowego tempa zmian (Instantaneous Rate of Change)** w pojedynczym punkcie. **Pochodna (Derivative)** rozwiązuje ten problem, zastępując krzywą nieliniową w mikroskali jej najlepszym przybliżeniem liniowym — prostą styczną.
+</Motivation>
+
+<Intuition title="Sieczna przechodzi w styczną, gdy h → 0">
+Prosta sieczna łącząca punkty $(x_0, f(x_0))$ oraz $(x_0 + h, f(x_0 + h))$ ma nachylenie $\frac{f(x_0 + h) - f(x_0)}{h}$. Gdy przybliżamy drugi punkt do pierwszego ($h \to 0$), sieczna obraca się ku **stycznej (Tangent Line)** o nachyleniu równym $f'(x_0)$.
+
+<MafsPlot
+  title="Funkcja sześcienna f(x) = ax³ + bx oraz ruchoma prosta styczna"
+  fn="a * x^3 + b * x"
+  xDomain={[-4, 4]}
+  yDomain={[-5, 5]}
+  interactivePoint={true}
+  sliders={[
+    { name: "a", label: "a", min: -1, max: 1, step: 0.1, initial: 0.4 },
+    { name: "b", label: "b", min: -3, max: 3, step: 0.2, initial: -1.2 }
+  ]}
+  caption="Przesuwaj punkt po osi OX. W miejscach, gdzie styczna jest pozioma (f'(x) = 0), funkcja osiąga ekstrema lokalne."
+/>
+</Intuition>
+
+<FormalDef title="Pochodna funkcji w punkcie">
+Niech $f \colon (a, b) \to \mathbb{R}$ oraz $x_0 \in (a, b)$. Mówimy, że funkcja $f$ jest **różniczkowalna (Differentiable)** w punkcie $x_0$, jeśli istnieje skończona granica ilorazu różnicowego:
+
+$$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}.$$
+
+Liczbę $f'(x_0)$ nazywamy **pochodną funkcji $f$ w punkcie $x_0$**, a równanie prostej stycznej do wykresu w punkcie $(x_0, f(x_0))$ ma postać $y = f(x_0) + f'(x_0)(x - x_0)$.
+</FormalDef>
+
+<Theorem title="Różniczkowalność implikuje ciągłość (Differentiability ⇒ Continuity)">
+Jeśli funkcja $f$ jest różniczkowalna w punkcie $x_0$, to $f$ jest **ciągła (Continuous)** w punkcie $x_0$, czyli $\lim_{x \to x_0} f(x) = f(x_0)$.
+</Theorem>
+
+<Proof collapsible title="Dowód z arytmetyki granic">
+Dla $x \neq x_0$ zapiszmy tożsamość:
+
+$$f(x) - f(x_0) = \frac{f(x) - f(x_0)}{x - x_0} \cdot (x - x_0).$$
+
+Przechodząc do granicy przy $x \to x_0$ i korzystając z istnienia skończonej pochodnej $f'(x_0)$, otrzymujemy:
+
+$$\lim_{x \to x_0} \big(f(x) - f(x_0)\big) = f'(x_0) \cdot 0 = 0 \implies \lim_{x \to x_0} f(x) = f(x_0). \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Ciągłość NIE gwarantuje różniczkowalności!">
+Twierdzenie odwrotne jest fałszywe! Rozważmy funkcję $f(x) = |x|$ w punkcie $x_0 = 0$:
+
+- Jest ona ciągła w $0$, ponieważ $\lim_{x \to 0} |x| = 0 = f(0)$.
+- Jednak pochodne jednostronne różnią się: $\lim_{h \to 0^+} \frac{|h|}{h} = +1$, natomiast $\lim_{h \to 0^-} \frac{|h|}{h} = -1$.
+
+„Ostre załamanie” wykresu (ostrze / *corner*) uniemożliwia istnienie jednoznacznej stycznej w punkcie $x_0 = 0$.
+</Pitfall>
+
+<WorkedExample title="Reguła łańcuchowa (Chain Rule) dla funkcji złożonej">
+Oblicz pochodną funkcji $f(x) = \sin(3x^2 + 1)$.
+
+**Krok 1 (Rozkład na funkcję zewnętrzną i wewnętrzną):** Przyjmijmy $g(u) = \sin(u)$ oraz $u(x) = 3x^2 + 1$.
+
+**Krok 2 (Pochodne składowe):** $g'(u) = \cos(u)$ oraz $u'(x) = 6x$.
+
+**Krok 3 (Złożenie wg reguły łańcuchowej $(g \circ u)'(x) = g'(u(x)) \cdot u'(x)$):**
+
+$$f'(x) = \cos(3x^2 + 1) \cdot 6x = 6x\cos(3x^2 + 1).$$
+</WorkedExample>

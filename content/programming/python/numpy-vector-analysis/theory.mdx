@@ -1,0 +1,63 @@
+<Motivation title="Dlaczego pętle Pythona są zbyt wolne dla matematyki obliczeniowej?">
+W analizie danych, symulacjach fizycznych i uczeniu maszynowym operujemy na milionach współrzędnych wektorów i macierzy. Czyste pętle `for` w interpreterze Pythona wiążą się z narzutem dynamicznego typowania w każdej iteracji. Biblioteka **NumPy** przechowuje tablice `ndarray` w ciągłym bloku pamięci C i wykonuje operacje wektorowe (**Vectorization / SIMD**) nawet 50–100× szybciej, a **Matplotlib** pozwala natychmiast zweryfikować geometrię i zbieżność na wykresie.
+</Motivation>
+
+<Intuition title="Rzut ortogonalny i dekompozycja wektora w NumPy">
+Każdy wektor $\vec{u} \in \mathbb{R}^n$ można rozłożyć na dwie prostopadłe składowe względem niezerowego kierunku $\vec{v}$: składową równoległą (**rzut ortogonalny**, $\mathrm{proj}_{\vec{v}}(\vec{u})$) oraz resztę prostopadłą $\vec{u}_{\perp} = \vec{u} - \mathrm{proj}_{\vec{v}}(\vec{u})$. Ten prosty pomysł leży u podstaw regresji najmniejszych kwadratów (Least Squares) oraz algorytmu Grama–Schmidta.
+
+<MafsPlot
+  preset="vector-addition"
+  title="Geometria operacji wektorowych w R²"
+  caption="Przeciągaj wektory u oraz v — zauważ, jak zmienia się iloczyn skalarny u·v oraz pole równoległoboku |det(u, v)|, które w NumPy obliczamy przez np.dot(u, v)."
+/>
+</Intuition>
+
+<FormalDef title="Norma euklidesowa, rzut ortogonalny i numeryczny gradient">
+Dla wektorów $\vec{u}, \vec{v} \in \mathbb{R}^n$ ($\vec{v} \neq \vec{0}$) reprezentowanych jako jednowymiarowe tablice `numpy.ndarray`:
+
+1. **Norma $L_2$:** $\|\vec{u}\|_2 = \sqrt{\vec{u} \cdot \vec{u}}$ (`np.linalg.norm(u)`).
+2. **Rzut ortogonalny $\vec{u}$ na $\vec{v}$ (Orthogonal Projection):**
+$$\mathrm{proj}_{\vec{v}}(\vec{u}) = \frac{\vec{u} \cdot \vec{v}}{\vec{v} \cdot \vec{v}}\,\vec{v} \qquad \text{(w NumPy: } \texttt{(np.dot(u, v) / np.dot(v, v)) * v}\text{)}.$$
+3. **Różniczkowanie numeryczne na siatce (Central Differences):** dla równomiernej siatki $x_k$ o kroku $\Delta x$, funkcja `np.gradient(y, x)` oblicza przybliżenie pochodnej $f'(x_k) \approx \frac{f(x_{k+1}) - f(x_{k-1})}{2\Delta x}$.
+</FormalDef>
+
+<Theorem title="Nierówność Cauchy'ego–Schwarza i ortogonalność reszty rzutu">
+Dla dowolnych wektorów $\vec{u}, \vec{v} \in \mathbb{R}^n$ ($\vec{v} \neq \vec{0}$) zachodzą:
+
+1. $|\vec{u} \cdot \vec{v}| \le \|\vec{u}\|_2\,\|\vec{v}\|_2$.
+2. Wektor resztowy $\vec{r} = \vec{u} - \mathrm{proj}_{\vec{v}}(\vec{u})$ jest ortogonalny do $\vec{v}$, tzn. $\vec{r} \cdot \vec{v} = 0$.
+</Theorem>
+
+<Proof collapsible title="Dowód algebraiczny ortogonalności reszty">
+Obliczamy bezpośrednio iloczyn skalarny $\vec{r} \cdot \vec{v}$ korzystając z dwuliniowości:
+
+$$\vec{r} \cdot \vec{v} = \left(\vec{u} - \frac{\vec{u} \cdot \vec{v}}{\vec{v} \cdot \vec{v}}\,\vec{v}\right) \cdot \vec{v} = (\vec{u} \cdot \vec{v}) - \frac{\vec{u} \cdot \vec{v}}{\vec{v} \cdot \vec{v}}\,(\vec{v} \cdot \vec{v}) = (\vec{u} \cdot \vec{v}) - (\vec{u} \cdot \vec{v}) = 0.$$
+
+Z twierdzenia Pitagorasa $\|\vec{u}\|_2^2 = \|\mathrm{proj}_{\vec{v}}(\vec{u})\|_2^2 + \|\vec{r}\|_2^2 \ge \frac{(\vec{u}\cdot\vec{v})^2}{\|\vec{v}\|_2^2}$, skąd wynika nierówność Cauchy'ego–Schwarza. $\blacksquare$
+</Proof>
+
+<Pitfall title="Wycinki (Slices) w NumPy to widoki pamięci, a nie kopie!">
+W przeciwieństwie do standardowych list Pythona, wycinek `sub = arr[:3]` w NumPy zwraca **widok (View)** współdzielący ten sam bufor pamięci z `arr`. Modyfikacja `sub[0] = 99` nadpisuje oryginalną tablicę `arr`! W algorytmach iteracyjnych (np. Gram–Schmidt) zawsze twórz jawną kopię przez `v = vec.astype(float).copy()`.
+</Pitfall>
+
+<WorkedExample title="Wektoryzacja analizy sygnału i wykres Matplotlib">
+Wygeneruj siatkę $x \in [0, 2\pi]$, oblicz $f(x) = \sin(x) + 0.5\cos(2x)$ oraz przybliżenie pochodnej $f'(x)$ funkcją `np.gradient`, a następnie narysuj obie krzywe:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+y = np.sin(x) + 0.5 * np.cos(2 * x)
+dy = np.gradient(y, x)
+
+plt.figure(figsize=(6, 3.2))
+plt.plot(x, y, label="f(x)")
+plt.plot(x, dy, linestyle="--", label="f'(x) ≈ np.gradient")
+plt.grid(True, alpha=0.3)
+plt.legend()
+plt.show()
+```
+
+Dzięki wektoryzacji wszystkie 200 punktów przetwarzane są w jednym wywołaniu natywnej biblioteki C bez ani jednej pętli `for`.
+</WorkedExample>

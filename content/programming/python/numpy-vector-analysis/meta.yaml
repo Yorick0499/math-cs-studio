@@ -1,0 +1,10 @@
+id: programming/python/numpy-vector-analysis
+title: NumPy i analiza wektorowa w praktyce (NumPy & Vector Analysis)
+domain: programming
+section: python
+order: 1
+summary: Wektoryzacja obliczeń numerycznych w Pythonie z użyciem NumPy, iloczyn skalarny, rzut ortogonalny, ortogonalizacja Grama-Schmidta oraz wizualizacja w Matplotlib.
+prerequisites:
+  - math/geometry/vectors-2d-3d
+estimated_minutes: 50
+tags: [python, numpy, matplotlib, wektory, analiza-numeryczna, gram-schmidt]
