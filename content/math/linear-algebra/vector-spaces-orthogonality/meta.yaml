@@ -1,0 +1,10 @@
+id: math/linear-algebra/vector-spaces-orthogonality
+title: Przestrzenie wektorowe, bazy, twierdzenie o rzędzie i ortogonalizacja Grama–Schmidta (Vector Spaces & Orthogonality)
+domain: math
+section: linear-algebra
+order: 3
+summary: Aksjomaty przestrzeni wektorowej, podprzestrzenie, liniowa niezależność, baza i wymiar, twierdzenie o rzędzie i wymiarze jądra (Rank-Nullity), iloczyn skalarny, bazy ortonormalne, algorytm Grama-Schmidta, rzuty ortogonalne oraz metoda najmniejszych kwadratów.
+prerequisites:
+  - math/linear-algebra/eigenvalues-diagonalization
+estimated_minutes: 65
+tags: [algebra-liniowa, przestrzenie-wektorowe, baza, rank-nullity, gram-schmidt, ortogonalnosc, lean4]

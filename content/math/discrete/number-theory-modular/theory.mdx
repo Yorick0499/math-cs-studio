@@ -1,0 +1,78 @@
+<Motivation title="Od „najczystszej” teorii liczb Gaussa do szyfrowania RSA i tablic haszujących">
+Carl Friedrich Gauss nazwał **teorię liczb (Number Theory)** „królową matematyki”, a jeszcze w 1940 roku G. H. Hardy był dumny, że „nikt nigdy nie znalazł dla niej zastosowania praktycznego”. Zaledwie trzy dekady później okazało się, że **arytmetyka modularna (Modular Arithmetic)**, rozszerzony algorytm Euklidesa i **małe twierdzenie Fermata (Fermat's Little Theorem)** stały się fundamentem całej współczesnej kryptografii z kluczem publicznym (**RSA**, wymiana kluczy Diffiego–Hellmana, krzywe eliptyczne).
+
+Codziennie korzystają z niej także tablice haszujące, sumy kontrolne (CRC, numery PESEL/IBAN) i generatory liczb pseudolosowych.
+</Motivation>
+
+<Intuition title="Arytmetyka zegarowa i okresowość potęg modulo m">
+Kongruencja $a \equiv b \pmod m$ oznacza, że $a$ i $b$ leżą w tej samej pozycji na „zegarze” z $m$ godzinami (dają tę samą resztę z dzielenia przez $m$). Dodawanie i mnożenie można wykonywać bezpośrednio na resztach, dzięki czemu potęgi takie jak $2^{1000} \bmod 11$ obliczamy w ułamku sekundy bez budowania liczb o setkach cyfr.
+
+Co więcej, **algorytm Euklidesa (Euclidean Algorithm)** opiera się na genialnym niezmienniku $\gcd(a, b) = \gcd(b, a \bmod b)$, który redukuje liczby wykładniczo szybko (w $O(\log \min(a, b))$ krokach). Poniższy wykres ilustruje okresową falę o okresie $m$ odpowiadającą cykliczności arytmetyki modularnej.
+
+<MafsPlot
+  title="Okresowość arytmetyki zegarowej: funkcja okresowa cos(2π·x / m) o okresie m"
+  fn="cos(2 * 3.14159 * x / m)"
+  xDomain={[0, 14]}
+  yDomain={[-1.5, 1.5]}
+  interactivePoint={true}
+  sliders={[
+    { name: "m", label: "moduł m", min: 2, max: 7, step: 1, initial: 5 }
+  ]}
+  caption="Wszystkie liczby całkowite dające tę samą resztę modulo m (np. x = 1, 1 + m, 1 + 2m) trafiają dokładnie w tę samą fazę cyklu."
+/>
+</Intuition>
+
+<FormalDef title="Podzielność, NWD, kongruencja modulo m, odwrotność modularna i funkcja Eulera">
+1. **Podzielność (Divisibility):** dla $d, a \in \mathbb{Z}$ piszemy $d \mid a$, jeżeli istnieje $k \in \mathbb{Z}$ takie, że $a = dk$.
+2. **Największy wspólny dzielnik (Greatest Common Divisor):** $\gcd(a, b)$ to największa dodatnia liczba całkowita dzieląca jednocześnie $a$ i $b$. Gdy $\gcd(a, b) = 1$, liczby $a, b$ nazywamy **względnie pierwszymi (Coprime)**.
+3. **Kongruencja (Congruence Modulo $m$):** dla $m \in \mathbb{N}_+$ piszemy:
+   $$a \equiv b \pmod m \iff m \mid (a - b).$$
+   Jest to relacja równoważności w $\mathbb{Z}$, a jej zbiór ilorazowy tworzy pierścień reszt $\mathbb{Z}_m = \mathbb{Z}/m\mathbb{Z}$.
+4. **Odwrotność modularna (Modular Inverse):** element $x \in \mathbb{Z}_m$ taki, że $ax \equiv 1 \pmod m$. Istnieje wtedy i tylko wtedy, gdy $\gcd(a, m) = 1$.
+5. **Funkcja Eulera (Euler's Totient Function):** $\varphi(n) = |\{k \in \{1, \dots, n\} \colon \gcd(k, n) = 1\}|$. Dla rozkładu na czynniki pierwsze $n = \prod_{i=1}^r p_i^{e_i}$:
+   $$\varphi(n) = n \prod_{i=1}^{r} \left(1 - \frac{1}{p_i}\right).$$
+</FormalDef>
+
+<Theorem title="Tożsamość Bézouta, małe twierdzenie Fermata, twierdzenie Eulera i Chińskie Twierdzenie o Resztach">
+1. **Tożsamość Bézouta (Bézout's Identity):** dla dowolnych $a, b \in \mathbb{Z}$ (nie jednocześnie zerowych) istnieją $x, y \in \mathbb{Z}$ takie, że:
+   $$ax + by = \gcd(a, b).$$
+2. **Małe twierdzenie Fermata (Fermat's Little Theorem):** jeśli $p$ jest liczbą pierwszą oraz $p \nmid a$, to:
+   $$a^{p - 1} \equiv 1 \pmod p \qquad (\text{a dla każdego } a \in \mathbb{Z}\colon\; a^p \equiv a \pmod p).$$
+3. **Twierdzenie Eulera (Euler's Theorem):** jeśli $\gcd(a, n) = 1$, to $a^{\varphi(n)} \equiv 1 \pmod n$.
+4. **Chińskie Twierdzenie o Resztach (Chinese Remainder Theorem, CRT):** jeżeli moduły $m_1, \dots, m_k$ są parami względnie pierwsze ($\gcd(m_i, m_j) = 1$ dla $i \neq j$), to układ kongruencji:
+   $$x \equiv a_1 \pmod{m_1}, \quad \dots, \quad x \equiv a_k \pmod{m_k}$$
+   ma dokładnie jedno rozwiązanie modulo $M = m_1 m_2 \cdots m_k$.
+</Theorem>
+
+<Proof collapsible title="Dowód małego twierdzenia Fermata (metoda permutacji reszt)">
+Niech $p$ będzie liczbą pierwszą i $\gcd(a, p) = 1$. Rozważmy zbiór niezerowych reszt $S = \{1, 2, \dots, p - 1\}$ oraz zbiór ich wielokrotności modulo $p$: $aS = \{a \cdot 1, a \cdot 2, \dots, a(p - 1)\}$.
+
+Żaden element $aS$ nie jest podzielny przez $p$ (bo $p$ jest pierwsza i $p \nmid a$, $p \nmid k$). Ponadto wszystkie elementy $aS$ są parami różne modulo $p$: jeśli $ai \equiv aj \pmod p$, to $p \mid a(i - j)$, a ponieważ $\gcd(a, p) = 1$, wynika stąd $p \mid (i - j)$, czyli $i = j$.
+
+Zatem zbiór $aS$ jest jedynie **permutacją** zbioru $S$ modulo $p$. Mnożąc wszystkie elementy obu zbiorów, otrzymujemy:
+$$\prod_{k=1}^{p-1} (ak) \equiv \prod_{k=1}^{p-1} k \pmod p \implies a^{p-1} (p - 1)! \equiv (p - 1)! \pmod p.$$
+
+Ponieważ $\gcd((p - 1)!, p) = 1$, możemy skrócić obie strony przez $(p - 1)!$, otrzymując $a^{p - 1} \equiv 1 \pmod p$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Pułapki: skracanie w kongruencjach, liczby Carmichaela i nie względnie pierwsze moduły w CRT">
+1. **W kongruencjach NIE wolno dowolnie dzielić obu stron:** z $2 \cdot 3 \equiv 2 \cdot 0 \pmod 6$ NIE wynika $3 \equiv 0 \pmod 6$! Skrócenie czynnika $c$ z $ca \equiv cb \pmod m$ daje w ogólności $a \equiv b \pmod{\frac{m}{\gcd(c, m)}}$; moduł $m$ pozostaje bez zmian wyłącznie wtedy, gdy $\gcd(c, m) = 1$.
+2. **Małe twierdzenie Fermata NIE działa w drugą stronę jako pewny test pierwszości:** istnieją liczby złożone (tzw. **liczby Carmichaela**, najmniejsza to $561 = 3 \cdot 11 \cdot 17$), dla których $a^{n-1} \equiv 1 \pmod n$ dla każdego $a$ względnie pierwszego z $n$.
+3. **Nie dziel wykładnika modulo $p$ zamiast modulo $p - 1$:** w małym twierdzeniu Fermata wykładniki redukujemy modulo **$p - 1$** (lub $\varphi(n)$ w twierdzeniu Eulera), a **nie** modulo $p$!
+</Pitfall>
+
+<WorkedExample title="Rozszerzony algorytm Euklidesa, odwrotność modularna i redukcja potęgi">
+**Zadanie A:** Wyznacz odwrotność liczby $7$ modulo $26$.
+
+**Rozwiązanie A:** Stosujemy algorytm Euklidesa:
+$$26 = 3 \cdot 7 + 5, \qquad 7 = 1 \cdot 5 + 2, \qquad 5 = 2 \cdot 2 + 1.$$
+Cofamy podstawienia (rozszerzony algorytm Euklidesa):
+$$1 = 5 - 2 \cdot 2 = 5 - 2(7 - 5) = 3 \cdot 5 - 2 \cdot 7 = 3(26 - 3 \cdot 7) - 2 \cdot 7 = 3 \cdot 26 - 11 \cdot 7.$$
+Stąd $-11 \cdot 7 \equiv 1 \pmod{26}$, a ponieważ $-11 \equiv 15 \pmod{26}$, odwrotnością jest $x = 15$ (sprawdzenie: $7 \cdot 15 = 105 = 4 \cdot 26 + 1$).
+
+**Zadanie B:** Oblicz $3^{202} \bmod 13$.
+
+**Rozwiązanie B:** Ponieważ $13$ jest liczbą pierwszą i $13 \nmid 3$, z małego twierdzenia Fermata mamy $3^{12} \equiv 1 \pmod{13}$. Dzielimy wykładnik $202$ przez $12$: $202 = 16 \cdot 12 + 10$. Zatem:
+$$3^{202} = (3^{12})^{16} \cdot 3^{10} \equiv 1^{16} \cdot 3^{10} \pmod{13}.$$
+Ponieważ $3^3 = 27 \equiv 1 \pmod{13}$, otrzymujemy $3^{10} = (3^3)^3 \cdot 3 \equiv 1^3 \cdot 3 = 3 \pmod{13}$.
+</WorkedExample>

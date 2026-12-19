@@ -1,0 +1,148 @@
+exercises:
+  - id: vso-01
+    title: Twierdzenie o rzędzie i wymiarze jądra (Rank–Nullity)
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [rank-nullity, jadro-macierzy, rzad-macierzy]
+    prompt_mdx: "Macierz $A \\in \\mathbb{R}^{4 \\times 7}$ ma rząd $\\operatorname{rank}(A) = 3$. Oblicz wymiar jej jądra $\\dim \\ker(A)$."
+    hints:
+      - "Z twierdzenia Rank–Nullity dla macierzy $A \\in \\mathbb{R}^{m \\times n}$ zachodzi $\\operatorname{rank}(A) + \\dim \\ker(A) = n$."
+      - "Zwróć uwagę, że $n$ to liczba **kolumn** ($7$), a nie wierszy ($4$)."
+    solution_mdx: "Z twierdzenia o rzędzie i wymiarze jądra dla $n = 7$ kolumn:\n\n$$\\dim \\ker(A) = n - \\operatorname{rank}(A) = 7 - 3 = 4.$$"
+    expected:
+      expression: "4"
+    regression:
+      pass_cases: ["4", "7 - 3"]
+      fail_cases: ["1", "3", "7"]
+
+  - id: vso-02
+    title: Parametr ortogonalności dwóch wektorów w R³
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [ortogonalnosc, iloczyn-skalarny]
+    prompt_mdx: "Wyznacz wartość parametru $k \\in \\mathbb{R}$, dla której wektory $\\mathbf{u} = (2, -3, 1)$ oraz $\\mathbf{v} = (k, 2, 4)$ są **ortogonalne**."
+    hints:
+      - "Dwa wektory są ortogonalne wtedy i tylko wtedy, gdy ich iloczyn skalarny wynosi $0$."
+      - "Rozwiąż równanie $2k + (-3)(2) + 1(4) = 0$."
+    solution_mdx: "Z warunku $\\mathbf{u} \\cdot \\mathbf{v} = 0$:\n\n$$2k - 6 + 4 = 0 \\iff 2k = 2 \\iff k = 1.$$"
+    expected:
+      expression: "1"
+    regression:
+      pass_cases: ["1"]
+      fail_cases: ["-1", "2", "5"]
+
+  - id: vso-03
+    title: Macierz rzutu ortogonalnego na prostą y = x
+    difficulty: 2
+    mode: matrix_equiv
+    estimated_minutes: 5
+    concepts: [rzut-ortogonalny, macierz-rzutu]
+    prompt_mdx: "Wyznacz macierz rzutu ortogonalnego $P = \\frac{\\mathbf{u}\\mathbf{u}^T}{\\mathbf{u}^T \\mathbf{u}}$ na prostą w $\\mathbb{R}^2$ rozpiętą przez wektor $\\mathbf{u} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$. Podaj wynik w formacie `[[a, b], [c, d]]`."
+    hints:
+      - "Oblicz iloczyn zewnętrzny $\\mathbf{u}\\mathbf{u}^T = \\begin{pmatrix} 1 & 1 \\\\ 1 & 1 \\end{pmatrix}$ oraz normę kwadratową $\\mathbf{u}^T \\mathbf{u} = 2$."
+      - "Podziel każdy wyraz macierzy przez $2$."
+    solution_mdx: "Ponieważ $\\mathbf{u}^T \\mathbf{u} = 1^2 + 1^2 = 2$, macierz rzutu wynosi:\n\n$$P = \\frac{1}{2}\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 1/2 & 1/2 \\\\ 1/2 & 1/2 \\end{pmatrix}.$$"
+    expected:
+      matrix: [["1/2", "1/2"], ["1/2", "1/2"]]
+    regression:
+      pass_cases:
+        - "[[1/2, 1/2], [1/2, 1/2]]"
+        - "[[0.5, 0.5], [0.5, 0.5]]"
+      fail_cases:
+        - "[[1, 1], [1, 1]]"
+        - "[[1/2, -1/2], [-1/2, 1/2]]"
+
+  - id: vso-04
+    title: Współczynnik rzutu w procesie Grama–Schmidta
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [gram-schmidt, rzut-ortogonalny]
+    prompt_mdx: "W procesie ortogonalizacji Grama–Schmidta startujemy od wektorów $\\mathbf{v}_1 = (1, 1, 0)$ i $\\mathbf{v}_2 = (2, 0, 1)$. Oblicz skalarny współczynnik rzutu $c = \\frac{\\mathbf{v}_2 \\cdot \\mathbf{v}_1}{\\mathbf{v}_1 \\cdot \\mathbf{v}_1}$ występujący w kroku $\\mathbf{u}_2 = \\mathbf{v}_2 - c\\mathbf{v}_1$."
+    hints:
+      - "Oblicz licznik $\\mathbf{v}_2 \\cdot \\mathbf{v}_1 = 2\\cdot 1 + 0\\cdot 1 + 1\\cdot 0$."
+      - "Oblicz mianownik $\\mathbf{v}_1 \\cdot \\mathbf{v}_1 = 1^2 + 1^2 + 0^2 = 2$."
+    solution_mdx: "Mamy $\\mathbf{v}_2 \\cdot \\mathbf{v}_1 = 2$ oraz $\\mathbf{v}_1 \\cdot \\mathbf{v}_1 = 2$, zatem:\n\n$$c = \\frac{2}{2} = 1.$$"
+    expected:
+      expression: "1"
+    regression:
+      pass_cases: ["1", "2/2"]
+      fail_cases: ["2", "1/2", "0"]
+
+  - id: vso-05
+    title: Macierz rzutu ortogonalnego na kierunek (3, 4)
+    difficulty: 3
+    mode: matrix_equiv
+    estimated_minutes: 6
+    concepts: [rzut-ortogonalny, macierz-rzutu, idempotentnosc]
+    prompt_mdx: "Wyznacz macierz rzutu ortogonalnego $P$ na prostą rozpiętą przez wektor $\\mathbf{u} = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ w $\\mathbb{R}^2$. Podaj dokładne ułamki w formacie `[[a, b], [c, d]]`."
+    hints:
+      - "Oblicz $\\mathbf{u}^T \\mathbf{u} = 3^2 + 4^2 = 25$."
+      - "Zastosuj wzór $P = \\frac{1}{25}\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}\\begin{pmatrix} 3 & 4 \\end{pmatrix}$."
+    solution_mdx: "Ponieważ $\\|\\mathbf{u}\\|^2 = 25$:\n\n$$P = \\frac{1}{25}\\begin{pmatrix} 9 & 12 \\\\ 12 & 16 \\end{pmatrix} = \\begin{pmatrix} 9/25 & 12/25 \\\\ 12/25 & 16/25 \\end{pmatrix}.$$\n\n(Sprawdzenie śladu: $\\operatorname{tr}(P) = \\frac{9+16}{25} = 1 = \\operatorname{rank}(P)$.)"
+    expected:
+      matrix: [["9/25", "12/25"], ["12/25", "16/25"]]
+    regression:
+      pass_cases:
+        - "[[9/25, 12/25], [12/25, 16/25]]"
+      fail_cases:
+        - "[[9, 12], [12, 16]]"
+        - "[[3/5, 4/5], [4/5, 3/5]]"
+
+  - id: vso-06
+    title: Liniowa zależność układu wektorów z parametrem a
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 6
+    concepts: [liniowa-niezaleznosc, wyznacznik, baza]
+    prompt_mdx: "Wyznacz jedyną wartość parametru $a \\in \\mathbb{R}$, dla której układ trzech wektorów $\\mathbf{v}_1 = (1, 2, 0)$, $\\mathbf{v}_2 = (0, 1, 3)$, $\\mathbf{v}_3 = (2, 5, a)$ w $\\mathbb{R}^3$ jest **liniowo zależny**."
+    hints:
+      - "Trzy wektory w $\\mathbb{R}^3$ są liniowo zależne wtedy i tylko wtedy, gdy wyznacznik utworzonej z nich macierzy $3 \\times 3$ wynosi $0$."
+      - "Albo bezpośrednio: znajdź kombinację $c_1 \\mathbf{v}_1 + c_2 \\mathbf{v}_2$ dającą pierwsze dwie współrzędne $(2, 5)$."
+    solution_mdx: "Sprawdzamy kombinację pierwszych dwóch współrzędnych: $c_1(1, 2) + c_2(0, 1) = (2, 5)$ daje $c_1 = 2$ oraz $4 + c_2 = 5 \\implies c_2 = 1$. Dla trzeciej współrzędnej otrzymujemy:\n\n$$a = 2(0) + 1(3) = 3.$$"
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3"]
+      fail_cases: ["0", "6", "-3"]
+
+  - id: vso-07
+    title: Metoda najmniejszych kwadratów (równania normalne 1D)
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [najmniejsze-kwadraty, rownania-normalne, rzut-ortogonalny]
+    prompt_mdx: "Wyznacz skalar $c \\in \\mathbb{R}$ minimalizujący błąd kwadratowy $\\|c\\mathbf{a} - \\mathbf{b}\\|_2^2$ dla $\\mathbf{a} = (1, 1, 1)^T$ oraz $\\mathbf{b} = (2, 5, 8)^T$."
+    hints:
+      - "Z równań normalnych $\\mathbf{a}^T \\mathbf{a} \\, c = \\mathbf{a}^T \\mathbf{b}$ otrzymujemy $c = \\frac{\\mathbf{a}^T \\mathbf{b}}{\\mathbf{a}^T \\mathbf{a}}$."
+      - "Zauważ, że dla wektora jedynek $\\mathbf{a} = (1, 1, 1)^T$ najlepszym przybliżeniem jest dokładnie średnia arytmetyczna współrzędnych $\\mathbf{b}$."
+    solution_mdx: "Z równania normalnego:\n\n$$c = \\frac{\\mathbf{a}^T \\mathbf{b}}{\\mathbf{a}^T \\mathbf{a}} = \\frac{1\\cdot 2 + 1\\cdot 5 + 1\\cdot 8}{1^2 + 1^2 + 1^2} = \\frac{15}{3} = 5.$$"
+    expected:
+      expression: "5"
+    regression:
+      pass_cases: ["5", "15/3"]
+      fail_cases: ["15", "6", "4"]
+
+  - id: vso-08
+    title: Formalny dowód twierdzenia Pitagorasa dla wektorów ortogonalnych w Z² (Core Lean 4)
+    difficulty: 4
+    mode: lean_proof
+    estimated_minutes: 10
+    concepts: [twierdzenie-pitagorasa, ortogonalnosc, dowod-formalny, lean4]
+    prompt_mdx: "Udowodnij formalnie w **Core Lean 4** (bez `sorry`), że dla dowolnych wektorów ortogonalnych $(u_1, u_2), (v_1, v_2) \\in \\mathbb{Z}^2$ (spełniających $u_1 v_1 + u_2 v_2 = 0$) zachodzi twierdzenie Pitagorasa: $\\|\\mathbf{u} + \\mathbf{v}\\|^2 = \\|\\mathbf{u}\\|^2 + \\|\\mathbf{v}\\|^2$."
+    hints:
+      - "Rozwiń osobno $(u_1 + v_1)(u_1 + v_1)$ oraz $(u_2 + v_2)(u_2 + v_2)$ jako pomocnicze fakty `have h1` i `have h2` za pomocą `rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm v1 u1]` i `omega`."
+      - "Po przepisaniu `rw [h1, h2]` cel staje się liniową kombinacją `horth`, którą zamyka `omega`."
+    solution_mdx: "Dowód w Core Lean 4 bez Mathlib:\n\n```lean\ntheorem pythagoras_orth_2d (u1 u2 v1 v2 : Int)\n    (horth : u1 * v1 + u2 * v2 = 0) :\n    (u1 + v1) * (u1 + v1) + (u2 + v2) * (u2 + v2) =\n    (u1 * u1 + u2 * u2) + (v1 * v1 + v2 * v2) := by\n  have h1 : (u1 + v1) * (u1 + v1) = u1 * u1 + 2 * (u1 * v1) + v1 * v1 := by\n    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm v1 u1]\n    omega\n  have h2 : (u2 + v2) * (u2 + v2) = u2 * u2 + 2 * (u2 * v2) + v2 * v2 := by\n    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm v2 u2]\n    omega\n  rw [h1, h2]\n  omega\n```"
+    workspace:
+      template_file: proofs/pythagoras_orth_2d.lean
+    expected:
+      theorem_name: pythagoras_orth_2d
+      theorem_signature: "theorem pythagoras_orth_2d (u1 u2 v1 v2 : Int) (horth : u1 * v1 + u2 * v2 = 0) : (u1 + v1) * (u1 + v1) + (u2 + v2) * (u2 + v2) = (u1 * u1 + u2 * u2) + (v1 * v1 + v2 * v2)"
+    regression:
+      pass_cases:
+        - "theorem pythagoras_orth_2d (u1 u2 v1 v2 : Int)\n    (horth : u1 * v1 + u2 * v2 = 0) :\n    (u1 + v1) * (u1 + v1) + (u2 + v2) * (u2 + v2) =\n    (u1 * u1 + u2 * u2) + (v1 * v1 + v2 * v2) := by\n  have h1 : (u1 + v1) * (u1 + v1) = u1 * u1 + 2 * (u1 * v1) + v1 * v1 := by\n    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm v1 u1]\n    omega\n  have h2 : (u2 + v2) * (u2 + v2) = u2 * u2 + 2 * (u2 * v2) + v2 * v2 := by\n    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm v2 u2]\n    omega\n  rw [h1, h2]\n  omega\n"
+      fail_cases:
+        - "theorem pythagoras_orth_2d (u1 u2 v1 v2 : Int)\n    (horth : u1 * v1 + u2 * v2 = 0) :\n    (u1 + v1) * (u1 + v1) + (u2 + v2) * (u2 + v2) =\n    (u1 * u1 + u2 * u2) + (v1 * v1 + v2 * v2) := by\n  sorry\n"

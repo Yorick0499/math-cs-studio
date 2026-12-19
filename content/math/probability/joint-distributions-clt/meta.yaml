@@ -1,0 +1,11 @@
+id: math/probability/joint-distributions-clt
+title: Rozkłady łączne, kowariancja, korelacja, prawo wielkich liczb i Centralne Twierdzenie Graniczne (Joint Distributions & CLT)
+domain: math
+section: probability
+order: 3
+summary: Rozkłady łączne i brzegowe wektorów losowych, niezależność zmiennych losowych, kowariancja i współczynnik korelacji Pearsona, wariancja sumy zmiennych, Słabe Prawo Wielkich Liczb (LLN) oraz Centralne Twierdzenie Graniczne (CLT).
+prerequisites:
+  - math/probability/random-variables-distributions
+  - math/calculus/sequences-series
+estimated_minutes: 60
+tags: [prawdopodobienstwo, rozklady-laczne, kowariancja, korelacja, prawo-wielkich-liczb, ctg, clt]

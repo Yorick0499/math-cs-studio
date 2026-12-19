@@ -1,0 +1,119 @@
+exercises:
+  - id: clt-01
+    title: Obliczanie kowariancji z wartości oczekiwanych
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 3
+    concepts: [kowariancja, wartosc-oczekiwana]
+    prompt_mdx: "Dla zmiennych losowych $X$ i $Y$ wiadomo, że $\\mathbb{E}[X] = 3$, $\\mathbb{E}[Y] = 4$ oraz $\\mathbb{E}[XY] = 15$. Oblicz kowariancję $\\operatorname{Cov}(X, Y)$."
+    hints:
+      - "Zastosuj wzór obliczeniowy $\\operatorname{Cov}(X, Y) = \\mathbb{E}[XY] - \\mathbb{E}[X]\\mathbb{E}[Y]$."
+      - "Podstaw dane wartości: $15 - 3 \\cdot 4$."
+    solution_mdx: "Ze wzoru na kowariancję:\n\n$$\\operatorname{Cov}(X, Y) = \\mathbb{E}[XY] - \\mathbb{E}[X]\\mathbb{E}[Y] = 15 - 3 \\cdot 4 = 3.$$"
+    expected:
+      expression: "3"
+    regression:
+      pass_cases: ["3", "15 - 12"]
+      fail_cases: ["12", "27", "-3"]
+
+  - id: clt-02
+    title: Wariancja kombinacji liniowej niezależnych zmiennych
+    difficulty: 1
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [wariancja, niezaleznosc]
+    prompt_mdx: "Zmienne losowe $X$ i $Y$ są **niezależne**, przy czym $\\operatorname{Var}(X) = 4$ oraz $\\operatorname{Var}(Y) = 9$. Oblicz $\\operatorname{Var}(2X - Y)$."
+    hints:
+      - "Dla niezależnych zmiennych $\\operatorname{Var}(aX + bY) = a^2\\operatorname{Var}(X) + b^2\\operatorname{Var}(Y)$."
+      - "Pamiętaj o kwadracie współczynników: $(-1)^2 = +1$ oraz $2^2 = 4$."
+    solution_mdx: "Ponieważ $X$ i $Y$ są niezależne ($\\operatorname{Cov}(X, Y) = 0$):\n\n$$\\operatorname{Var}(2X - Y) = 2^2\\operatorname{Var}(X) + (-1)^2\\operatorname{Var}(Y) = 4 \\cdot 4 + 1 \\cdot 9 = 16 + 9 = 25.$$"
+    expected:
+      expression: "25"
+    regression:
+      pass_cases: ["25", "16 + 9"]
+      fail_cases: ["7", "17", "-1"]
+
+  - id: clt-03
+    title: Współczynnik korelacji Pearsona
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 4
+    concepts: [korelacja, kowariancja, odchylenie-standardowe]
+    prompt_mdx: "Dla wektora losowego $(X, Y)$ zachodzi $\\operatorname{Cov}(X, Y) = 6$, $\\operatorname{Var}(X) = 9$ oraz $\\operatorname{Var}(Y) = 16$. Oblicz współczynnik korelacji Pearsona $\\rho(X, Y)$."
+    hints:
+      - "Wyznacz odchylenia standardowe: $\\sigma_X = \\sqrt{9} = 3$ oraz $\\sigma_Y = \\sqrt{16} = 4$."
+      - "Podstaw do definicji $\\rho(X, Y) = \\frac{\\operatorname{Cov}(X, Y)}{\\sigma_X \\sigma_Y}$."
+    solution_mdx: "Odchylenia standardowe wynoszą $\\sigma_X = 3$ i $\\sigma_Y = 4$, skąd:\n\n$$\\rho(X, Y) = \\frac{6}{3 \\cdot 4} = \\frac{6}{12} = \\frac{1}{2}.$$"
+    expected:
+      expression: "1/2"
+    regression:
+      pass_cases: ["1/2", "0.5"]
+      fail_cases: ["6/144", "1/24", "2"]
+
+  - id: clt-04
+    title: Wariancja sumy zmiennych skorelowanych
+    difficulty: 2
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [wariancja-sumy, kowariancja]
+    prompt_mdx: "Wiadomo, że $\\operatorname{Var}(X) = 4$, $\\operatorname{Var}(Y) = 9$ oraz $\\operatorname{Cov}(X, Y) = 3$. Oblicz $\\operatorname{Var}(X + Y)$."
+    hints:
+      - "Gdy zmienne nie są niezależne, we wzorze na wariancję sumy pojawia się wyraz mieszany $2\\operatorname{Cov}(X, Y)$."
+      - "Oblicz $\\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y)$."
+    solution_mdx: "Ze wzoru na wariancję sumy dwóch zmiennych losowych:\n\n$$\\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\operatorname{Cov}(X, Y) = 4 + 9 + 2 \\cdot 3 = 19.$$"
+    expected:
+      expression: "19"
+    regression:
+      pass_cases: ["19", "4 + 9 + 6"]
+      fail_cases: ["13", "16", "7"]
+
+  - id: clt-05
+    title: Kowariancja z dyskretnego rozkładu łącznego 2×2
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 7
+    concepts: [rozklad-laczny, rozklad-brzegowy, kowariancja]
+    prompt_mdx: "Rozkład łączny dyskretnego wektora $(X, Y) \\in \\{0, 1\\}^2$ dany jest przez: $\\mathbb{P}(0, 0) = \\frac{1}{6}$, $\\mathbb{P}(0, 1) = \\frac{1}{3}$, $\\mathbb{P}(1, 0) = \\frac{1}{4}$, $\\mathbb{P}(1, 1) = \\frac{1}{4}$. Oblicz dokładną wartość $\\operatorname{Cov}(X, Y)$."
+    hints:
+      - "Ponieważ $X, Y \\in \\{0, 1\\}$, mamy $\\mathbb{E}[X] = \\mathbb{P}(X = 1)$, $\\mathbb{E}[Y] = \\mathbb{P}(Y = 1)$ oraz $\\mathbb{E}[XY] = \\mathbb{P}(X = 1, Y = 1) = \\frac{1}{4}$."
+      - "Wyznacz rozkłady brzegowe: $\\mathbb{P}(X = 1) = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$ oraz $\\mathbb{P}(Y = 1) = \\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}$."
+    solution_mdx: "Obliczamy kolejno:\n- $\\mathbb{E}[X] = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$,\n- $\\mathbb{E}[Y] = \\frac{1}{3} + \\frac{1}{4} = \\frac{7}{12}$,\n- $\\mathbb{E}[XY] = \\mathbb{P}(1, 1) = \\frac{1}{4}$.\n\nStąd:\n\n$$\\operatorname{Cov}(X, Y) = \\frac{1}{4} - \\frac{1}{2} \\cdot \\frac{7}{12} = \\frac{6}{24} - \\frac{7}{24} = -\\frac{1}{24}.$$"
+    expected:
+      expression: "-1/24"
+    regression:
+      pass_cases: ["-1/24"]
+      fail_cases: ["1/24", "0", "-1/12"]
+
+  - id: clt-06
+    title: Błąd standardowy średniej z próby (CLT)
+    difficulty: 3
+    mode: symbolic_equiv
+    estimated_minutes: 5
+    concepts: [clt, srednia-z-proby, blad-standardowy]
+    prompt_mdx: "Niech $X_1, \\dots, X_{100}$ będą niezależnymi zmiennymi losowymi o tym samym rozkładzie ze średnią $\\mu = 50$ i odchyleniem standardowym $\\sigma = 20$. Oblicz odchylenie standardowe średniej z próby $\\bar{X}_{100} = \\frac{1}{100}\\sum_{i=1}^{100} X_i$."
+    hints:
+      - "Wariancja średniej z próby wynosi $\\operatorname{Var}(\\bar{X}_n) = \\frac{\\sigma^2}{n}$."
+      - "Odchylenie standardowe średniej z próby to błąd standardowy $\\frac{\\sigma}{\\sqrt{n}}$."
+    solution_mdx: "Dla próby prostej liczebności $n = 100$:\n\n$$\\sigma_{\\bar{X}_{100}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{20}{\\sqrt{100}} = \\frac{20}{10} = 2.$$"
+    expected:
+      expression: "2"
+    regression:
+      pass_cases: ["2", "20/10"]
+      fail_cases: ["0.2", "4", "20"]
+
+  - id: clt-07
+    title: Kowariancja kombinacji liniowych niezależnych zmiennych
+    difficulty: 4
+    mode: symbolic_equiv
+    estimated_minutes: 8
+    concepts: [dwuliniowosc-kowariancji, niezaleznosc, wariancja]
+    prompt_mdx: "Niech $U, V$ będą niezależnymi zmiennymi losowymi o wariancjach $\\operatorname{Var}(U) = 4$ oraz $\\operatorname{Var}(V) = 1$. Zdefiniujmy $X = U + 2V$ oraz $Y = 3U - V$. Oblicz $\\operatorname{Cov}(X, Y)$."
+    hints:
+      - "Rozpisz $\\operatorname{Cov}(U + 2V,\\; 3U - V)$ korzystając z dwuliniowości kowariancji."
+      - "Wykorzystaj niezależność ($\\operatorname{Cov}(U, V) = 0$) oraz tożsamość $\\operatorname{Cov}(U, U) = \\operatorname{Var}(U)$."
+    solution_mdx: "Z dwuliniowości kowariancji i niezależności $U, V$:\n\n$$\\operatorname{Cov}(U + 2V,\\; 3U - V) = 3\\operatorname{Var}(U) - 2\\operatorname{Var}(V) = 3 \\cdot 4 - 2 \\cdot 1 = 12 - 2 = 10.$$"
+    expected:
+      expression: "10"
+    regression:
+      pass_cases: ["10", "12 - 2"]
+      fail_cases: ["14", "11", "6"]
