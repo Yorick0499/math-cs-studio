@@ -1,0 +1,72 @@
+exercises:
+  - id: int-01
+    title: Całka nieoznaczona wielomianu
+    difficulty: 1
+    mode: antiderivative
+    estimated_minutes: 4
+    concepts: [calka-nieoznaczona, funkcja-pierwotna, wielomian]
+    prompt_mdx: "Wyznacz funkcję pierwotną (całkę nieoznaczoną) $\\int (6x^2 - 4x + 3)\\,dx$. Stała całkowania $+C$ jest automatycznie uwzględniana."
+    hints:
+      - "Zastosuj liniowość całki oraz wzór $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$."
+      - "Sprawdź wynik, różniczkując swoją odpowiedź — powinieneś odzyskać $6x^2 - 4x + 3$."
+    solution_mdx: "Całkując wyraz po wyrazie: $\\int (6x^2 - 4x + 3)\\,dx = 2x^3 - 2x^2 + 3x + C$."
+    expected:
+      integrand: "6*x**2 - 4*x + 3"
+      variable: "x"
+    regression:
+      pass_cases: ["2x^3 - 2x^2 + 3x", "2*x^3 - 2*x^2 + 3*x + 7"]
+      fail_cases: ["6x^3 - 4x^2 + 3x", "2x^3 + 2x^2 + 3x"]
+
+  - id: int-02
+    title: Całkowanie przez podstawienie (Substitution)
+    difficulty: 2
+    mode: antiderivative
+    estimated_minutes: 6
+    concepts: [calkowanie-przez-podstawienie, funkcja-wykladnicza]
+    prompt_mdx: "Oblicz całkę nieoznaczoną $\\int 2x e^{x^2}\\,dx$."
+    hints:
+      - "Zastosuj podstawienie $t = x^2$, dla którego różniczka wynosi $dt = 2x\\,dx$."
+      - "Całka redukuje się natychmiast do $\\int e^t\\,dt = e^t + C$."
+    solution_mdx: "Podstawiając $t = x^2$, $dt = 2x\\,dx$, otrzymujemy $\\int e^t\\,dt = e^{x^2} + C$."
+    expected:
+      integrand: "2*x*exp(x**2)"
+      variable: "x"
+    regression:
+      pass_cases: ["exp(x^2)", "e^(x^2) + 5"]
+      fail_cases: ["2*exp(x^2)", "x^2*exp(x^2)"]
+
+  - id: int-03
+    title: Pole obszaru ograniczonego parabolą (całka oznaczona)
+    difficulty: 3
+    mode: numeric_tol
+    estimated_minutes: 7
+    concepts: [calka-oznaczona, newton-leibniz, pole-obszaru]
+    prompt_mdx: "Oblicz dokładną wartość całki oznaczonej (pola między prostą $y = 2x$ a parabolą $y = x^2$): $$\\int_{0}^{2} (2x - x^2)\\,dx.$$ Wynik możesz wpisać jako ułamek (np. `4/3`) lub przybliżenie dziesiętne."
+    hints:
+      - "Wyznacz funkcję pierwotną $F(x) = x^2 - \\frac{x^3}{3}$."
+      - "Zastosuj wzór Newtona–Leibniza: $F(2) - F(0) = 4 - \\frac{8}{3}$."
+    solution_mdx: "Funkcja pierwotna to $F(x) = x^2 - \\frac{x^3}{3}$. Stąd $\\int_0^2 (2x - x^2)\\,dx = \\left(4 - \\frac{8}{3}\\right) - 0 = \\frac{4}{3} \\approx 1{,}3333$."
+    expected:
+      value: 1.3333333333333333
+      tol: 0.005
+    regression:
+      pass_cases: ["4/3", "1.3333"]
+      fail_cases: ["2/3", "2"]
+
+  - id: int-04
+    title: Całkowanie przez części funkcji logarytmicznej
+    difficulty: 4
+    mode: antiderivative
+    estimated_minutes: 9
+    concepts: [calkowanie-przez-czesci, logarytm-naturalny]
+    prompt_mdx: "Dla $x > 0$ oblicz całkę nieoznaczoną $\\int x \\ln(x)\\,dx$."
+    hints:
+      - "Wybierz $u = \\ln(x)$ (skąd $du = \\frac{1}{x}\\,dx$) oraz $dv = x\\,dx$ (skąd $v = \\frac{x^2}{2}$)."
+      - "Podstaw do wzoru $\\int u\\,dv = uv - \\int v\\,du$ i uprość $\\int \\frac{x}{2}\\,dx$."
+    solution_mdx: "Ze wzoru na całkowanie przez części mamy $\\int x\\ln(x)\\,dx = \\frac{x^2}{2}\\ln(x) - \\int \\frac{x}{2}\\,dx = \\frac{x^2}{2}\\ln(x) - \\frac{x^2}{4} + C$."
+    expected:
+      integrand: "x*log(x)"
+      variable: "x"
+    regression:
+      pass_cases: ["(x^2/2)*ln(x) - x^2/4", "x^2*log(x)/2 - x^2/4 + 10"]
+      fail_cases: ["(x^2/2)*ln(x) + x^2/4", "x*ln(x) - x"]
