@@ -1,0 +1,10 @@
+id: math/calculus/limits-intro
+title: Granica funkcji (Limit of a Function)
+domain: math
+section: calculus
+order: 1
+summary: Definicja Cauchy'ego (epsilon-delta), granice jednostronne, arytmetyka granic oraz usuwanie symboli nieoznaczonych.
+prerequisites:
+  - math/algebra/functions-intro
+estimated_minutes: 40
+tags: [analiza, granica, epsilon-delta, ciaglosc]

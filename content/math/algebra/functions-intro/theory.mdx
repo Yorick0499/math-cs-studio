@@ -1,0 +1,54 @@
+<Motivation title="Dlaczego potrzebujemy pojęcia funkcji?">
+W fizyce, informatyce i ekonomii nieustannie opisujemy **zależności deterministyczne**: położenie ciała w chwili $t$, czas wykonania algorytmu w zależności od rozmiaru danych $n$ czy koszt produkcji przy wolumenie $q$. Aby badać takie relacje precyzyjnie — odróżniając poprawne modele od niejednoznacznych przyporządkowań — matematyka sformalizowała pojęcie **funkcji (Function)** jako jednoznacznego odwzorowania między zbiorami.
+</Motivation>
+
+<Intuition title="Maszyna z jednoznacznym wyjściem">
+Wyobraź sobie funkcję $f \colon X \to Y$ jako deterministyczny procesor: dla każdego poprawnego argumentu $x \in X$ zwraca **dokładnie jedną** wartość $f(x) \in Y$.
+
+- Różne wejścia mogą dawać to samo wyjście (np. $f(x) = x^2$ daje $f(-2) = f(2) = 4$).
+- Jedno wejście **nigdy** nie może wyprodukować dwóch różnych wyjść — to właśnie odróżnia funkcję od ogólnej relacji binarnej.
+</Intuition>
+
+<FormalDef title="Definicja funkcji (Odwzorowanie / Mapping)">
+Niech $X$ i $Y$ będą niepustymi zbiorami. **Funkcją** $f \colon X \to Y$ nazywamy podzbiór iloczynu kartezjańskiego $f \subseteq X \times Y$ spełniający warunek jednoznaczności:
+
+$$\forall x \in X \;\; \exists!\, y \in Y \quad (x, y) \in f.$$
+
+Zbiór $X$ nazywamy **dziedziną (Domain)** funkcji, zbiór $Y$ — **przeciwdziedziną (Codomain)**, natomiast zbiór wartości (Image / Range) definiujemy jako:
+
+$$f(X) = \{ y \in Y \mid \exists x \in X : f(x) = y \}.$$
+</FormalDef>
+
+<Theorem title="Kryterium odwracalności funkcji">
+Funkcja $f \colon X \to Y$ posiada funkcję odwrotną $f^{-1} \colon Y \to X$ (taką, że $f^{-1} \circ f = \mathrm{id}_X$ oraz $f \circ f^{-1} = \mathrm{id}_Y$) wtedy i tylko wtedy, gdy $f$ jest **bijekcją (Bijection)**, czyli jednocześnie:
+
+1. **Iniekcją (Injective / 1-1):** $\forall x_1, x_2 \in X \;\; \big(f(x_1) = f(x_2) \implies x_1 = x_2\big)$.
+2. **Suriekcją (Surjective / Onto):** $\forall y \in Y \;\; \exists x \in X \;\; f(x) = y$.
+</Theorem>
+
+<Proof collapsible title="Szkic dowodu równoważności">
+($\Rightarrow$) Załóżmy, że istnieje funkcja odwrotna $f^{-1} \colon Y \to X$. Jeśli $f(x_1) = f(x_2)$, to nakładając $f^{-1}$ obustronnie otrzymujemy $x_1 = f^{-1}(f(x_1)) = f^{-1}(f(x_2)) = x_2$, więc $f$ jest iniekcją. Ponadto dla każdego $y \in Y$ element $x = f^{-1}(y) \in X$ spełnia $f(x) = f(f^{-1}(y)) = y$, skąd wynika suriektywność.
+
+($\Leftarrow$) Jeśli $f$ jest bijekcją, to dla każdego $y \in Y$ istnieje dokładnie jeden $x \in X$ taki, że $f(x) = y$. Zdefiniowanie $f^{-1}(y) = x$ wyznacza poprawną funkcję spełniającą $f^{-1}(f(x)) = x$ oraz $f(f^{-1}(y)) = y$. $\blacksquare$
+</Proof>
+
+<Pitfall title="Ten sam wzór, różne funkcje!">
+Częstym błędem jest utożsamianie funkcji wyłącznie z jej wzorem algebraicznym. Rozważmy:
+
+- $f \colon \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$ — **nie jest** ani iniekcją ($f(-1) = f(1)$), ani suriekcją ($-1 \notin f(\mathbb{R})$).
+- $g \colon [0, \infty) \to [0, \infty)$, $g(x) = x^2$ — **jest bijekcją** z funkcją odwrotną $g^{-1}(y) = \sqrt{y}$.
+
+Zmiana dziedziny lub przeciwdziedziny fundamentalnie zmienia własności odwzorowania.
+</Pitfall>
+
+<WorkedExample title="Wyznaczanie dziedziny naturalnej i złożenia">
+Rozważmy funkcje $f(x) = \sqrt{x - 1}$ oraz $g(x) = \frac{1}{x - 3}$. Wyznacz dziedzinę złożenia $(g \circ f)(x) = g(f(x))$.
+
+**Krok 1 (Dziedzina funkcji wewnętrznej $f$):** Wyrażenie pod pierwiastkiem musi być nieujemne, więc $x - 1 \ge 0 \iff x \ge 1$.
+
+**Krok 2 (Warunek dziedziny funkcji zewnętrznej $g$):** Mianownik w $g(f(x)) = \frac{1}{\sqrt{x - 1} - 3}$ nie może się zerować:
+
+$$\sqrt{x - 1} \neq 3 \iff x - 1 \neq 9 \iff x \neq 10.$$
+
+**Wniosek:** Dziedziną złożenia jest zbiór $D_{g \circ f} = [1, 10) \cup (10, \infty)$.
+</WorkedExample>

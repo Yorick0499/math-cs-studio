@@ -1,0 +1,9 @@
+id: math/algebra/functions-intro
+title: Funkcje i odwzorowania (Functions & Mappings)
+domain: math
+section: algebra
+order: 1
+summary: Formalne pojęcie funkcji, dziedziny, przeciwdziedziny, różnowartościowości oraz złożenia odwzorowań.
+prerequisites: []
+estimated_minutes: 30
+tags: [funkcje, dziedzina, bijekcja, algebra]

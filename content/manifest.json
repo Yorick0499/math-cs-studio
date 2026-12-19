@@ -20,12 +20,12 @@
       "slug": "algebra",
       "title": "Algebra i funkcje (Algebra)",
       "order": 2,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 1,
+      "exercise_count": 3,
       "tiers": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
+        "1": 1,
+        "2": 1,
+        "3": 1,
         "4": 0
       }
     },
@@ -48,13 +48,13 @@
       "slug": "calculus",
       "title": "Analiza matematyczna (Calculus)",
       "order": 4,
-      "topic_count": 0,
-      "exercise_count": 0,
+      "topic_count": 1,
+      "exercise_count": 3,
       "tiers": {
-        "1": 0,
-        "2": 0,
+        "1": 1,
+        "2": 1,
         "3": 0,
-        "4": 0
+        "4": 1
       }
     },
     {
@@ -142,15 +142,68 @@
       }
     }
   ],
-  "topics": [],
+  "topics": [
+    {
+      "id": "math/algebra/functions-intro",
+      "title": "Funkcje i odwzorowania (Functions & Mappings)",
+      "domain": "math",
+      "section": "algebra",
+      "order": 1,
+      "summary": "Formalne pojęcie funkcji, dziedziny, przeciwdziedziny, różnowartościowości oraz złożenia odwzorowań.",
+      "prerequisites": [],
+      "estimated_minutes": 30,
+      "tags": [
+        "funkcje",
+        "dziedzina",
+        "bijekcja",
+        "algebra"
+      ],
+      "path": "math/algebra/functions-intro",
+      "exercise_count": 3,
+      "tiers": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 0
+      },
+      "has_lean_proofs": false
+    },
+    {
+      "id": "math/calculus/limits-intro",
+      "title": "Granica funkcji (Limit of a Function)",
+      "domain": "math",
+      "section": "calculus",
+      "order": 1,
+      "summary": "Definicja Cauchy'ego (epsilon-delta), granice jednostronne, arytmetyka granic oraz usuwanie symboli nieoznaczonych.",
+      "prerequisites": [
+        "math/algebra/functions-intro"
+      ],
+      "estimated_minutes": 40,
+      "tags": [
+        "analiza",
+        "granica",
+        "epsilon-delta",
+        "ciaglosc"
+      ],
+      "path": "math/calculus/limits-intro",
+      "exercise_count": 3,
+      "tiers": {
+        "1": 1,
+        "2": 1,
+        "3": 0,
+        "4": 1
+      },
+      "has_lean_proofs": false
+    }
+  ],
   "stats": {
-    "total_topics": 0,
-    "total_exercises": 0,
+    "total_topics": 2,
+    "total_exercises": 6,
     "tier_totals": {
-      "1": 0,
-      "2": 0,
-      "3": 0,
-      "4": 0
+      "1": 2,
+      "2": 2,
+      "3": 1,
+      "4": 1
     }
   }
 }

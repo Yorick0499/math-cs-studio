@@ -3,7 +3,7 @@
 ## 1. Session Start & Control Plane
 - Always read `STATE.md` first at the start of every session.
 - Rely strictly on the Living Control Plane: `AGENTS.md`, `ARCHITECTURE.md`, `CONTENT_SPEC.md`, `PLAN.md`, `STATE.md`, and `content/manifest.json`.
-- Execute milestones sequentially (`M0`–`M6`). Stop after opening each milestone PR and wait for review/merge.
+- Execute milestones sequentially (`M0`–`M6`) in **Autonomous Milestone Merge Mode**: once `make verify` passes (exit 0) and the PR is opened, autonomously squash-merge it into `main` and resync `main`. NEVER merge if `make verify` fails.
 
 ## 2. Language Contract (STRICT)
 - **English:** All code, comments, tests, Git commits, PRs, Control Plane docs (`*.md`), and `README.md`.
@@ -36,7 +36,7 @@ Primary host: **Intel Core i5 (11th Gen), NVIDIA RTX 3050 Ti Mobile (4 GB VRAM),
 - **Commits:** Small, atomic **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`, `content:`).
 - **`STATE.md` Rule (STRICT < 50 lines):** Snapshot only (current milestone, branch/last PR, next step, active blockers). Overwrite stale lines in place; NEVER turn `STATE.md` into a changelog or logbook (Git history is the log).
 - **`README.md` Sync Rule:** At the end of every milestone, apply targeted edits to `README.md` (Roadmap table status + implemented features). Never rewrite from scratch; no automated screenshots required.
-- **PR Flow:** Run `make verify` (must exit 0) → update `STATE.md` & `README.md` → commit → `git push -u origin <branch>` → open concise PR via `gh pr create --base main --title "<conventional title>" --body "..."` → stop and wait for review/merge.
+- **Autonomous PR & Merge Flow:** Run `make verify` (must exit 0; NEVER merge on failure) → update `STATE.md` & `README.md` → commit → `git push -u origin <branch>` → open concise PR via `gh pr create --base main --title "<conventional title>" --body "..."` → autonomously merge via `gh pr merge --squash --delete-branch` → sync `main` (`git checkout main && git pull --ff-only origin main`) and ensure the local feature branch is deleted.
 
 ## 6. Verification & Orchestration Commands
 - `make setup`: Create backend `.venv`, install Python & Node dependencies, initialize `data/progress.db`.

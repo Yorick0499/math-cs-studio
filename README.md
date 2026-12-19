@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Milestone-M0%20Foundation-38BDF8?style=flat-square&logo=github" alt="Milestone M0" />
+  <img src="https://img.shields.io/badge/Milestone-M1%20Theory%20Reader-38BDF8?style=flat-square&logo=github" alt="Milestone M1" />
   <img src="https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20TS-61DAFB?style=flat-square&logo=react&logoColor=white" alt="Frontend Stack" />
   <img src="https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.12-009688?style=flat-square&logo=fastapi&logoColor=white" alt="Backend Stack" />
   <img src="https://img.shields.io/badge/Storage-Local%20SQLite-FBBF24?style=flat-square&logo=sqlite&logoColor=black" alt="Local SQLite" />
@@ -103,8 +103,8 @@ Designed to run cool, quiet, and responsive on laptop hardware (baseline target:
 
 | Milestone | Scope | Status |
 | :--- | :--- | :--- |
-| **M0** | Foundation, Living Control Plane, SQLite schema, validation scripts, `make verify`, showcase README | **In Progress (PR Ready)** |
-| **M1** | Theory Reader (`pl-PL`), Light/Dark academic UI, MDX components, sidebar tree & Prerequisite DAG | Planned |
+| **M0** | Foundation, Living Control Plane, SQLite schema, validation scripts, `make verify`, showcase README | **Done** |
+| **M1** | Theory Reader (`pl-PL`), Light/Dark academic UI, MDX components, sidebar tree & Prerequisite DAG | **Done** |
 | **M2** | Split-Screen Workbench (Tiers 1–4), SymPy Engine, SQLite Mastery Breakdown & Math Scratchpad | Planned |
 | **M3** | Interactive 2D/3D Geometry (`Mafs`, `JSXGraph`, `R3F` demand-mode), `geometry_verifier.py` & Sketchpad | Planned |
 | **M4** | Lean 4 Proof Engine (`lean_verifier.py`, graceful degradation), Monaco + Tactic Infoview & Sandbox | Planned |

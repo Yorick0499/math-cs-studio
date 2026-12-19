@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import DB_PATH, MANIFEST_PATH
 from app.db.database import init_db
+from app.routes.topics import router as topics_router
 
 
 @asynccontextmanager
@@ -37,6 +38,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(topics_router)
 
 
 @app.get("/api/health")

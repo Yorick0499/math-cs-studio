@@ -1,0 +1,58 @@
+<Motivation title="Jak uchwycić zachowanie funkcji w punkcie niedostępnym?">
+Aby zdefiniować prędkość chwilową lub pole obszaru krzywoliniowego, musimy dzielić przez przyrosty $\Delta x$ dążące do zera. Bezpośrednie podstawienie $\Delta x = 0$ prowadzi do symbolu nieoznaczonego $\frac{0}{0}$. Pojęcie **granicy funkcji (Limit of a Function)** pozwala rygorystycznie opisać, do jakiej wartości zbliża się $f(x)$, gdy $x$ znajduje się dowolnie blisko punktu $x_0$ — nawet jeśli sama funkcja nie jest w $x_0$ określona.
+</Motivation>
+
+<Intuition title="Gra w tolerancję (Epsilon–Delta)">
+Stwierdzenie $\lim_{x \to x_0} f(x) = L$ można rozumieć jako grę pomiędzy dwoma graczami:
+
+1. **Przeciwnik** rzuca wyzwanie: wybiera dowolnie małą tolerancję pionową $\varepsilon > 0$ wokół poziomu $L$.
+2. **Ty** odpowiadasz: wskazujesz promień poziomy $\delta > 0$ wokół $x_0$ taki, że każdy punkt $x \neq x_0$ leżący bliżej niż $\delta$ od $x_0$ trafia w zadany pas $(L - \varepsilon, L + \varepsilon)$.
+
+Jeśli potrafisz wygrać dla **każdego** $\varepsilon > 0$, granica istnieje i wynosi $L$.
+</Intuition>
+
+<FormalDef title="Definicja granicy funkcji w sensie Cauchy'ego">
+Niech $x_0$ będzie punktem skupienia dziedziny $D \subseteq \mathbb{R}$ funkcji $f \colon D \to \mathbb{R}$. Mówimy, że liczba $L \in \mathbb{R}$ jest **granicą funkcji $f$ w punkcie $x_0$**, co zapisujemy $\lim_{x \to x_0} f(x) = L$, gdy:
+
+$$\forall \varepsilon > 0 \;\; \exists \delta > 0 \;\; \forall x \in D \quad \big(0 < |x - x_0| < \delta \implies |f(x) - L| < \varepsilon\big).$$
+</FormalDef>
+
+<Theorem title="Jednoznaczność granicy funkcji">
+Jeśli granica $\lim_{x \to x_0} f(x)$ istnieje, to jest wyznaczona **jednoznacznie** — funkcja nie może zbiegać jednocześnie do dwóch różnych liczb $L_1 \neq L_2$.
+</Theorem>
+
+<Proof collapsible title="Dowód nie wprost przez nierówność trójkąta">
+Załóżmy nie wprost, że $\lim_{x \to x_0} f(x) = L_1$ oraz $\lim_{x \to x_0} f(x) = L_2$ przy $L_1 \neq L_2$. Przyjmijmy $\varepsilon = \frac{|L_1 - L_2|}{2} > 0$.
+
+Z definicji granicy istnieją $\delta_1, \delta_2 > 0$ takie, że dla $\delta = \min(\delta_1, \delta_2)$ oraz pewnego $x \in D$ spełniającego $0 < |x - x_0| < \delta$ zachodzą jednocześnie:
+
+$$|f(x) - L_1| < \varepsilon \quad \text{oraz} \quad |f(x) - L_2| < \varepsilon.$$
+
+Z nierówności trójkąta wynika sprzeczność:
+
+$$|L_1 - L_2| \le |L_1 - f(x)| + |f(x) - L_2| < \varepsilon + \varepsilon = |L_1 - L_2|. \quad \blacksquare$$
+</Proof>
+
+<Pitfall title="Wartość w punkcie $x_0$ nie ma wpływu na granicę!">
+W definicji Cauchy'ego warunek $0 < |x - x_0| < \delta$ celowo wyklucza $x = x_0$. Rozważmy funkcję:
+
+$$f(x) = \begin{cases} 2x + 1 & \text{dla } x \neq 2, \\ 99 & \text{dla } x = 2. \end{cases}$$
+
+Mimo że $f(2) = 99$, granica $\lim_{x \to 2} f(x)$ wynosi $5$, ponieważ w sąsiedztwie punktu $2$ funkcja przyjmuje wartości dowolnie bliskie $5$. Równość $\lim_{x \to x_0} f(x) = f(x_0)$ jest dopiero warunkiem **ciągłości (Continuity)**.
+</Pitfall>
+
+<WorkedExample title="Usuwanie symbolu nieoznaczonego 0/0">
+Oblicz granicę:
+
+$$\lim_{x \to 3} \frac{x^2 - 9}{x - 3}.$$
+
+**Krok 1 (Rozpoznanie symbolu):** Bezpośrednie podstawienie daje $\frac{3^2 - 9}{3 - 3} = \left[\frac{0}{0}\right]$.
+
+**Krok 2 (Rozkład na czynniki):** Ponieważ w definicji granicy $x \neq 3$, możemy bezpiecznie skrócić czynnik $(x - 3) \neq 0$:
+
+$$\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3.$$
+
+**Krok 3 (Przejście graniczne):**
+
+$$\lim_{x \to 3} (x + 3) = 6.$$
+</WorkedExample>

@@ -1,6 +1,6 @@
 # PLAN.md — Milestone Roadmap & Definitions of Done
 
-Execute milestones sequentially. After each milestone PR is opened, stop and wait for review/merge before syncing `main` and starting the next milestone.
+Execute milestones sequentially in **Autonomous Milestone Merge Mode**: after `make verify` exits 0 and a concise PR is opened, autonomously squash-merge it (`gh pr merge --squash --delete-branch`), sync `main` (`git checkout main && git pull --ff-only origin main`), and delete the local feature branch. NEVER merge if `make verify` fails.
 
 ## M0 — Foundation, Control Plane & Showcase README
 - [x] Initialize Git on `main` with strict `.gitignore` (excludes bootstrap prompts, `.env`, `data/*.db`, caches) and push public repo to GitHub.
@@ -11,10 +11,10 @@ Execute milestones sequentially. After each milestone PR is opened, stop and wai
 - [x] **DoD:** `make verify` passes with exit code 0; PR opened from `feat/m0-foundation` to `main`.
 
 ## M1 — Theory Reader & Academic Navigation
-- [ ] Polish UI (`pl-PL`) with Deep-Work Light & Dark themes (65–75ch reading layout).
-- [ ] MDX renderer with KaTeX and semantic components: `<Motivation>`, `<Intuition>`, `<FormalDef>`, `<Theorem>`, `<Proof collapsible>`, `<Pitfall>`, `<WorkedExample>`.
-- [ ] Sidebar curriculum tree + interactive Prerequisite DAG Syllabus Graph fed by `content/manifest.json`.
-- [ ] **DoD:** Sample topic renders cleanly in Light/Dark mode; `make verify` passes; PR merged.
+- [x] Polish UI (`pl-PL`) with Deep-Work Light & Dark themes (65–75ch reading layout).
+- [x] MDX renderer with KaTeX and semantic components: `<Motivation>`, `<Intuition>`, `<FormalDef>`, `<Theorem>`, `<Proof collapsible>`, `<Pitfall>`, `<WorkedExample>`.
+- [x] Sidebar curriculum tree + interactive Prerequisite DAG Syllabus Graph fed by `content/manifest.json`.
+- [x] **DoD:** Sample topic renders cleanly in Light/Dark mode; `make verify` passes; PR merged.
 
 ## M2 — Exercise Workbench (Tier 1–4), SymPy Engine & Math Scratchpad
 - [ ] Split-screen Workbench (prompt + progressive hints + solution | MathLive input + slide-over Scratchpad).
