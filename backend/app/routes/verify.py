@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from app.config import CONTENT_DIR, DB_PATH
 from app.db.database import get_connection
 from app.engines.contracts import VerificationResult
+from app.engines.geometry_verifier import GeometryMode, verify_geometry
 from app.engines.sympy_verifier import MathAction, MathMode, run_math_action, verify_math
 from app.routes.exercises import load_raw_topic_exercises
 
@@ -23,6 +24,11 @@ SYMPY_MODES: set[str] = {
     "matrix_equiv",
     "numeric_tol",
     "step_equiv",
+}
+
+GEOMETRY_MODES: set[str] = {
+    "geometry_2d",
+    "geometry_3d",
 }
 
 
@@ -56,12 +62,23 @@ class MathActionResponse(BaseModel):
     feedback: str
 
 
+class GeometryVerifyRequest(BaseModel):
+    """Payload for POST /api/verify/geometry."""
+
+    snapshot: dict[str, Any] = Field(default_factory=dict)
+    topic_id: str | None = None
+    exercise_id: str | None = None
+    mode: GeometryMode | None = None
+    expected: dict[str, Any] | None = None
+    record_attempt: bool = True
+
+
 def _record_exercise_attempt(
     topic_id: str,
     exercise_id: str,
     difficulty: int,
     mode: str,
-    submission: str,
+    submission: Any,
     result: VerificationResult,
     total_topic_exercises: int,
 ) -> None:
@@ -185,3 +202,55 @@ def math_action_endpoint(payload: MathActionRequest) -> MathActionResponse:
         variable=payload.variable,
     )
     return MathActionResponse(**outcome)
+
+
+@router.post("/geometry", response_model=VerificationResult)
+def verify_geometry_endpoint(payload: GeometryVerifyRequest) -> VerificationResult:
+    """Verify a 2D JSXGraph or 3D scene snapshot against geometric invariants."""
+    if payload.topic_id and payload.exercise_id:
+        _, raw_exercises = load_raw_topic_exercises(payload.topic_id, CONTENT_DIR)
+        exercise = next(
+            (item for item in raw_exercises if item.get("id") == payload.exercise_id),
+            None,
+        )
+        if exercise is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Exercise '{payload.exercise_id}' not found in '{payload.topic_id}'.",
+            )
+
+        mode_str = str(exercise["mode"])
+        if mode_str not in GEOMETRY_MODES:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Exercise mode '{mode_str}' is not handled by Geometry verifier.",
+            )
+
+        result = verify_geometry(
+            mode=cast(GeometryMode, mode_str),
+            snapshot=payload.snapshot,
+            expected=dict(exercise["expected"]),
+        )
+        if payload.record_attempt:
+            _record_exercise_attempt(
+                topic_id=payload.topic_id,
+                exercise_id=payload.exercise_id,
+                difficulty=int(exercise["difficulty"]),
+                mode=mode_str,
+                submission=payload.snapshot,
+                result=result,
+                total_topic_exercises=len(raw_exercises),
+            )
+        return result
+
+    if payload.mode is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Provide either (topic_id, exercise_id) or an explicit geometry mode.",
+        )
+
+    return verify_geometry(
+        mode=payload.mode,
+        snapshot=payload.snapshot,
+        expected=payload.expected or {},
+    )

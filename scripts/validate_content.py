@@ -82,6 +82,7 @@ class ExerciseItem(BaseModel):
     prompt_mdx: str = Field(min_length=5)
     hints: list[str] = Field(min_length=2, max_length=3)
     solution_mdx: str = Field(min_length=5)
+    workspace: dict[str, Any] | None = None
     expected: dict[str, Any] = Field(min_length=1)
     regression: ExerciseRegression | None = None
 
