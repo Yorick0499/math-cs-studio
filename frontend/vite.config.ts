@@ -13,6 +13,8 @@ export default defineConfig({
           mdx: ["@mdx-js/mdx", "remark-gfm", "remark-math"],
           mathlive: ["mathlive"],
           mafs: ["mafs"],
+          jsxgraph: ["jsxgraph"],
+          three: ["three", "@react-three/fiber"],
         },
       },
     },

@@ -93,6 +93,15 @@ export interface WorkbenchExercise {
   prompt_mdx: string;
   hints: string[];
   solution_mdx: string;
+  workspace?: Record<string, unknown> | null;
+}
+
+export interface GeometrySnapshot {
+  points?: Record<string, number[]>;
+  vectors?: Record<string, number[] | { from: string; to: string }>;
+  lines?: Record<string, { points?: [string, string]; p1?: number[]; p2?: number[] }>;
+  segments?: Record<string, { points?: [string, string]; p1?: number[]; p2?: number[] }>;
+  polygons?: Record<string, string[] | number[][]>;
 }
 
 export interface DiagnosticItem {
@@ -162,10 +171,21 @@ export interface ScratchpadCell {
   stepFeedback?: string;
 }
 
+export type SketchTool = "pen" | "line" | "arrow" | "eraser";
+
+export interface SketchStroke {
+  id: string;
+  tool: SketchTool;
+  color: string;
+  width: number;
+  points: Array<[number, number]>;
+}
+
 export interface MathScratchpadContent {
   cells?: ScratchpadCell[];
   plotExpr?: string;
   params?: { a: number; b: number; c: number };
+  sketch?: SketchStroke[];
 }
 
 export interface ScratchpadPayload {

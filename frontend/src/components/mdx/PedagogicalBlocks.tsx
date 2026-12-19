@@ -1,15 +1,20 @@
-import { useState, type ReactNode } from "react";
+import { Suspense, lazy, useState, type ReactNode } from "react";
 import {
   AlertTriangle,
   BookOpenCheck,
   ChevronDown,
   ChevronRight,
   Compass,
-  FlaskConical,
   Lightbulb,
   Scale,
   ScrollText,
 } from "lucide-react";
+import type { MafsPlotProps } from "../geometry/MafsPlot";
+import { Scene3D, type Scene3DProps } from "../geometry/Scene3D";
+
+const LazyMafsPlot = lazy(() =>
+  import("../geometry/MafsPlot").then((mod) => ({ default: mod.MafsPlot })),
+);
 
 interface BlockProps {
   title?: string;
@@ -18,11 +23,6 @@ interface BlockProps {
 
 interface ProofProps extends BlockProps {
   collapsible?: boolean;
-}
-
-interface VisualPlaceholderProps {
-  title?: string;
-  caption?: string;
 }
 
 export function Motivation({ title, children }: BlockProps) {
@@ -170,32 +170,20 @@ export function WorkedExample({ title, children }: BlockProps) {
   );
 }
 
-export function MafsPlot({ title, caption }: VisualPlaceholderProps) {
+export function MafsPlot(props: MafsPlotProps) {
   return (
-    <figure className="my-5 rounded-xl border border-dashed border-sky-300 bg-sky-50/40 p-4 text-sm text-slate-600 dark:border-sky-700/60 dark:bg-sky-950/20 dark:text-slate-300">
-      <div className="flex items-center gap-2 font-medium text-sky-800 dark:text-sky-300">
-        <FlaskConical className="h-4 w-4" />
-        <span>{title ?? "Interaktywny wykres 2D (Mafs)"}</span>
-      </div>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-        {caption ?? "Interaktywny moduł Mafs zostanie uruchomiony w kamieniu milowym M3."}
-      </p>
-    </figure>
+    <Suspense
+      fallback={
+        <div className="my-5 h-[300px] animate-pulse rounded-xl border border-slate-200 bg-slate-100/70 dark:border-slate-800 dark:bg-slate-900/50" />
+      }
+    >
+      <LazyMafsPlot {...props} />
+    </Suspense>
   );
 }
 
-export function Scene3D({ title, caption }: VisualPlaceholderProps) {
-  return (
-    <figure className="my-5 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 p-4 text-sm text-slate-600 dark:border-indigo-700/60 dark:bg-indigo-950/20 dark:text-slate-300">
-      <div className="flex items-center gap-2 font-medium text-indigo-800 dark:text-indigo-300">
-        <FlaskConical className="h-4 w-4" />
-        <span>{title ?? "Interaktywna scena 3D (React Three Fiber)"}</span>
-      </div>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-        {caption ?? "Scena 3D (frameloop='demand') zostanie uruchomiona w kamieniu milowym M3."}
-      </p>
-    </figure>
-  );
+export function MdxScene3D(props: Scene3DProps) {
+  return <Scene3D {...props} />;
 }
 
 export const pedagogicalMdxComponents = {
@@ -207,5 +195,5 @@ export const pedagogicalMdxComponents = {
   Pitfall,
   WorkedExample,
   MafsPlot,
-  Scene3D,
+  Scene3D: MdxScene3D,
 };

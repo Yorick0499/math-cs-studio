@@ -21,6 +21,30 @@
   --mafs-line-color: #1e293b;
 }
 
+/* Theme-aware JSXGraph board surface */
+.jxgbox {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+  touch-action: none;
+  user-select: none;
+}
+
+.dark .jxgbox {
+  background-color: #0b1220;
+  border-color: #1e293b;
+}
+
+.JXGtext {
+  background-color: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* Clean MathLive input framing */
 math-field {
   font-size: 1.05rem;

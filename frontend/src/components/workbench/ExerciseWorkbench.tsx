@@ -18,10 +18,12 @@ import {
 import {
   fetchSectionExercises,
   fetchTopicExercises,
+  verifyGeometryExercise,
   verifyMathExercise,
 } from "../../api/client";
 import type {
   CurriculumManifest,
+  GeometrySnapshot,
   ProgressOverview,
   VerificationResult,
   WorkbenchExercise,
@@ -31,6 +33,16 @@ import { MasteryMatrix } from "./MasteryMatrix";
 
 const MathLiveInput = lazy(() =>
   import("./MathLiveInput").then((mod) => ({ default: mod.MathLiveInput })),
+);
+const JsxGraphWorkspace = lazy(() =>
+  import("../geometry/JsxGraphWorkspace").then((mod) => ({
+    default: mod.JsxGraphWorkspace,
+  })),
+);
+const Geometry3DWorkspace = lazy(() =>
+  import("../geometry/Geometry3DWorkspace").then((mod) => ({
+    default: mod.Geometry3DWorkspace,
+  })),
 );
 
 interface ExerciseWorkbenchProps {
@@ -95,6 +107,7 @@ export function ExerciseWorkbench({
   // Active exercise state
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [submission, setSubmission] = useState("");
+  const [geometrySnapshot, setGeometrySnapshot] = useState<GeometrySnapshot | null>(null);
   const [rawLatexMode, setRawLatexMode] = useState(false);
   const [revealedHints, setRevealedHints] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
@@ -181,6 +194,7 @@ export function ExerciseWorkbench({
 
   useEffect(() => {
     setSubmission("");
+    setGeometrySnapshot(null);
     setRevealedHints(0);
     setShowSolution(false);
     setResult(null);
@@ -206,20 +220,36 @@ export function ExerciseWorkbench({
     setActiveKey(keys[0] ?? null);
   };
 
+  const isGeometry2D = activeExercise?.mode === "geometry_2d";
+  const isGeometry3D = activeExercise?.mode === "geometry_3d";
+  const isGeometryMode = isGeometry2D || isGeometry3D;
+
   const handleVerify = async () => {
-    if (!activeExercise || !submission.trim()) return;
+    if (!activeExercise) return;
+    if (isGeometryMode) {
+      if (!geometrySnapshot) return;
+    } else if (!submission.trim()) {
+      return;
+    }
+
     setVerifying(true);
     try {
-      const res = await verifyMathExercise(
-        activeExercise.topic_id,
-        activeExercise.id,
-        submission,
-      );
+      const res = isGeometryMode
+        ? await verifyGeometryExercise(
+            activeExercise.topic_id,
+            activeExercise.id,
+            geometrySnapshot ?? {},
+          )
+        : await verifyMathExercise(
+            activeExercise.topic_id,
+            activeExercise.id,
+            submission,
+          );
       setResult(res);
       onProgressRefresh();
     } catch (err) {
       setResult({
-        engine: "sympy",
+        engine: isGeometryMode ? "geometry" : "sympy",
         mode: activeExercise.mode,
         status: "error",
         passed: false,
@@ -517,27 +547,37 @@ export function ExerciseWorkbench({
             </div>
           </section>
 
-          {/* RIGHT PANE: MathLive Workspace + Verification + Slide-over Scratchpad */}
+          {/* RIGHT PANE: MathLive / JSXGraph 2D / R3F 3D Workspace + Verification + Scratchpad */}
           <section className="flex min-h-0 flex-col overflow-y-auto bg-white/50 p-6 dark:bg-slate-950/40">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                Twoja odpowiedź (SymPy + MathLive)
+                {isGeometry2D
+                  ? "Konstrukcja geometryczna 2D (JSXGraph)"
+                  : isGeometry3D
+                    ? "Konstrukcja przestrzenna 3D (React Three Fiber)"
+                    : "Twoja odpowiedź (SymPy + MathLive)"}
               </h2>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setRawLatexMode((prev) => !prev)}
-                  className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                >
-                  {rawLatexMode ? "Tryb MathLive WYSIWYG" : "Tryb surowy LaTeX"}
-                </button>
+                {!isGeometryMode && (
+                  <button
+                    type="button"
+                    onClick={() => setRawLatexMode((prev) => !prev)}
+                    className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                  >
+                    {rawLatexMode ? "Tryb MathLive WYSIWYG" : "Tryb surowy LaTeX"}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() =>
                     onOpenScratchpad({
                       exerciseScopeId: `${activeExercise.topic_id}::${activeExercise.id}`,
                       topicScopeId: activeExercise.topic_id,
-                      onTransfer: (latex) => setSubmission(latex),
+                      onTransfer: isGeometryMode
+                        ? () => {
+                            // Geometry modes verify board/3D snapshots rather than LaTeX strings
+                          }
+                        : (latex) => setSubmission(latex),
                     })
                   }
                   className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-200"
@@ -548,83 +588,131 @@ export function ExerciseWorkbench({
               </div>
             </div>
 
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Wpisz wynik w edytorze wzorów (skrót <kbd className="rounded bg-slate-200 px-1 py-0.5 font-mono text-[10px] dark:bg-slate-800">Ctrl+Enter</kbd> sprawdza odpowiedź).
-            </p>
-
-            {/* Formula Input */}
-            <div className="mt-4">
-              {rawLatexMode ? (
-                <textarea
-                  rows={3}
-                  value={submission}
-                  onChange={(e) => setSubmission(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                      e.preventDefault();
-                      void handleVerify();
-                    }
-                  }}
-                  placeholder="np. \frac{x + 7}{4} lub 6t - 2"
-                  className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
-                />
-              ) : (
+            {isGeometry2D ? (
+              <div className="mt-4">
                 <Suspense
                   fallback={
-                    <div className="h-14 animate-pulse rounded-xl bg-slate-200/70 dark:bg-slate-800" />
+                    <div className="flex h-[340px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100/70 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60">
+                      Ładowanie interaktywnej planszy JSXGraph 2D...
+                    </div>
                   }
                 >
-                  <MathLiveInput
-                    value={submission}
-                    onChange={setSubmission}
-                    onSubmit={() => void handleVerify()}
-                    placeholder="Wpisz odpowiedź matematyczną..."
-                    ariaLabel="Odpowiedź do zadania"
+                  <JsxGraphWorkspace
+                    exerciseKey={activeUniqueId ?? activeExercise.id}
+                    workspace={activeExercise.workspace}
+                    onSnapshotChange={setGeometrySnapshot}
                   />
                 </Suspense>
-              )}
-            </div>
-
-            {/* Quick LaTeX insert chips */}
-            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] text-slate-400">Wstaw:</span>
-              {QUICK_SYMBOLS.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => setSubmission((prev) => `${prev}${item.snippet}`)}
-                  className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-700 hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Live LaTeX Preview */}
-            {submission.trim() && (
-              <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/50">
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Podgląd zapisu:</span>
-                  <span className="font-mono">{submission}</span>
-                </div>
-                <div className="mt-1.5 overflow-x-auto text-base text-slate-900 dark:text-slate-100">
-                  <KatexFormula latex={submission} />
-                </div>
               </div>
+            ) : isGeometry3D ? (
+              <div className="mt-4">
+                <Suspense
+                  fallback={
+                    <div className="flex h-[340px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100/70 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60">
+                      Ładowanie sceny 3D (React Three Fiber, tryb demand)...
+                    </div>
+                  }
+                >
+                  <Geometry3DWorkspace
+                    exerciseKey={activeUniqueId ?? activeExercise.id}
+                    workspace={activeExercise.workspace}
+                    onSnapshotChange={setGeometrySnapshot}
+                  />
+                </Suspense>
+              </div>
+            ) : (
+              <>
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                  Wpisz wynik w edytorze wzorów (skrót{" "}
+                  <kbd className="rounded bg-slate-200 px-1 py-0.5 font-mono text-[10px] dark:bg-slate-800">
+                    Ctrl+Enter
+                  </kbd>{" "}
+                  sprawdza odpowiedź).
+                </p>
+
+                {/* Formula Input */}
+                <div className="mt-4">
+                  {rawLatexMode ? (
+                    <textarea
+                      rows={3}
+                      value={submission}
+                      onChange={(e) => setSubmission(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                          e.preventDefault();
+                          void handleVerify();
+                        }
+                      }}
+                      placeholder="np. \frac{x + 7}{4} lub 6t - 2"
+                      className="w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    />
+                  ) : (
+                    <Suspense
+                      fallback={
+                        <div className="h-14 animate-pulse rounded-xl bg-slate-200/70 dark:bg-slate-800" />
+                      }
+                    >
+                      <MathLiveInput
+                        value={submission}
+                        onChange={setSubmission}
+                        onSubmit={() => void handleVerify()}
+                        placeholder="Wpisz odpowiedź matematyczną..."
+                        ariaLabel="Odpowiedź do zadania"
+                      />
+                    </Suspense>
+                  )}
+                </div>
+
+                {/* Quick LaTeX insert chips */}
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-slate-400">Wstaw:</span>
+                  {QUICK_SYMBOLS.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => setSubmission((prev) => `${prev}${item.snippet}`)}
+                      className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-700 hover:border-indigo-300 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Live LaTeX Preview */}
+                {submission.trim() && (
+                  <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-900/50">
+                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>Podgląd zapisu:</span>
+                      <span className="font-mono">{submission}</span>
+                    </div>
+                    <div className="mt-1.5 overflow-x-auto text-base text-slate-900 dark:text-slate-100">
+                      <KatexFormula latex={submission} />
+                    </div>
+                  </div>
+                )}
+              </>
             )}
 
             {/* Submit button */}
             <div className="mt-5 flex items-center gap-3">
               <button
                 type="button"
-                disabled={verifying || !submission.trim()}
+                disabled={verifying || (isGeometryMode ? !geometrySnapshot : !submission.trim())}
                 onClick={() => void handleVerify()}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-500 disabled:opacity-50"
               >
                 <Play className="h-4 w-4" />
-                <span>{verifying ? "Sprawdzanie (SymPy)..." : "Sprawdź odpowiedź"}</span>
+                <span>
+                  {verifying
+                    ? isGeometryMode
+                      ? "Weryfikacja niezmienników..."
+                      : "Sprawdzanie (SymPy)..."
+                    : isGeometryMode
+                      ? "Sprawdź konstrukcję"
+                      : "Sprawdź odpowiedź"}
+                </span>
               </button>
-              {submission && (
+              {!isGeometryMode && submission && (
                 <button
                   type="button"
                   onClick={() => {
@@ -664,6 +752,27 @@ export function ExerciseWorkbench({
                         <span>Zinterpretowano jako:</span>
                         <KatexFormula latex={result.details.parsed_latex} />
                       </div>
+                    )}
+                    {Array.isArray(result.details.checks) && result.details.checks.length > 0 && (
+                      <ul className="mt-2.5 space-y-1 text-xs">
+                        {(
+                          result.details.checks as Array<{
+                            label?: string;
+                            passed?: boolean;
+                            feedback?: string;
+                          }>
+                        ).map((chk, idx) => (
+                          <li key={idx} className="flex items-center gap-1.5">
+                            {chk.passed ? (
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                            ) : (
+                              <XCircle className="h-3.5 w-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
+                            )}
+                            <span className="font-medium">{chk.label}:</span>
+                            <span className="opacity-85">{chk.feedback}</span>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </div>
